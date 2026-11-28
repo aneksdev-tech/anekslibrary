@@ -632,32 +632,32 @@ function DashboardPage() {
   )}
 
   {r.status === "draft" && (
-    <div className="flex shrink-0 flex-col gap-2 pl-1 pr-3 py-3 sm:py-4 sm:pr-4">
-      <Link
-        to="/upload/$draftId"
-        params={{
-          draftId: r.id,
-        }}
-        className="mt-6 inline-flex h-9 w-16 items-center justify-center rounded-sm border border-border bg-gradient-emerald text-xs text-white shadow-soft !transition-none hover:bg-none hover:bg-accent hover:text-foreground sm:h-10 sm:text-sm"
-      >
-        Edit
-      </Link>
+  <div className="flex shrink-0 flex-col gap-2 pl-1 pr-3 py-3 sm:py-4 sm:pr-4">
+    <Link
+      to="/upload/$draftId"
+      params={{
+        draftId: r.id,
+      }}
+      className="mt-6 inline-flex h-9 w-16 items-center justify-center rounded-sm border border-border bg-muted text-xs shadow-soft !transition-none hover:bg-none hover:bg-accent hover:text-foreground sm:h-10 sm:text-sm"
+    >
+      Edit
+    </Link>
 
-      <button
-        type="button"
-        onClick={() =>
-          setPendingDelete({
-            id: r.id,
-            title: r.title,
-          })
-        }
-        disabled={deletingDraftId === r.id}
-        className="inline-flex h-9 w-16 items-center justify-center rounded-sm border border-border bg-destructive text-xs text-white shadow-soft !transition-none hover:bg-none hover:bg-accent hover:text-foreground sm:h-10 sm:text-sm"
-      >
-        {deletingDraftId === r.id
-          ? "Deleting…"
-          : "Delete"}
-      </button>
+    <button
+      type="button"
+      onClick={() =>
+        setPendingDelete({
+          id: r.id,
+          title: r.title,
+        })
+      }
+      disabled={deletingDraftId === r.id}
+      className="inline-flex h-9 w-16 items-center justify-center rounded-sm border border-border bg-muted text-xs text-destructive shadow-soft !transition-none hover:border-destructive/30 hover:bg-destructive/5 hover:text-destructive sm:h-10 sm:text-sm"
+    >
+      {deletingDraftId === r.id
+        ? "Deleting…"
+        : "Delete"}
+    </button>
     </div>
   )}
 </div>
@@ -725,35 +725,28 @@ function DashboardPage() {
               </AlertDialogHeader>
 
               <AlertDialogFooter className="gap-2 sm:gap-0">
-                <AlertDialogCancel
-                  disabled={
-                    deletingDraftId !==
-                    null
-                  }
-                  className="inline-flex items-center justify-center rounded-sm border border-border bg-gradient-emerald text-xs text-white shadow-soft !transition-none hover:bg-none hover:bg-accent hover:text-foreground sm:h-10 sm:text-sm"
-                >
-                  Cancel
-                </AlertDialogCancel>
+  <AlertDialogCancel
+    disabled={deletingDraftId !== null}
+    className="inline-flex items-center justify-center rounded-sm border border-border bg-muted text-xs shadow-soft !transition-none hover:bg-none hover:bg-accent hover:text-foreground sm:h-10 sm:text-sm"
+  >
+    Cancel
+  </AlertDialogCancel>
 
-                <AlertDialogAction
-                  onClick={(event) => {
-                    event.preventDefault();
-                    handleDeleteDraft();
-                  }}
-                  disabled={
-                    deletingDraftId !==
-                    null
-                  }
-                  className="bg-destructive text-xs text-white shadow-soft !transition-none hover:bg-none hover:bg-accent hover:text-foreground sm:h-10 sm:text-sm"
-                >
-                  {deletingDraftId !==
-                    null && (
-                    <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin sm:mr-2 sm:h-4 sm:w-4" />
-                  )}
+  <AlertDialogAction
+    onClick={(event) => {
+      event.preventDefault();
+      handleDeleteDraft();
+    }}
+    disabled={deletingDraftId !== null}
+    className="border border-border bg-muted text-xs text-destructive shadow-soft !transition-none hover:border-destructive/30 hover:bg-destructive/5 hover:text-destructive sm:h-10 sm:text-sm"
+  >
+    {deletingDraftId !== null && (
+      <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin sm:mr-2 sm:h-4 sm:w-4" />
+    )}
 
-                  Delete draft
-                </AlertDialogAction>
-              </AlertDialogFooter>
+    Delete draft
+  </AlertDialogAction>
+</AlertDialogFooter>
             </AlertDialogContent>
           </AlertDialog>
         </>

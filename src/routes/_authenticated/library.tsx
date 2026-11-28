@@ -623,7 +623,7 @@ function LibraryPage() {
       </div>
 
       {/* Pagination */}
-      {!isLoading && !isError && totalCount > 0 && (
+      {!isLoading && !isError && data.length === PAGE_SIZE && (
         <div className="border-t border-border pt-4">
           {totalPages > 1 && (
             <div className="grid grid-cols-3 items-center gap-2">
