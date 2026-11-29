@@ -137,37 +137,22 @@ function DashboardPage() {
             .eq(
               "uploader_id",
               user!.id,
-            )
-            .neq(
-              "status",
-              "deleted",
             ),
 
-          (async () => {
-  const result = await supabase
-    .from("downloads")
-    .select("id, resources!inner(id)", {
-      count: "exact",
-      head: true,
-    })
-    .eq(
-      "user_id",
-      user!.id,
-    )
-    .eq(
-      "resources.status",
-      "approved",
-    );
-
-  console.log("DASHBOARD DOWNLOAD QUERY:", {
-    userId: user!.id,
-    count: result.count,
-    error: result.error,
-  });
-
-  return result;
-})(),
-
+          supabase
+  .from("downloads")
+  .select("id, resources!inner(id)", {
+    count: "exact",
+    head: true,
+  })
+  .eq(
+    "user_id",
+    user!.id,
+  )
+  .eq(
+    "resources.status",
+    "approved",
+  ),
           supabase
             .from("bookmarks")
             .select("id", {
