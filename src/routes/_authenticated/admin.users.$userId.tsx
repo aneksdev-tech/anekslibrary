@@ -1933,7 +1933,7 @@ function UserDetailsPage() {
 
                 <SummaryRow
                   icon={FileText}
-                  label="Resources Approved"
+                  label="Approved Resources"
                   value={approvedResources.length.toLocaleString()}
                 />
 
