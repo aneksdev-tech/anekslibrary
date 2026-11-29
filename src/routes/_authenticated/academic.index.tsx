@@ -647,7 +647,7 @@ useEffect(() => {
     {/* Search */}
     <div className="relative">
       <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground sm:h-4 sm:w-4" />
-
+  
       <Input
         placeholder="Search title, course code, description…"
         value={searchQuery}
@@ -658,294 +658,285 @@ useEffect(() => {
         className="h-9 pl-9 text-xs sm:h-10 sm:text-sm"
       />
     </div>
-
+  
     {/* Category */}
+      <div className="min-w-0">
+        <Select
+          value={categoryFilter}
+          onValueChange={setCategoryFilter}
+        >
+          <SelectTrigger className="h-9 text-xs sm:h-10 sm:text-sm">
+            <SelectValue placeholder="Category" />
+          </SelectTrigger>
+  
+          <SelectContent>
+            <SelectItem value={ALL_OPTION}>
+              All Categories
+            </SelectItem>
+  
+            {cats?.map((category) => (
+              <SelectItem
+                key={category.id}
+                value={category.id}
+              >
+                {category.name}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+  
+      {/* College and department */}
+      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
+        {/* College */}
+        <div className="min-w-0">
+          <Select
+            value={collegeFilter}
+            onValueChange={(value) => {
+              setCollegeFilter(value);
+              setDepartmentFilter(ALL_OPTION);
+            }}
+          >
+            <SelectTrigger className="h-9 text-xs sm:h-10 sm:text-sm">
+              <SelectValue placeholder="College" />
+            </SelectTrigger>
+  
+            <SelectContent>
+              <SelectItem value={ALL_OPTION}>
+                All Colleges
+              </SelectItem>
+  
+              {colleges.map((college) => (
+                <SelectItem
+                  key={college.id}
+                  value={college.id}
+                >
+                  <>
+                    <span className="sm:hidden">
+                      {college.id}
+                    </span>
+  
+                    <span className="hidden sm:inline">
+                      {college.name} ({college.id})
+                    </span>
+                  </>
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+  
+        {/* Department */}
+        <div className="min-w-0">
+          <Select
+            value={departmentFilter}
+            onValueChange={setDepartmentFilter}
+            disabled={collegeFilter === ALL_OPTION}
+          >
+            <SelectTrigger
+              className={`h-9 text-xs sm:h-10 sm:text-sm ${
+                collegeFilter === ALL_OPTION
+                  ? "opacity-60"
+                  : ""
+              }`}
+            >
+              <SelectValue placeholder="Department" />
+            </SelectTrigger>
+  
+            <SelectContent>
+              <SelectItem value={ALL_OPTION}>
+                All Departments
+              </SelectItem>
+  
+              {departments.map((department) => (
+                <SelectItem
+                  key={department}
+                  value={department}
+                >
+                  {department}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+  
+      {/* Level and semester */}
+      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
+        {/* Level */}
+        <div className="min-w-0">
+          <Select
+            value={levelFilter}
+            onValueChange={setLevelFilter}
+          >
+            <SelectTrigger className="h-9 text-xs sm:h-10 sm:text-sm">
+              <SelectValue placeholder="Level" />
+            </SelectTrigger>
+  
+            <SelectContent>
+              <SelectItem value={ALL_OPTION}>
+                All Levels
+              </SelectItem>
+  
+              {levels.map((item) => (
+                <SelectItem key={item} value={item}>
+                  {item}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+  
+        {/* Semester */}
+        <div className="min-w-0">
+          <Select
+            value={semesterFilter}
+            onValueChange={setSemesterFilter}
+          >
+            <SelectTrigger className="h-9 text-xs sm:h-10 sm:text-sm">
+              <SelectValue placeholder="Semester" />
+            </SelectTrigger>
+  
+            <SelectContent>
+    <SelectItem value={ALL_OPTION}>
+      Both Semesters
+    </SelectItem>
+  
+    {semesters.map((item) => (
+      <SelectItem key={item} value={item}>
+        {item}
+      </SelectItem>
+    ))}
+  </SelectContent>
+          </Select>
+        </div>
+      </div>
+  
+      
+  {/* Sort and date range */}
+  <div className="grid grid-cols-1 items-end gap-2.5 lg:grid-cols-2 lg:gap-3">
+  
+    {/* Sort */}
     <div className="min-w-0">
       <Select
-        value={categoryFilter}
-        onValueChange={setCategoryFilter}
+        value={sortOrder}
+        onValueChange={(value) =>
+          setSortOrder(value as "newest" | "oldest")
+        }
       >
-        <SelectTrigger className="h-9 text-xs sm:h-10 sm:text-sm">
-          <SelectValue placeholder="Category" />
+        <SelectTrigger
+          id="academic-sort"
+          className="h-9 w-full min-w-0 px-3 text-xs sm:h-10 sm:text-sm"
+        >
+          <SelectValue />
         </SelectTrigger>
-
+  
         <SelectContent>
-          <SelectItem value={ALL_OPTION}>
-            All Categories
-          </SelectItem>
-
-          {cats?.map((category) => (
-            <SelectItem
-              key={category.id}
-              value={category.id}
-            >
-              {category.name}
-            </SelectItem>
-          ))}
+          <SelectItem value="newest">Newest</SelectItem>
+          <SelectItem value="oldest">Oldest</SelectItem>
         </SelectContent>
       </Select>
     </div>
-
-    {/* College and department */}
-    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
-      {/* College */}
+  
+    {/* Date range */}
+    <div className="grid min-w-0 grid-cols-2 gap-2.5 sm:gap-3">
+  
+      {/* Date from */}
       <div className="min-w-0">
-        <Select
-          value={collegeFilter}
-          onValueChange={(value) => {
-            setCollegeFilter(value);
-            setDepartmentFilter(ALL_OPTION);
-          }}
-        >
-          <SelectTrigger className="h-9 text-xs sm:h-10 sm:text-sm">
-            <SelectValue placeholder="College" />
-          </SelectTrigger>
-
-          <SelectContent>
-            <SelectItem value={ALL_OPTION}>
-              All Colleges
-            </SelectItem>
-
-            {colleges.map((college) => (
-              <SelectItem
-                key={college.id}
-                value={college.id}
+        <Popover>
+          <PopoverTrigger asChild>
+            <Button
+              type="button"
+              variant="outline"
+              aria-label="Filter academic resources from this date"
+              className="h-9 w-full min-w-0 justify-between bg-card px-2 text-xs font-normal sm:h-10 sm:text-sm"
+            >
+              <span
+                className={
+                  dateFrom
+                    ? "text-foreground"
+                    : "text-muted-foreground"
+                }
               >
-                <>
-                  <span className="sm:hidden">
-                    {college.id}
-                  </span>
-
-                  <span className="hidden sm:inline">
-                    {college.name} ({college.id})
-                  </span>
-                </>
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
-
-      {/* Department */}
-      <div className="min-w-0">
-        <Select
-          value={departmentFilter}
-          onValueChange={setDepartmentFilter}
-          disabled={collegeFilter === ALL_OPTION}
-        >
-          <SelectTrigger
-            className={`h-9 text-xs sm:h-10 sm:text-sm ${
-              collegeFilter === ALL_OPTION
-                ? "opacity-60"
-                : ""
-            }`}
+                {formatDateDisplay(dateFrom)}
+              </span>
+  
+              <CalendarDays className="h-4 w-4 shrink-0 text-muted-foreground" />
+            </Button>
+          </PopoverTrigger>
+  
+          <PopoverContent
+            className="w-auto p-0"
+            align="start"
           >
-            <SelectValue placeholder="Department" />
-          </SelectTrigger>
-
-          <SelectContent>
-            <SelectItem value={ALL_OPTION}>
-              All Departments
-            </SelectItem>
-
-            {departments.map((department) => (
-              <SelectItem
-                key={department}
-                value={department}
+            <Calendar
+              mode="single"
+              selected={parseDateValue(dateFrom)}
+              onSelect={(date) => {
+                if (date) {
+                  setDateFrom(formatDateValue(date));
+                }
+              }}
+              disabled={
+                dateTo
+                  ? { after: parseDateValue(dateTo)! }
+                  : undefined
+              }
+              initialFocus
+            />
+          </PopoverContent>
+        </Popover>
+      </div>
+  
+      {/* Date to */}
+      <div className="min-w-0">
+        <Popover>
+          <PopoverTrigger asChild>
+            <Button
+              type="button"
+              variant="outline"
+              aria-label="Filter academic resources up to this date"
+              className="h-9 w-full min-w-0 justify-between bg-card px-2 text-xs font-normal sm:h-10 sm:text-sm"
+            >
+              <span
+                className={
+                  dateTo
+                    ? "text-foreground"
+                    : "text-muted-foreground"
+                }
               >
-                {department}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+                {formatDateDisplay(dateTo)}
+              </span>
+  
+              <CalendarDays className="h-4 w-4 shrink-0 text-muted-foreground" />
+            </Button>
+          </PopoverTrigger>
+  
+          <PopoverContent
+            className="w-auto p-0"
+            align="end"
+          >
+            <Calendar
+              mode="single"
+              selected={parseDateValue(dateTo)}
+              onSelect={(date) => {
+                if (date) {
+                  setDateTo(formatDateValue(date));
+                }
+              }}
+              disabled={
+                dateFrom
+                  ? { before: parseDateValue(dateFrom)! }
+                  : undefined
+              }
+              initialFocus
+            />
+          </PopoverContent>
+        </Popover>
       </div>
     </div>
-
-    {/* Level and semester */}
-    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
-      {/* Level */}
-      <div className="min-w-0">
-        <Select
-          value={levelFilter}
-          onValueChange={setLevelFilter}
-        >
-          <SelectTrigger className="h-9 text-xs sm:h-10 sm:text-sm">
-            <SelectValue placeholder="Level" />
-          </SelectTrigger>
-
-          <SelectContent>
-            <SelectItem value={ALL_OPTION}>
-              All Levels
-            </SelectItem>
-
-            {levels.map((item) => (
-              <SelectItem key={item} value={item}>
-                {item}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
-
-      {/* Semester */}
-      <div className="min-w-0">
-        <Select
-          value={semesterFilter}
-          onValueChange={setSemesterFilter}
-        >
-          <SelectTrigger className="h-9 text-xs sm:h-10 sm:text-sm">
-            <SelectValue placeholder="Semester" />
-          </SelectTrigger>
-
-          <SelectContent>
-  <SelectItem value={ALL_OPTION}>
-    Both Semesters
-  </SelectItem>
-
-  {semesters.map((item) => (
-    <SelectItem key={item} value={item}>
-      {item}
-    </SelectItem>
-  ))}
-</SelectContent>
-        </Select>
-      </div>
-    </div>
-
-   
-{/* Sort and date range */}
-<div className="grid grid-cols-2 items-end gap-2.5 sm:grid-cols-3 sm:gap-3">
-
-  {/* Sort */}
-  <div className="col-span-2 min-w-0 sm:col-span-1">
-    <Select
-      value={sortOrder}
-      onValueChange={(value) =>
-        setSortOrder(value as "newest" | "oldest")
-      }
-    >
-      <SelectTrigger
-        id="academic-sort"
-        className="h-9 w-full min-w-0 px-3 text-xs sm:h-10 sm:text-sm"
-      >
-        <SelectValue />
-      </SelectTrigger>
-
-      <SelectContent>
-        <SelectItem value="newest">
-          Newest
-        </SelectItem>
-
-        <SelectItem value="oldest">
-          Oldest
-        </SelectItem>
-      </SelectContent>
-    </Select>
   </div>
-
-  {/* Date from */}
-  <div className="min-w-0">
-    <Popover>
-      <PopoverTrigger asChild>
-        <Button
-          type="button"
-          variant="outline"
-          className="h-10 w-full min-w-0 bg-card justify-between px-2 text-xs font-normal sm:text-sm"
-        >
-          <span
-            className={
-              dateFrom
-                ? "text-foreground"
-                : "text-muted-foreground"
-            }
-          >
-            {formatDateDisplay(dateFrom)}
-          </span>
-
-          <CalendarDays className="h-4 w-4 shrink-0 text-muted-foreground" />
-        </Button>
-      </PopoverTrigger>
-
-      <PopoverContent
-        className="w-auto p-0"
-        align="start"
-      >
-        <Calendar
-          mode="single"
-          selected={parseDateValue(dateFrom)}
-          onSelect={(date) => {
-            if (date) {
-              const value = formatDateValue(date);
-              setDateFrom(value);
-
-              if (dateTo && value > dateTo) {
-                setDateTo("");
-              }
-            }
-          }}
-          disabled={
-            dateTo
-              ? { after: parseDateValue(dateTo)! }
-              : undefined
-          }
-          initialFocus
-        />
-      </PopoverContent>
-    </Popover>
   </div>
-
-  {/* Date to */}
-  <div className="min-w-0">
-    <Popover>
-      <PopoverTrigger asChild>
-        <Button
-          type="button"
-          variant="outline"
-          className="h-10 w-full min-w-0 bg-card justify-between px-2 text-xs font-normal sm:text-sm"
-        >
-          <span
-            className={
-              dateTo
-                ? "text-foreground"
-                : "text-muted-foreground"
-            }
-          >
-            {formatDateDisplay(dateTo)}
-          </span>
-
-          <CalendarDays className="h-4 w-4 shrink-0 text-muted-foreground" />
-        </Button>
-      </PopoverTrigger>
-
-      <PopoverContent
-        className="w-auto p-0"
-        align="end"
-      >
-        <Calendar
-          mode="single"
-          selected={parseDateValue(dateTo)}
-          onSelect={(date) => {
-            if (date) {
-              const value = formatDateValue(date);
-              setDateTo(value);
-
-              if (dateFrom && value < dateFrom) {
-                setDateFrom("");
-              }
-            }
-          }}
-          disabled={
-            dateFrom
-              ? { before: parseDateValue(dateFrom)! }
-              : undefined
-          }
-          initialFocus
-        />
-      </PopoverContent>
-    </Popover>
-  </div>
-</div>
-</div>
 
   {/* Result count and clear filters */}
   <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">

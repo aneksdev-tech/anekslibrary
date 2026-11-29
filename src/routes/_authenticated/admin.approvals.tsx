@@ -91,6 +91,59 @@ export const Route = createFileRoute(
 
 const PAGE_SIZE = 24;
 
+function ResourcePagination({
+  page,
+  totalPages,
+  onPrevious,
+  onNext,
+}: {
+  page: number;
+  totalPages: number;
+  onPrevious: () => void;
+  onNext: () => void;
+}) {
+  return (
+    <div className="grid grid-cols-3 items-center gap-2  p-3 sm:p-4">
+      <div className="flex justify-start">
+        <Button
+          type="button"
+          variant="outline"
+          disabled={page <= 1}
+          onClick={onPrevious}
+          className="h-9 px-2.5 text-xs sm:px-3 sm:text-sm bg-muted"
+        >
+          <ChevronLeft className="mr-1 h-3.5 w-3.5 sm:h-4 sm:w-4" />
+          Previous
+        </Button>
+      </div>
+
+      <span className="text-center text-[10px] text-muted-foreground sm:text-xs">
+        Page{" "}
+        <span className="font-medium text-foreground">
+          {page}
+        </span>{" "}
+        of{" "}
+        <span className="font-medium text-foreground">
+          {totalPages}
+        </span>
+      </span>
+
+      <div className="flex justify-end">
+        <Button
+          type="button"
+          variant="outline"
+          disabled={page >= totalPages}
+          onClick={onNext}
+          className="h-9 px-2.5 text-xs sm:px-3 sm:text-sm bg-muted"
+        >
+          Next
+          <ChevronRight className="ml-1 h-3.5 w-3.5 sm:h-4 sm:w-4" />
+        </Button>
+      </div>
+    </div>
+  );
+}
+
 function parseDateValue(value: string): Date | undefined {
   if (!value) return undefined;
 
@@ -1439,6 +1492,27 @@ useEffect(() => {
               </div>
             </div>
 
+                        {/* Top pagination */}
+            {!isLoading &&
+              !isError &&
+              filteredResources.length > 0 &&
+              totalPages > 1 && (
+                <ResourcePagination
+                  page={page}
+                  totalPages={totalPages}
+                  onPrevious={() =>
+                    setPage((current) =>
+                      Math.max(1, current - 1),
+                    )
+                  }
+                  onNext={() =>
+                    setPage((current) =>
+                      Math.min(totalPages, current + 1),
+                    )
+                  }
+                />
+              )}
+
             {/* Resource results — separate from filters */}
             <div className="overflow-visible">
               {isLoading ? (
@@ -1678,57 +1752,22 @@ useEffect(() => {
   })}
 </ul>
 
-                  {/* Pagination */}
+                                    {/* Bottom pagination */}
                   {totalPages > 1 && (
-                    <div className="grid grid-cols-3 items-center gap-2 border-t border-border p-3 sm:p-4">
-                      <div className="flex justify-start">
-                        <Button
-                          type="button"
-                          variant="outline"
-                          disabled={page <= 1}
-                          onClick={() =>
-                            setPage((current) =>
-                              Math.max(1, current - 1),
-                            )
-                          }
-                          className="h-9 px-2.5 text-xs sm:px-3 sm:text-sm"
-                        >
-                          <ChevronLeft className="mr-1 h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                          Previous
-                        </Button>
-                      </div>
-
-                      <span className="text-center text-[10px] text-muted-foreground sm:text-xs">
-                        Page{" "}
-                        <span className="font-medium text-foreground">
-                          {page}
-                        </span>{" "}
-                        of{" "}
-                        <span className="font-medium text-foreground">
-                          {totalPages}
-                        </span>
-                      </span>
-
-                      <div className="flex justify-end">
-                        <Button
-                          type="button"
-                          variant="outline"
-                          disabled={page >= totalPages}
-                          onClick={() =>
-                            setPage((current) =>
-                              Math.min(
-                                totalPages,
-                                current + 1,
-                              ),
-                            )
-                          }
-                          className="h-9 px-2.5 text-xs sm:px-3 sm:text-sm"
-                        >
-                          Next
-                          <ChevronRight className="ml-1 h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                        </Button>
-                      </div>
-                    </div>
+                    <ResourcePagination
+                      page={page}
+                      totalPages={totalPages}
+                      onPrevious={() =>
+                        setPage((current) =>
+                          Math.max(1, current - 1),
+                        )
+                      }
+                      onNext={() =>
+                        setPage((current) =>
+                          Math.min(totalPages, current + 1),
+                        )
+                      }
+                    />
                   )}
                 </>
               ) : hasActiveFilters ? (

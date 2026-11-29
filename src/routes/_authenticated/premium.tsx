@@ -46,7 +46,7 @@ function PremiumPage() {
       {/* Page Introduction */}
 
       <div>
-        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold sm:text-xs">
+        <p className="text-xs uppercase tracking-[0.2em] text-gold">
           PLANS & PRICING
         </p>
 
@@ -178,9 +178,9 @@ function PremiumPage() {
     {/* Marketplace */}
      <section>
         <div className="mb-6 text-left">
-          <h2 className="text-[10px] mt-10 mb-2 font-semibold uppercase tracking-[0.18em] text-gold sm:text-xs">
+          <p className="text-xs mt-10 mb-2 uppercase tracking-[0.2em] text-gold">
             MARKETPLACE
-          </h2>
+          </p>
 
             <p className="text-sm leading-7 text-muted-foreground sm:text-md">
             Upload and explore academic resources available on the Marketplace. All users can browse
@@ -206,9 +206,9 @@ function PremiumPage() {
       {/* Download Credits */}
       <section>
         <div className="mb-6 text-left">
-          <h2 className="text-[10px] mt-10 mb-2 font-semibold uppercase tracking-[0.18em] text-gold sm:text-xs">
+          <p className="text-xs mt-10 mb-2 uppercase tracking-[0.2em] text-gold">
             DOWNLOAD CREDITS
-          </h2>
+          </p>
 
           <p className="text-sm leading-7 text-muted-foreground sm:text-md">
             Download Credits provide a flexible way to access eligible academic
@@ -234,9 +234,9 @@ function PremiumPage() {
       {/* AI Study Assistant */}
 <section>
   <div className="mb-6 text-left">
-    <h2 className="text-[10px] mt-10 mb-2 font-semibold uppercase tracking-[0.18em] text-gold sm:text-xs">
+    <p className="text-xs mt-10 mb-2 uppercase tracking-[0.2em] text-gold">
       AI STUDY ASSISTANT
-    </h2>
+    </p>
 
     <p className="text-sm border-b pb-5 leading-7 text-muted-foreground sm:text-md">
       Enhance your learning experience with AI-powered academic assistance.
@@ -281,9 +281,9 @@ function PremiumPage() {
       {/* Frequently Asked Questions */}
       <section>
         <div className="mb-10 text-left md:mb-8 lg:mb-10">
-          <h2 className="text-[10px] mt-10 mb-2 font-semibold uppercase tracking-[0.18em] text-gold sm:text-xs">
+          <p className="text-xs mt-10 mb-2 uppercase tracking-[0.2em] text-gold">
             FAQ
-          </h2>
+          </p>
 
           <h2 className="mt-3 font-display text-2xl font-semibold sm:text-3xl md:mt-3 md:text-[1.5rem] lg:mt-3 lg:text-3xl">
             Frequently Asked Questions

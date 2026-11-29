@@ -121,6 +121,53 @@ type MyUploadsResponse = {
 
 const PAGE_SIZE = 20;
 
+function MyUploadsPagination({
+  page,
+  totalPages,
+  isFetching,
+  onPrevious,
+  onNext,
+}: {
+  page: number;
+  totalPages: number;
+  isFetching: boolean;
+  onPrevious: () => void;
+  onNext: () => void;
+}) {
+  return (
+    <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+      <div className="justify-self-start">
+        <button
+          type="button"
+          onClick={onPrevious}
+          disabled={page <= 1 || isFetching}
+          className="inline-flex h-8 items-center justify-center rounded-sm border border-border px-2.5 text-xs font-medium transition-colors bg-muted hover:bg-none hover:bg-accent disabled:pointer-events-none disabled:opacity-40 sm:h-9 sm:px-3 sm:text-sm"
+        >
+          Previous
+        </button>
+      </div>
+
+      <p
+        className="whitespace-nowrap text-center text-[10px] text-muted-foreground sm:text-sm"
+        aria-live="polite"
+      >
+        Page {page} of {totalPages}
+      </p>
+
+      <div className="justify-self-end">
+        <button
+          type="button"
+          onClick={onNext}
+          disabled={page >= totalPages || isFetching}
+          className="inline-flex h-8 items-center justify-center bg-muted rounded-sm border border-border px-2.5 text-xs font-medium transition-colors hover:bg-none hover:bg-accent disabled:pointer-events-none disabled:opacity-40 sm:h-9 sm:px-3 sm:text-sm"
+        >
+          Next
+        </button>
+      </div>
+    </div>
+  );
+}
+
 function formatFileSize(bytes: number | null | undefined): string {
   if (
     bytes == null ||
@@ -732,6 +779,27 @@ function MyUploads() {
         )}
       </div>
 
+      {/* Top pagination */}
+{!isLoading &&
+  !uploadsError &&
+  totalCount >= PAGE_SIZE && (
+    <MyUploadsPagination
+      page={page}
+      totalPages={totalPages}
+      isFetching={isFetching}
+      onPrevious={() =>
+        setPage((current) =>
+          Math.max(1, current - 1),
+        )
+      }
+      onNext={() =>
+        setPage((current) =>
+          Math.min(totalPages, current + 1),
+        )
+      }
+    />
+  )}
+
       {/* Upload list */}
       <div className="rounded-sm border border-border bg-card py-1 px-4 shadow-soft">
         {isLoading ? (
@@ -924,52 +992,26 @@ function MyUploads() {
         )}
       </div>
 
-      {/* Pagination */}
-      {!isLoading &&
-        !uploadsError &&
-        totalCount >= PAGE_SIZE && (
-          <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
-            <div className="justify-self-start">
-              <button
-                type="button"
-                onClick={() =>
-                  setPage((current) =>
-                    Math.max(1, current - 1),
-                  )
-                }
-                disabled={page <= 1 || isFetching}
-                className="inline-flex h-8 items-center justify-center rounded-sm border border-border px-2.5 text-xs font-medium transition-colors hover:bg-muted disabled:pointer-events-none disabled:opacity-40 sm:h-9 sm:px-3 sm:text-sm"
-              >
-                Previous
-              </button>
-            </div>
-
-            <p
-              className="whitespace-nowrap text-center text-[10px] text-muted-foreground sm:text-sm"
-              aria-live="polite"
-            >
-              Page {page} of {totalPages}
-            </p>
-
-            <div className="justify-self-end">
-              <button
-                type="button"
-                onClick={() =>
-                  setPage((current) =>
-                    Math.min(totalPages, current + 1),
-                  )
-                }
-                disabled={
-                  page >= totalPages || isFetching
-                }
-                className="inline-flex h-8 items-center justify-center rounded-sm border border-border px-2.5 text-xs font-medium transition-colors hover:bg-muted disabled:pointer-events-none disabled:opacity-40 sm:h-9 sm:px-3 sm:text-sm"
-              >
-                Next
-              </button>
-            </div>
-          </div>
-        )}
-
+      {/* Bottom pagination */}
+{!isLoading &&
+  !uploadsError &&
+  totalCount >= PAGE_SIZE && (
+    <MyUploadsPagination
+      page={page}
+      totalPages={totalPages}
+      isFetching={isFetching}
+      onPrevious={() =>
+        setPage((current) =>
+          Math.max(1, current - 1),
+        )
+      }
+      onNext={() =>
+        setPage((current) =>
+          Math.min(totalPages, current + 1),
+        )
+      }
+    />
+  )}
       <AlertDialog
         open={pendingDelete !== null}
         onOpenChange={(open) => {

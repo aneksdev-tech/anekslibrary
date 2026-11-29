@@ -53,6 +53,67 @@ export const Route = createFileRoute("/_authenticated/library")({
 
 const PAGE_SIZE = 24;
 
+function LibraryPagination({
+  page,
+  totalPages,
+  isLoading,
+  setPage,
+}: {
+  page: number;
+  totalPages: number;
+  isLoading: boolean;
+  setPage: React.Dispatch<React.SetStateAction<number>>;
+}) {
+  if (totalPages <= 1) return null;
+
+  return (
+    <div className="border-border">
+      <div className="grid grid-cols-3 items-center gap-2">
+        {/* Previous */}
+        <div className="flex justify-start">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={page <= 1 || isLoading}
+            onClick={() =>
+              setPage((current) => Math.max(1, current - 1))
+            }
+            className="h-9 text-xs sm:text-sm bg-muted"
+          >
+            <ChevronLeft className="mr-1 h-4 w-4" />
+            Previous
+          </Button>
+        </div>
+
+        {/* Page indicator */}
+        <span className="whitespace-nowrap text-center text-xs text-muted-foreground">
+          Page {page} of {totalPages}
+        </span>
+
+        {/* Next */}
+        <div className="flex justify-end">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={page >= totalPages || isLoading}
+            onClick={() =>
+              setPage((current) =>
+                Math.min(totalPages, current + 1),
+              )
+            }
+            className="h-9 text-xs sm:text-sm bg-muted"
+          >
+            Next
+            <ChevronRight className="ml-1 h-4 w-4" />
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function LibraryPage() {
   const [q, setQ] = useState("");
   const [category, setCategory] = useState(ALL_OPTION);
@@ -212,9 +273,9 @@ function LibraryPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="mt-1 font-display text-lg font-semibold sm:text-3xl">
+        <p className="text-xs uppercase tracking-[0.2em] text-gold">
           Library
-        </h1>
+        </p>
 
         <h2 className="mt-1 font-display text-lg font-semibold sm:text-3xl">
           Browse approved resources
@@ -470,6 +531,16 @@ function LibraryPage() {
         </div>
       </div>
 
+      {/* Top pagination */}
+{!isLoading && !isError && data.length === PAGE_SIZE && (
+  <LibraryPagination
+    page={page}
+    totalPages={totalPages}
+    isLoading={isLoading}
+    setPage={setPage}
+  />
+)}
+
       {/* Resource list */}
       <div>
         {isLoading ? (
@@ -508,57 +579,15 @@ function LibraryPage() {
         )}
       </div>
 
-      {/* Pagination */}
-      {!isLoading && !isError && data.length === PAGE_SIZE && (
-        <div className="border-t border-border pt-4">
-          {totalPages > 1 && (
-            <div className="grid grid-cols-3 items-center gap-2">
-              {/* Previous: far left */}
-              <div className="flex justify-start">
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  disabled={page <= 1 || isLoading}
-                  onClick={() =>
-                    setPage((current) =>
-                      Math.max(1, current - 1),
-                    )
-                  }
-                  className="h-9 text-xs sm:text-sm"
-                >
-                  <ChevronLeft className="mr-1 h-4 w-4" />
-                  Previous
-                </Button>
-              </div>
-
-              {/* Page indicator: exact center */}
-              <span className="whitespace-nowrap text-center text-xs text-muted-foreground">
-                Page {page} of {totalPages}
-              </span>
-
-              {/* Next: far right */}
-              <div className="flex justify-end">
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  disabled={page >= totalPages || isLoading}
-                  onClick={() =>
-                    setPage((current) =>
-                      Math.min(totalPages, current + 1),
-                    )
-                  }
-                  className="h-9 text-xs sm:text-sm"
-                >
-                  Next
-                  <ChevronRight className="ml-1 h-4 w-4" />
-                </Button>
-              </div>
-            </div>
-          )}
-        </div>
-      )}
+      {/* Bottom pagination */}
+{!isLoading && !isError && data.length === PAGE_SIZE && (
+  <LibraryPagination
+    page={page}
+    totalPages={totalPages}
+    isLoading={isLoading}
+    setPage={setPage}
+  />
+)}
     </div>
   );
 }
