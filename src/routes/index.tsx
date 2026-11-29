@@ -44,19 +44,23 @@ import { useAuth } from "@/lib/auth";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Aneks Library | Built for Academic Excellence" },
+      {
+        title: "Aneks Library | Your Academic World, Built for Academic Excellence",
+      },
       {
         name: "description",
         content:
-          "A premium academic repository for students, lecturers and researchers. Upload past questions, projects, seminar papers, notes and research.",
+          "Aneks Library is a digital academic resource platform designed for the MOUAU community to discover, access, contribute and preserve learning and research materials.",
       },
       {
         property: "og:title",
-        content: "Aneks Library | Access Academic Resources Instantly",
+        content:
+          "Aneks Library | Your Academic World, Built for Academic Excellence",
       },
       {
         property: "og:description",
-        content: "Built for Academic Excellence",
+        content:
+          "A digital academic resource management, access and distribution platform designed for the MOUAU community. Discover, access, contribute and preserve academic knowledge.",
       },
     ],
   }),
