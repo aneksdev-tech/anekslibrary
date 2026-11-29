@@ -477,6 +477,12 @@ function UserDetailsPage() {
 
   const { userId } = Route.useParams();
 
+  console.log("DOWNLOAD COUNT ID CHECK:", {
+    authenticatedUserId: currentUser?.id,
+    adminRouteUserId: userId,
+    sameUser: currentUser?.id === userId,
+  });
+
   const [pendingAction, setPendingAction] =
     useState<PendingAction>(null);
 
@@ -1891,7 +1897,7 @@ function UserDetailsPage() {
             <section className="rounded-md border border-border bg-card p-4 shadow-soft sm:p-6">
               <SectionHeading
                 title="Usage Summary"
-                description="Recorded account contribution."
+                description="Recorded account activity and contributions."
               />
 
               <div className="mt-4 space-y-4 sm:mt-5">
@@ -1909,7 +1915,7 @@ function UserDetailsPage() {
 
                 <SummaryRow
   icon={Download}
-  label="Downloads Made"
+  label="Total Downloads Made"
   value={
     downloadsMadeLoading
       ? "..."
