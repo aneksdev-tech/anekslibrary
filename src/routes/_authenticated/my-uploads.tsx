@@ -119,7 +119,7 @@ type MyUploadsResponse = {
   resources: UploadResource[];
 };
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 50;
 
 function MyUploadsPagination({
   page,
