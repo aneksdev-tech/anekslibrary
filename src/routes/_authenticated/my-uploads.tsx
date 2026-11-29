@@ -805,9 +805,7 @@ function MyUploads() {
           <span aria-hidden="true">·</span>
 
           <span>
-            {new Date(
-  resource.created_at,
-).toLocaleDateString("en-GB")}
+           {new Date(resource.created_at).toLocaleString("en-GB")}
           </span>
         </div>
 
