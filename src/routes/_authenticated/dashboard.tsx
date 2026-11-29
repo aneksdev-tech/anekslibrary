@@ -583,7 +583,7 @@ function DashboardPage() {
   <span aria-hidden="true">·</span>
 
   <span>
-    {new Date(r.created_at).toLocaleDateString()}
+  {new Date(r.created_at).toLocaleString("en-GB")}
   </span>
 </div>
 
