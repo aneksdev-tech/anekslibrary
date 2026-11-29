@@ -124,59 +124,68 @@ function ErrorComponent({
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
-  { charSet: "utf-8" },
-  { name: "viewport", content: "width=device-width, initial-scale=1" },
-  {
-    title: "Aneks Library | Your Academic World, Built for Academic Excellence",
-  },
-  {
-    name: "description",
-    content:
-      "Aneks Library is a digital academic resource platform designed for the MOUAU community to discover, access, contribute and preserve learning and research materials.",
-  },
-  {
-    property: "og:title",
-    content: "Aneks Library | Your Academic World, Built for Academic Excellence",
-  },
-  {
-    property: "og:description",
-    content:
-      "A digital academic resource management, access and distribution platform designed for the MOUAU community. Discover, access, contribute and preserve academic knowledge.",
-  },
-  {
-    property: "og:type",
-    content: "website",
-  },
-  {
-    property: "og:url",
-    content: "https://anekslibrary.vercel.app",
-  },
-  {
-    property: "og:image",
-    content: "https://anekslibrary.vercel.app/aneks-library-share.png",
-  },
-  {
-    property: "og:image:type",
-    content: "image/png",
-  },
-  {
-    property: "og:image:width",
-    content: "627",
-  },
-  {
-    property: "og:image:height",
-    content: "627",
-  },
-  {
-    property: "og:image:alt",
-    content: "Aneks Library - Your Academic World, Built for Academic Excellence",
-  },
-  {
-    name: "twitter:image",
-    content: "https://anekslibrary.vercel.app/aneks-library-share.png",
-  },
-  { name: "theme-color", content: "#064e3b" },
-],
+      { charSet: "utf-8" },
+      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      {
+        title: "Aneks Library | Your Academic World, Built for Academic Excellence",
+      },
+      {
+        name: "description",
+        content:
+          "Aneks Library is a digital academic resource platform designed for the MOUAU community to discover, access, contribute and preserve learning and research materials.",
+      },
+      {
+        property: "og:title",
+        content: "Aneks Library | Your Academic World, Built for Academic Excellence",
+      },
+      {
+        property: "og:description",
+        content:
+          "A digital academic resource management, access and distribution platform designed for the MOUAU community. Discover, access, contribute and preserve academic knowledge.",
+      },
+      {
+        property: "og:type",
+        content: "website",
+      },
+      {
+        property: "og:url",
+        content: "https://anekslibrary.vercel.app",
+      },
+      {
+        property: "og:image",
+        content: "https://anekslibrary.vercel.app/aneks-library-share.png",
+      },
+      {
+        property: "og:image:type",
+        content: "image/png",
+      },
+      {
+        property: "og:image:width",
+        content: "627",
+      },
+      {
+        property: "og:image:height",
+        content: "627",
+      },
+      {
+        property: "og:image:alt",
+        content: "Aneks Library - Your Academic World, Built for Academic Excellence",
+      },
+      {
+        name: "twitter:title",
+        content: "Aneks Library | Your Academic World, Built for Academic Excellence",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "A digital academic resource management, access and distribution platform designed for the MOUAU community. Discover, access, contribute and preserve academic knowledge.",
+      },
+      {
+        name: "twitter:image",
+        content: "https://anekslibrary.vercel.app/aneks-library-share.png",
+      },
+      { name: "theme-color", content: "#064e3b" },
+    ],
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.png", type: "image/x-icon" },
