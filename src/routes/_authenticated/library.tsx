@@ -3,18 +3,39 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { useAccess } from "@/hooks/useAccess";
 import { supabase } from "@/integrations/supabase/client";
-import { colleges, levels, semesters, getDepartments, ALL_OPTION } from "@/lib/academicData";
+import {
+  colleges,
+  levels,
+  semesters,
+  getDepartments,
+  ALL_OPTION,
+} from "@/lib/academicData";
 import { useAuth } from "@/lib/auth";
-import { Bookmark, ChevronLeft, BookOpen, Building2, GraduationCap, School, CalendarDays, ChevronRight, Download, Search, Filter, Eye, Loader2, X } from "lucide-react";
+import {
+  Bookmark,
+  ChevronLeft,
+  BookOpen,
+  Building2,
+  GraduationCap,
+  School,
+  CalendarDays,
+  ChevronRight,
+  Download,
+  Search,
+  Filter,
+  Eye,
+  Loader2,
+  X,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Calendar } from "@/components/ui/calendar";
 import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { toast } from "sonner";
 import { EmptyState } from "./dashboard";
 import { ResourceTypeBadge } from "@/components/ResourceTypeBadge";
@@ -32,39 +53,9 @@ export const Route = createFileRoute("/_authenticated/library")({
 
 const PAGE_SIZE = 24;
 
-function parseDateValue(value: string): Date | undefined {
-  if (!value) return undefined;
-
-  const [year, month, day] = value.split("-").map(Number);
-
-  if (!year || !month || !day) return undefined;
-
-  return new Date(year, month - 1, day);
-}
-
-function formatDateDisplay(value: string): string {
-  const date = parseDateValue(value);
-
-  if (!date) return "DD/MM/YYYY";
-
-  const day = String(date.getDate()).padStart(2, "0");
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const year = date.getFullYear();
-
-  return `${day}/${month}/${year}`;
-}
-
-function formatDateValue(date: Date): string {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-
-  return `${year}-${month}-${day}`;
-}
-
 function LibraryPage() {
   const [q, setQ] = useState("");
-  const [category, setCategory] = useState<string>(ALL_OPTION);
+  const [category, setCategory] = useState(ALL_OPTION);
   const [sort, setSort] = useState<
     "newest" | "oldest" | "downloads" | "bookmarks"
   >("newest");
@@ -73,11 +64,9 @@ function LibraryPage() {
   const [department, setDepartment] = useState(ALL_OPTION);
   const [level, setLevel] = useState(ALL_OPTION);
   const [semester, setSemester] = useState(ALL_OPTION);
-  const [dateFrom, setDateFrom] = useState("");
-  const [dateTo, setDateTo] = useState("");
   const [page, setPage] = useState(1);
 
-  const findResourcesRef = useRef<HTMLDivElement>(null);
+  const findResourcesRef = useRef<HTMLDivElement | null>(null);
   const previousPageRef = useRef(page);
   const pendingScrollRef = useRef(false);
 
@@ -96,8 +85,6 @@ function LibraryPage() {
     department,
     level,
     semester,
-    dateFrom,
-    dateTo,
     sort,
   ]);
 
@@ -128,8 +115,6 @@ function LibraryPage() {
       department,
       level,
       semester,
-      dateFrom,
-      dateTo,
       sort,
       page,
       PAGE_SIZE,
@@ -147,8 +132,6 @@ function LibraryPage() {
           p_sort: sort,
           p_page_size: PAGE_SIZE,
           p_page: page,
-          p_date_from: dateFrom || undefined,
-          p_date_to: dateTo || undefined,
         },
       );
 
@@ -214,8 +197,6 @@ function LibraryPage() {
     department !== ALL_OPTION ||
     level !== ALL_OPTION ||
     semester !== ALL_OPTION ||
-    dateFrom !== "" ||
-    dateTo !== "" ||
     sort !== "newest";
 
   const clearFilters = () => {
@@ -225,21 +206,19 @@ function LibraryPage() {
     setDepartment(ALL_OPTION);
     setLevel(ALL_OPTION);
     setSemester(ALL_OPTION);
-    setDateFrom("");
-    setDateTo("");
     setSort("newest");
   };
 
   return (
-    <div className="space-y-5 sm:space-y-6">
+    <div className="space-y-5">
       <div>
-        <p className="text-[10px] uppercase tracking-[0.2em] text-gold sm:text-xs">
-          Library
-        </p>
-
         <h1 className="mt-1 font-display text-lg font-semibold sm:text-3xl">
-          Browse approved resources
+          Library
         </h1>
+
+        <h2 className="mt-1 font-display text-lg font-semibold sm:text-3xl">
+          Browse approved resources
+        </h2>
 
         <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
           Search, filter and download the collective
@@ -272,28 +251,59 @@ function LibraryPage() {
             />
           </div>
 
-          {/* Category */}
-          <div className="min-w-0">
-            <Select
-              value={category}
-              onValueChange={setCategory}
-            >
-              <SelectTrigger className="h-9 text-xs sm:h-10 sm:text-sm">
-                <SelectValue placeholder="Category" />
-              </SelectTrigger>
+          {/* Category and Sort */}
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
+            {/* Category */}
+            <div className="min-w-0">
+              <Select
+                value={category}
+                onValueChange={setCategory}
+              >
+                <SelectTrigger className="h-9 text-xs sm:h-10 sm:text-sm">
+                  <SelectValue placeholder="Category" />
+                </SelectTrigger>
 
-              <SelectContent>
-                <SelectItem value={ALL_OPTION}>
-                  All Categories
-                </SelectItem>
-
-                {cats?.map((c) => (
-                  <SelectItem key={c.id} value={c.id}>
-                    {c.name}
+                <SelectContent>
+                  <SelectItem value={ALL_OPTION}>
+                    All Categories
                   </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+
+                  {cats?.map((c) => (
+                    <SelectItem key={c.id} value={c.id}>
+                      {c.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            {/* Sort */}
+            <div className="min-w-0">
+              <Select
+                value={sort}
+                onValueChange={(value) =>
+                  setSort(value as typeof sort)
+                }
+              >
+                <SelectTrigger
+                  id="library-sort"
+                  className="h-9 w-full min-w-0 px-3 text-xs sm:h-10 sm:text-sm"
+                >
+                  <SelectValue />
+                </SelectTrigger>
+
+                <SelectContent>
+                  <SelectItem value="newest">Newest</SelectItem>
+                  <SelectItem value="oldest">Oldest</SelectItem>
+                  <SelectItem value="downloads">
+                    Most downloaded
+                  </SelectItem>
+                  <SelectItem value="bookmarks">
+                    Most bookmarked
+                  </SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
           </div>
 
           {/* College and department */}
@@ -413,130 +423,6 @@ function LibraryPage() {
                   ))}
                 </SelectContent>
               </Select>
-            </div>
-          </div>
-
-          {/* Sort and date range */}
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
-
-            {/* Sort */}
-            <div className="col-span-2 min-w-0 sm:col-span-1">
-              <Select
-                value={sort}
-                onValueChange={(value) =>
-                  setSort(value as typeof sort)
-                }
-              >
-                <SelectTrigger
-                  id="library-sort"
-                  className="h-10 w-full min-w-0 px-3 text-xs sm:text-sm"
-                >
-                  <SelectValue />
-                </SelectTrigger>
-
-                <SelectContent>
-                  <SelectItem value="newest">Newest</SelectItem>
-                  <SelectItem value="oldest">Oldest</SelectItem>
-                  <SelectItem value="downloads">
-                    Most downloaded
-                  </SelectItem>
-                  <SelectItem value="bookmarks">
-                    Most bookmarked
-                  </SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-
-            {/* Date from */}
-            <div className="min-w-0">
-              <Popover>
-                <PopoverTrigger asChild>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    className="h-10 w-full min-w-0 bg-card justify-between px-2 text-xs font-normal sm:text-sm"
-                  >
-                    <span
-                      className={
-                        dateFrom
-                          ? "text-foreground"
-                          : "text-muted-foreground"
-                      }
-                    >
-                      {formatDateDisplay(dateFrom)}
-                    </span>
-
-                    <CalendarDays className="h-4 w-4 shrink-0 text-muted-foreground" />
-                  </Button>
-                </PopoverTrigger>
-
-                <PopoverContent
-                  className="w-auto p-0"
-                  align="start"
-                >
-                  <Calendar
-                    mode="single"
-                    selected={parseDateValue(dateFrom)}
-                    onSelect={(date) => {
-                      if (date) {
-                        setDateFrom(formatDateValue(date));
-                      }
-                    }}
-                    disabled={
-                      dateTo
-                        ? { after: parseDateValue(dateTo)! }
-                        : undefined
-                    }
-                    initialFocus
-                  />
-                </PopoverContent>
-              </Popover>
-            </div>
-
-            {/* Date to */}
-            <div className="min-w-0">
-              <Popover>
-                <PopoverTrigger asChild>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    className="h-10 w-full min-w-0 bg-card justify-between px-2 text-xs font-normal sm:text-sm"
-                  >
-                    <span
-                      className={
-                        dateTo
-                          ? "text-foreground"
-                          : "text-muted-foreground"
-                      }
-                    >
-                      {formatDateDisplay(dateTo)}
-                    </span>
-
-                    <CalendarDays className="h-4 w-4 shrink-0 text-muted-foreground" />
-                  </Button>
-                </PopoverTrigger>
-
-                <PopoverContent
-                  className="w-auto p-0"
-                  align="end"
-                >
-                  <Calendar
-                    mode="single"
-                    selected={parseDateValue(dateTo)}
-                    onSelect={(date) => {
-                      if (date) {
-                        setDateTo(formatDateValue(date));
-                      }
-                    }}
-                    disabled={
-                      dateFrom
-                        ? { before: parseDateValue(dateFrom)! }
-                        : undefined
-                    }
-                    initialFocus
-                  />
-                </PopoverContent>
-              </Popover>
             </div>
           </div>
         </div>
@@ -804,20 +690,19 @@ export function ResourceCard({
     r.category_name?.trim() || "Uncategorized";
 
   return (
-    <article className="group flex flex-col rounded-sm border border-border bg-card p-3 shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-elegant sm:p-5">
-      <div className="mb-2.5 flex items-center justify-between gap-2 sm:mb-3">
-        <span className="min-w-0 flex-1 truncate text-[10px] uppercase font-medium text-gold sm:text-xs">
+    <article className="flex h-full flex-col rounded-sm border border-border bg-card p-3 shadow-soft sm:p-4">
+      <div className="mb-2 flex items-start justify-between gap-2">
+        <span className="text-xs font-medium text-gold">
           {categoryName}
         </span>
-        <div className="shrink-0">
-          <ResourceTypeBadge
-            filePath={r.file_type ? `.${r.file_type}` : ""}
-          />
-        </div>
+
+        <ResourceTypeBadge
+          filePath={r.file_type ? `.${r.file_type}` : ""}
+        />
       </div>
 
       <h3 className="line-clamp-2 font-display text-[13px] font-semibold leading-snug sm:text-[13px]">
-       {r.title}
+        {r.title}
       </h3>
 
       {r.description && (
@@ -865,7 +750,7 @@ export function ResourceCard({
 
       <div className="mt-auto flex items-center justify-between pt-4 text-[10px] text-muted-foreground sm:pt-5 sm:text-xs">
         <span>
-          {new Date(r.created_at).toLocaleDateString()}
+          {new Date(r.created_at).toLocaleDateString("en-GB")}
         </span>
 
         <span className="inline-flex items-center gap-2.5 sm:gap-3">
@@ -873,6 +758,7 @@ export function ResourceCard({
             <Download className="h-3 w-3" />
             {r.download_count}
           </span>
+
           <span className="inline-flex items-center gap-1">
             <Bookmark className="h-3 w-3" />
             {r.bookmark_count}
@@ -886,7 +772,7 @@ export function ResourceCard({
             asChild
             variant="outline"
             size="sm"
-            className="h-8 w-full text-xs sm:h-9 sm:text-sm bg-muted"
+            className="h-8 w-full bg-muted text-xs sm:h-9 sm:text-sm"
             disabled={previewing}
           >
             <Link
@@ -916,7 +802,7 @@ export function ResourceCard({
 
         {profile?.primary_role !== "guest" && (
           <Button
-            className="h-8 shrink-0 px-2 sm:h-9 bg-muted"
+            className="h-8 shrink-0 bg-muted px-2 sm:h-9"
             variant="outline"
             size="sm"
             onClick={() => toggleBookmark.mutate()}
