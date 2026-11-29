@@ -389,7 +389,7 @@ function PublicProfilePage() {
           <span aria-hidden="true">·</span>
 
           <span>
-            {new Date(resource.created_at).toLocaleDateString()}
+           {new Date(resource.created_at).toLocaleString("en-GB")}
           </span>
         </div>
       </div>
