@@ -2140,7 +2140,7 @@ function formatRoleLabel(value: string) {
 }
 
 function formatDateTime(value: string) {
-  return new Date(value).toLocaleString();
+  return new Date(value).toLocaleString("en-GB");
 }
 
 function formatFileSize(bytes: number) {
