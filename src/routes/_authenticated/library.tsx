@@ -312,7 +312,7 @@ function LibraryPage() {
             />
           </div>
 
-          {/* Category and Sort */}
+          {/* Category and Semester */}
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
             {/* Category */}
             <div className="min-w-0">
@@ -338,30 +338,26 @@ function LibraryPage() {
               </Select>
             </div>
 
-            {/* Sort */}
+            {/* Semester */}
             <div className="min-w-0">
               <Select
-                value={sort}
-                onValueChange={(value) =>
-                  setSort(value as typeof sort)
-                }
+                value={semester}
+                onValueChange={setSemester}
               >
-                <SelectTrigger
-                  id="library-sort"
-                  className="h-9 w-full min-w-0 px-3 text-xs sm:h-10 sm:text-sm"
-                >
-                  <SelectValue />
+                <SelectTrigger className="h-9 text-xs sm:h-10 sm:text-sm">
+                  <SelectValue placeholder="Semester" />
                 </SelectTrigger>
 
                 <SelectContent>
-                  <SelectItem value="newest">Newest</SelectItem>
-                  <SelectItem value="oldest">Oldest</SelectItem>
-                  <SelectItem value="downloads">
-                    Most downloaded
+                  <SelectItem value={ALL_OPTION}>
+                    Both Semesters
                   </SelectItem>
-                  <SelectItem value="bookmarks">
-                    Most bookmarked
-                  </SelectItem>
+
+                  {semesters.map((item) => (
+                    <SelectItem key={item} value={item}>
+                      {item}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </div>
@@ -436,7 +432,7 @@ function LibraryPage() {
             </div>
           </div>
 
-          {/* Level and semester */}
+          {/* Level and Sort */}
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
             {/* Level */}
             <div className="min-w-0">
@@ -462,26 +458,30 @@ function LibraryPage() {
               </Select>
             </div>
 
-            {/* Semester */}
+            {/* Sort */}
             <div className="min-w-0">
               <Select
-                value={semester}
-                onValueChange={setSemester}
+                value={sort}
+                onValueChange={(value) =>
+                  setSort(value as typeof sort)
+                }
               >
-                <SelectTrigger className="h-9 text-xs sm:h-10 sm:text-sm">
-                  <SelectValue placeholder="Semester" />
+                <SelectTrigger
+                  id="library-sort"
+                  className="h-9 w-full min-w-0 px-3 text-xs sm:h-10 sm:text-sm"
+                >
+                  <SelectValue />
                 </SelectTrigger>
 
                 <SelectContent>
-                  <SelectItem value={ALL_OPTION}>
-                    Both Semesters
+                  <SelectItem value="newest">Newest</SelectItem>
+                  <SelectItem value="oldest">Oldest</SelectItem>
+                  <SelectItem value="downloads">
+                    Most downloaded
                   </SelectItem>
-
-                  {semesters.map((item) => (
-                    <SelectItem key={item} value={item}>
-                      {item}
-                    </SelectItem>
-                  ))}
+                  <SelectItem value="bookmarks">
+                    Most bookmarked
+                  </SelectItem>
                 </SelectContent>
               </Select>
             </div>
