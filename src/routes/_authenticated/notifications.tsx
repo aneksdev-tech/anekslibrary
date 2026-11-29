@@ -293,10 +293,12 @@ if (isRejected || isDeleted) {
   )}
                         <div className="mt-1.5 flex items-center justify-between gap-2 sm:mt-2">
                         <p className="min-w-0 text-[10px] text-muted-foreground sm:text-xs">
-                          {new Date(
-                            n.created_at,
-                          ).toLocaleString()}
-                        </p>
+                          {new Date(n.created_at).toLocaleString("en-GB", {
+  hour: "numeric",
+  minute: "2-digit",
+  hour12: true,
+})
+</p>
 
                         {!n.read && (
                           <button
