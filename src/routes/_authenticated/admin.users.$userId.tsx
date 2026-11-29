@@ -667,6 +667,30 @@ function UserDetailsPage() {
 });
 
   const {
+  data: approvedDownloadsMade = 0,
+  isLoading: approvedDownloadsMadeLoading,
+} = useQuery({
+  queryKey: ["admin-user-approved-downloads", userId],
+
+  queryFn: async () => {
+    const { count, error } = await supabase
+      .from("downloads")
+      .select("id, resources!inner(id)", {
+        count: "exact",
+        head: true,
+      })
+      .eq("user_id", userId)
+      .eq("resources.status", "approved");
+
+    if (error) throw error;
+
+    return count ?? 0;
+  },
+
+  enabled: hasAdminAccess && !!userId,
+});
+
+  const {
     data: auditHistory,
     isLoading: auditHistoryLoading,
   } = useQuery<UserAuditLog[]>({
@@ -1920,6 +1944,15 @@ function UserDetailsPage() {
     downloadsMadeLoading
       ? "..."
       : downloadsMade.toLocaleString()
+  }
+/>
+      <SummaryRow
+  icon={Download}
+  label="Approved Resource Downloads"
+  value={
+    approvedDownloadsMadeLoading
+      ? "..."
+      : approvedDownloadsMade.toLocaleString()
   }
 />
               </div>
