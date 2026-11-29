@@ -144,15 +144,19 @@ function DashboardPage() {
             ),
 
           supabase
-            .from("downloads")
-            .select("id", {
-              count: "exact",
-              head: true,
-            })
-            .eq(
-              "user_id",
-              user!.id,
-            ),
+  .from("downloads")
+  .select("id, resources!inner(id)", {
+    count: "exact",
+    head: true,
+  })
+  .eq(
+    "user_id",
+    user!.id,
+  )
+  .eq(
+    "resources.status",
+    "approved",
+  ),
 
           supabase
             .from("bookmarks")
