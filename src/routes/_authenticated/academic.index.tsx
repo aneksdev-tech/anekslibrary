@@ -2,11 +2,12 @@ import { ResourceTypeBadge } from "@/components/ResourceTypeBadge";
 import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { UserRound, Clock2, Search, Check, CheckCircle2, Clock3, ChevronLeft, ChevronRight, Eye, FileText, Loader2, Shield, ShieldCheck, NotebookPen, UserRoundSearch, Presentation, ClipboardList, Microscope, X, XCircle, CalendarDays } from "lucide-react";
-import { BookOpen, Building2, GraduationCap, School, } from "lucide-react";
+import { UserRound, Clock2, Search, Check, CheckCircle2, Clock3, ChevronLeft, ChevronRight, Eye, FileText, Loader2, Shield, ShieldCheck, NotebookPen, UserRoundSearch, Presentation, ClipboardList, Microscope, X, XCircle, CalendarDays, Download } from "lucide-react";
+import { BookOpen, Building2, GraduationCap, School } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
+import { downloadResource } from "@/lib/download";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { EmptyState } from "./dashboard";
@@ -111,18 +112,18 @@ export const Route = createFileRoute(
 )({
   beforeLoad: async ({ location }) => {
     const {
-  data: { session },
-} = await supabase.auth.getSession();
+      data: { session },
+    } = await supabase.auth.getSession();
 
     if (!session?.user) {
-  throw redirect({
-    to: "/auth",
-    search: {
-      mode: "login",
-      next: location.pathname,
-    },
-  });
-}
+      throw redirect({
+        to: "/auth",
+        search: {
+          mode: "login",
+          next: location.pathname,
+        },
+      });
+    }
 
     const { data: profile, error } = await supabase
       .from("private_profiles")
@@ -150,11 +151,11 @@ export const Route = createFileRoute(
         profile.primary_role
       )
     ) {
-  throw redirect({
-    to: "/dashboard",
-    replace: true,
-  });
-}
+      throw redirect({
+        to: "/dashboard",
+        replace: true,
+      });
+    }
   },
 
   head: () => ({
@@ -231,6 +232,36 @@ function AcademicApprovals() {
   const navigate = useNavigate();
   const qc = useQueryClient();
 
+  const [downloadingResourceId, setDownloadingResourceId] =
+    useState<string | null>(null);
+
+  const handleDownload = async (resource: Resource) => {
+    if (
+      resource.status !== "pending" &&
+      resource.status !== "approved"
+    ) {
+      return;
+    }
+
+    if (downloadingResourceId) {
+      return;
+    }
+
+    try {
+      setDownloadingResourceId(resource.id);
+
+      await downloadResource(resource.id);
+    } catch (error) {
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Could not download the resource.",
+      );
+    } finally {
+      setDownloadingResourceId(null);
+    }
+  };
+
   const [previewResource, setPreviewResource] = useState<{
     id: string;
     title: string;
@@ -249,9 +280,9 @@ function AcademicApprovals() {
   const [categoryFilter, setCategoryFilter] = useState(ALL_OPTION);
 
   const [sortOrder, setSortOrder] = useState<
-  "newest" | "oldest"
+    "newest" | "oldest"
   >("oldest");
-  
+
   const [dateFrom, setDateFrom] = useState("");
   const [dateTo, setDateTo] = useState("");
 
@@ -261,11 +292,10 @@ function AcademicApprovals() {
   const previousPageRef = useRef(page);
   const pendingScrollRef = useRef(false);
 
-
-const departments =
-  collegeFilter === ALL_OPTION
-    ? []
-    : getDepartments(collegeFilter);
+  const departments =
+    collegeFilter === ALL_OPTION
+      ? []
+      : getDepartments(collegeFilter);
 
   /*
    * Reset pagination whenever a filter, sort order,
@@ -285,31 +315,31 @@ const departments =
     dateTo,
   ]);
 
-/*
- * Keep the page reactive if the lecturer's role or status
- * changes while the page is open.
- */
-useEffect(() => {
-  if (loading || !profile || !user) {
-    return;
-  }
+  /*
+   * Keep the page reactive if the lecturer's role or status
+   * changes while the page is open.
+   */
+  useEffect(() => {
+    if (loading || !profile || !user) {
+      return;
+    }
 
-  if (
-    profile.status !== "active" ||
-    !roles?.some((role) =>
-      ["admin", "co-admin", "lecturer"].includes(role)
-    )
-  ) {
-    toast.error(
-      "Your account no longer has permission to access the Academic Workspace.",
-    );
+    if (
+      profile.status !== "active" ||
+      !roles?.some((role) =>
+        ["admin", "co-admin", "lecturer"].includes(role)
+      )
+    ) {
+      toast.error(
+        "Your account no longer has permission to access the Academic Workspace.",
+      );
 
-    navigate({
-      to: "/dashboard",
-      replace: true,
-    });
-  }
-}, [loading, profile, user, roles, navigate]);
+      navigate({
+        to: "/dashboard",
+        replace: true,
+      });
+    }
+  }, [loading, profile, user, roles, navigate]);
 
   /*
    * The RPC performs filtering, sorting, counting and pagination
@@ -362,69 +392,69 @@ useEffect(() => {
     },
   });
 
-const resources = queueData?.resources ?? [];
-const totalCount = queueData?.totalCount ?? 0;
-const pendingCount = queueData?.pendingCount ?? 0;
-const totalPages = Math.max(
-  1,
-  Math.ceil(totalCount / PAGE_SIZE),
-);
+  const resources = queueData?.resources ?? [];
+  const totalCount = queueData?.totalCount ?? 0;
+  const pendingCount = queueData?.pendingCount ?? 0;
+  const totalPages = Math.max(
+    1,
+    Math.ceil(totalCount / PAGE_SIZE),
+  );
 
-const firstResult =
-  totalCount === 0 ? 0 : (page - 1) * PAGE_SIZE + 1;
+  const firstResult =
+    totalCount === 0 ? 0 : (page - 1) * PAGE_SIZE + 1;
 
-const lastResult = Math.min(
-  page * PAGE_SIZE,
-  totalCount,
-);
+  const lastResult = Math.min(
+    page * PAGE_SIZE,
+    totalCount,
+  );
 
-/*
- * Remember that a page change requires scrolling to the queue heading.
- */
-useEffect(() => {
-  if (previousPageRef.current === page) return;
+  /*
+   * Remember that a page change requires scrolling to the queue heading.
+   */
+  useEffect(() => {
+    if (previousPageRef.current === page) return;
 
-  previousPageRef.current = page;
-  pendingScrollRef.current = true;
-}, [page]);
+    previousPageRef.current = page;
+    pendingScrollRef.current = true;
+  }, [page]);
 
-/*
- * Scroll after the requested page's data has finished loading.
- */
-useEffect(() => {
-  if (
-    !pendingScrollRef.current ||
-    isLoading ||
-    isError ||
-    !queueData
-  ) {
-    return;
-  }
+  /*
+   * Scroll after the requested page's data has finished loading.
+   */
+  useEffect(() => {
+    if (
+      !pendingScrollRef.current ||
+      isLoading ||
+      isError ||
+      !queueData
+    ) {
+      return;
+    }
 
-  const header = pendingResourcesHeaderRef.current;
+    const header = pendingResourcesHeaderRef.current;
 
-  if (!header) return;
+    if (!header) return;
 
-  pendingScrollRef.current = false;
+    pendingScrollRef.current = false;
 
-  header.scrollIntoView({
-    behavior: "smooth",
-    block: "start",
-  });
-}, [page, isLoading, isError, queueData]);
+    header.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }, [page, isLoading, isError, queueData]);
 
-/*
- * If an action removes the last resource from the current page,
- * return to the last valid page after the count updates.
- * Wait for the current query to finish before validating the page.
- */
-useEffect(() => {
-  if (isLoading || isError || !queueData) return;
+  /*
+   * If an action removes the last resource from the current page,
+   * return to the last valid page after the count updates.
+   * Wait for the current query to finish before validating the page.
+   */
+  useEffect(() => {
+    if (isLoading || isError || !queueData) return;
 
-  if (page > totalPages) {
-    setPage(totalPages);
-  }
-}, [page, totalPages, isLoading, isError, queueData]);
+    if (page > totalPages) {
+      setPage(totalPages);
+    }
+  }, [page, totalPages, isLoading, isError, queueData]);
 
   const { data: cats } = useQuery({
     queryKey: ["categories"],
@@ -668,7 +698,7 @@ useEffect(() => {
         <div
           ref={pendingResourcesHeaderRef}
           className="scroll-mt-20 flex items-center gap-2.5 border-b border-border pb-3 sm:gap-3 sm:pb-4"
-          >
+        >
           <div className="grid h-8 w-8 shrink-0 place-items-center rounded-sm bg-muted sm:h-9 sm:w-9">
             <Clock3 className="h-3.5 w-3.5 text-muted-foreground sm:h-4 sm:w-4" />
           </div>
@@ -693,647 +723,674 @@ useEffect(() => {
           </div>
         </div>
 
-{/* Filters */}
-<div className="rounded-sm border border-border bg-card p-3 shadow-soft sm:p-4">
-  <div className="space-y-2.5 sm:space-y-3">
-    {/* Search */}
-    <div className="relative">
-      <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground sm:h-4 sm:w-4" />
-  
-      <Input
-        placeholder="Search title, course code, description…"
-        value={searchQuery}
-        onChange={(event) =>
-          setSearchQuery(event.target.value)
-        }
-        aria-label="Search pending resources"
-        className="h-9 pl-9 text-xs sm:h-10 sm:text-sm"
-      />
-    </div>
-  
-    {/* Category */}
-      <div className="min-w-0">
-        <Select
-          value={categoryFilter}
-          onValueChange={setCategoryFilter}
-        >
-          <SelectTrigger className="h-9 text-xs sm:h-10 sm:text-sm">
-            <SelectValue placeholder="Category" />
-          </SelectTrigger>
-  
-          <SelectContent>
-            <SelectItem value={ALL_OPTION}>
-              All Categories
-            </SelectItem>
-  
-            {cats?.map((category) => (
-              <SelectItem
-                key={category.id}
-                value={category.id}
+        {/* Filters */}
+        <div className="rounded-sm border border-border bg-card p-3 shadow-soft sm:p-4">
+          <div className="space-y-2.5 sm:space-y-3">
+            {/* Search */}
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground sm:h-4 sm:w-4" />
+
+              <Input
+                placeholder="Search title, course code, description…"
+                value={searchQuery}
+                onChange={(event) =>
+                  setSearchQuery(event.target.value)
+                }
+                aria-label="Search pending resources"
+                className="h-9 pl-9 text-xs sm:h-10 sm:text-sm"
+              />
+            </div>
+
+            {/* Category */}
+            <div className="min-w-0">
+              <Select
+                value={categoryFilter}
+                onValueChange={setCategoryFilter}
               >
-                {category.name}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
-  
-      {/* College and department */}
-      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
-        {/* College */}
-        <div className="min-w-0">
-          <Select
-            value={collegeFilter}
-            onValueChange={(value) => {
-              setCollegeFilter(value);
-              setDepartmentFilter(ALL_OPTION);
-            }}
-          >
-            <SelectTrigger className="h-9 text-xs sm:h-10 sm:text-sm">
-              <SelectValue placeholder="College" />
-            </SelectTrigger>
-  
-            <SelectContent>
-              <SelectItem value={ALL_OPTION}>
-                All Colleges
-              </SelectItem>
-  
-              {colleges.map((college) => (
-                <SelectItem
-                  key={college.id}
-                  value={college.id}
+                <SelectTrigger className="h-9 text-xs sm:h-10 sm:text-sm">
+                  <SelectValue placeholder="Category" />
+                </SelectTrigger>
+
+                <SelectContent>
+                  <SelectItem value={ALL_OPTION}>
+                    All Categories
+                  </SelectItem>
+
+                  {cats?.map((category) => (
+                    <SelectItem
+                      key={category.id}
+                      value={category.id}
+                    >
+                      {category.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            {/* College and department */}
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
+              {/* College */}
+              <div className="min-w-0">
+                <Select
+                  value={collegeFilter}
+                  onValueChange={(value) => {
+                    setCollegeFilter(value);
+                    setDepartmentFilter(ALL_OPTION);
+                  }}
                 >
-                  <>
-                    <span className="sm:hidden">
-                      {college.id}
-                    </span>
-  
-                    <span className="hidden sm:inline">
-                      {college.name} ({college.id})
-                    </span>
-                  </>
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-  
-        {/* Department */}
-        <div className="min-w-0">
-          <Select
-            value={departmentFilter}
-            onValueChange={setDepartmentFilter}
-            disabled={collegeFilter === ALL_OPTION}
-          >
-            <SelectTrigger
-              className={`h-9 text-xs sm:h-10 sm:text-sm ${
-                collegeFilter === ALL_OPTION
-                  ? "opacity-60"
-                  : ""
-              }`}
-            >
-              <SelectValue placeholder="Department" />
-            </SelectTrigger>
-  
-            <SelectContent>
-              <SelectItem value={ALL_OPTION}>
-                All Departments
-              </SelectItem>
-  
-              {departments.map((department) => (
-                <SelectItem
-                  key={department}
-                  value={department}
+                  <SelectTrigger className="h-9 text-xs sm:h-10 sm:text-sm">
+                    <SelectValue placeholder="College" />
+                  </SelectTrigger>
+
+                  <SelectContent>
+                    <SelectItem value={ALL_OPTION}>
+                      All Colleges
+                    </SelectItem>
+
+                    {colleges.map((college) => (
+                      <SelectItem
+                        key={college.id}
+                        value={college.id}
+                      >
+                        <>
+                          <span className="sm:hidden">
+                            {college.id}
+                          </span>
+
+                          <span className="hidden sm:inline">
+                            {college.name} ({college.id})
+                          </span>
+                        </>
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              {/* Department */}
+              <div className="min-w-0">
+                <Select
+                  value={departmentFilter}
+                  onValueChange={setDepartmentFilter}
+                  disabled={collegeFilter === ALL_OPTION}
                 >
-                  {department}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-      </div>
-  
-      {/* Level and semester */}
-      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
-        {/* Level */}
-        <div className="min-w-0">
-          <Select
-            value={levelFilter}
-            onValueChange={setLevelFilter}
-          >
-            <SelectTrigger className="h-9 text-xs sm:h-10 sm:text-sm">
-              <SelectValue placeholder="Level" />
-            </SelectTrigger>
-  
-            <SelectContent>
-              <SelectItem value={ALL_OPTION}>
-                All Levels
-              </SelectItem>
-  
-              {levels.map((item) => (
-                <SelectItem key={item} value={item}>
-                  {item}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-  
-        {/* Semester */}
-        <div className="min-w-0">
-          <Select
-            value={semesterFilter}
-            onValueChange={setSemesterFilter}
-          >
-            <SelectTrigger className="h-9 text-xs sm:h-10 sm:text-sm">
-              <SelectValue placeholder="Semester" />
-            </SelectTrigger>
-  
-            <SelectContent>
-    <SelectItem value={ALL_OPTION}>
-      Both Semesters
-    </SelectItem>
-  
-    {semesters.map((item) => (
-      <SelectItem key={item} value={item}>
-        {item}
-      </SelectItem>
-    ))}
-  </SelectContent>
-          </Select>
-        </div>
-      </div>
-  
-      
-  {/* Sort and date range */}
-  <div className="grid grid-cols-1 items-end gap-2.5 lg:grid-cols-2 lg:gap-3">
-  
-    {/* Sort */}
-    <div className="min-w-0">
-      <Select
-        value={sortOrder}
-        onValueChange={(value) =>
-          setSortOrder(value as "newest" | "oldest")
-        }
-      >
-        <SelectTrigger
-          id="academic-sort"
-          className="h-9 w-full min-w-0 px-3 text-xs sm:h-10 sm:text-sm"
-        >
-          <SelectValue />
-        </SelectTrigger>
-  
-        <SelectContent>
-          <SelectItem value="newest">Newest</SelectItem>
-          <SelectItem value="oldest">Oldest</SelectItem>
-        </SelectContent>
-      </Select>
-    </div>
-  
-    {/* Date range */}
-    <div className="grid min-w-0 grid-cols-2 gap-2.5 sm:gap-3">
-  
-      {/* Date from */}
-      <div className="min-w-0">
-        <Popover>
-          <PopoverTrigger asChild>
-            <Button
-              type="button"
-              variant="outline"
-              aria-label="Filter academic resources from this date"
-              className="h-9 w-full min-w-0 justify-between bg-card px-2 text-xs font-normal sm:h-10 sm:text-sm"
-            >
-              <span
-                className={
-                  dateFrom
-                    ? "text-foreground"
-                    : "text-muted-foreground"
-                }
-              >
-                {formatDateDisplay(dateFrom)}
-              </span>
-  
-              <CalendarDays className="h-4 w-4 shrink-0 text-muted-foreground" />
-            </Button>
-          </PopoverTrigger>
-  
-          <PopoverContent
-            className="w-auto p-0"
-            align="start"
-          >
-            <Calendar
-              mode="single"
-              selected={parseDateValue(dateFrom)}
-              onSelect={(date) => {
-                if (date) {
-                  setDateFrom(formatDateValue(date));
-                }
-              }}
-              disabled={
-                dateTo
-                  ? { after: parseDateValue(dateTo)! }
-                  : undefined
-              }
-              initialFocus
-            />
-          </PopoverContent>
-        </Popover>
-      </div>
-  
-      {/* Date to */}
-      <div className="min-w-0">
-        <Popover>
-          <PopoverTrigger asChild>
-            <Button
-              type="button"
-              variant="outline"
-              aria-label="Filter academic resources up to this date"
-              className="h-9 w-full min-w-0 justify-between bg-card px-2 text-xs font-normal sm:h-10 sm:text-sm"
-            >
-              <span
-                className={
-                  dateTo
-                    ? "text-foreground"
-                    : "text-muted-foreground"
-                }
-              >
-                {formatDateDisplay(dateTo)}
-              </span>
-  
-              <CalendarDays className="h-4 w-4 shrink-0 text-muted-foreground" />
-            </Button>
-          </PopoverTrigger>
-  
-          <PopoverContent
-            className="w-auto p-0"
-            align="end"
-          >
-            <Calendar
-              mode="single"
-              selected={parseDateValue(dateTo)}
-              onSelect={(date) => {
-                if (date) {
-                  setDateTo(formatDateValue(date));
-                }
-              }}
-              disabled={
-                dateFrom
-                  ? { before: parseDateValue(dateFrom)! }
-                  : undefined
-              }
-              initialFocus
-            />
-          </PopoverContent>
-        </Popover>
-      </div>
-    </div>
-  </div>
-  </div>
+                  <SelectTrigger
+                    className={`h-9 text-xs sm:h-10 sm:text-sm ${
+                      collegeFilter === ALL_OPTION
+                        ? "opacity-60"
+                        : ""
+                    }`}
+                  >
+                    <SelectValue placeholder="Department" />
+                  </SelectTrigger>
 
-  {/* Result count and clear filters */}
-  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
-    <p className="pl-2 text-xs text-gold sm:text-sm">
-      {isLoading ? (
-        "Loading resource count…"
-      ) : totalCount === 0 ? (
-        <>
-          Showing{" "}
-          <span className="font-semibold text-gold">
-            0
-          </span>{" "}
-          resources
-        </>
-      ) : (
-        <>
-          Showing{" "}
-          <span className="font-semibold text-gold">
-            {firstResult}–{lastResult}
-          </span>{" "}
-          of{" "}
-          <span className="font-semibold text-gold">
-            {totalCount}
-          </span>{" "}
-          {" "}
-          {totalCount === 1 ? "resource" : "resources"}
-        </>
-      )}
-    </p>
+                  <SelectContent>
+                    <SelectItem value={ALL_OPTION}>
+                      All Departments
+                    </SelectItem>
 
-    {hasActiveFilters && (
-      <Button
-        type="button"
-        variant="ghost"
-        size="sm"
-        onClick={clearFilters}
-        className="inline-flex h-7 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap px-2 pr-3 text-xs text-gold sm:h-8"
-      >
-        <X className="h-3.5 w-3.5 shrink-0" />
-        <span>Clear filters</span>
-      </Button>
-    )}
-  </div>
-</div>
-
-{/* Top pagination */}
-{!isLoading &&
-  !isError &&
-  totalCount > 0 &&
-  totalPages > 1 && (
-    <AcademicPagination
-      page={page}
-      totalPages={totalPages}
-      isLoading={isLoading}
-      onPrevious={() =>
-        setPage((current) => Math.max(1, current - 1))
-      }
-      onNext={() =>
-        setPage((current) =>
-          Math.min(totalPages, current + 1),
-        )
-      }
-    />
-  )}
-
-{/* Resource queue */}
-        <div>
-        <div>
-          {isLoading ? (
-            <div className="p-8 text-center text-xs text-muted-foreground sm:p-10 sm:text-sm">
-              <div className="flex items-center justify-center gap-1.5 sm:gap-2">
-                <Loader2 className="h-3.5 w-3.5 animate-spin sm:h-4 sm:w-4" />
-                Loading review queue…
+                    {departments.map((department) => (
+                      <SelectItem
+                        key={department}
+                        value={department}
+                      >
+                        {department}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
             </div>
-          ) : isError ? (
-            <div className="p-6 text-center sm:p-8">
-              <p className="text-sm font-medium text-destructive">
-                Could not load the review queue.
-              </p>
-              <p className="mt-2 text-xs text-muted-foreground">
-                {queueError instanceof Error
-                  ? queueError.message
-                  : "An unexpected error occurred."}
-              </p>
+
+            {/* Level and semester */}
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
+              {/* Level */}
+              <div className="min-w-0">
+                <Select
+                  value={levelFilter}
+                  onValueChange={setLevelFilter}
+                >
+                  <SelectTrigger className="h-9 text-xs sm:h-10 sm:text-sm">
+                    <SelectValue placeholder="Level" />
+                  </SelectTrigger>
+
+                  <SelectContent>
+                    <SelectItem value={ALL_OPTION}>
+                      All Levels
+                    </SelectItem>
+
+                    {levels.map((item) => (
+                      <SelectItem key={item} value={item}>
+                        {item}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              {/* Semester */}
+              <div className="min-w-0">
+                <Select
+                  value={semesterFilter}
+                  onValueChange={setSemesterFilter}
+                >
+                  <SelectTrigger className="h-9 text-xs sm:h-10 sm:text-sm">
+                    <SelectValue placeholder="Semester" />
+                  </SelectTrigger>
+
+                  <SelectContent>
+                    <SelectItem value={ALL_OPTION}>
+                      Both Semesters
+                    </SelectItem>
+
+                    {semesters.map((item) => (
+                      <SelectItem key={item} value={item}>
+                        {item}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+
+            {/* Sort and date range */}
+            <div className="grid grid-cols-1 items-end gap-2.5 lg:grid-cols-2 lg:gap-3">
+              {/* Sort */}
+              <div className="min-w-0">
+                <Select
+                  value={sortOrder}
+                  onValueChange={(value) =>
+                    setSortOrder(value as "newest" | "oldest")
+                  }
+                >
+                  <SelectTrigger
+                    id="academic-sort"
+                    className="h-9 w-full min-w-0 px-3 text-xs sm:h-10 sm:text-sm"
+                  >
+                    <SelectValue />
+                  </SelectTrigger>
+
+                  <SelectContent>
+                    <SelectItem value="newest">Newest</SelectItem>
+                    <SelectItem value="oldest">Oldest</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              {/* Date range */}
+              <div className="grid min-w-0 grid-cols-2 gap-2.5 sm:gap-3">
+                {/* Date from */}
+                <div className="min-w-0">
+                  <Popover>
+                    <PopoverTrigger asChild>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        aria-label="Filter academic resources from this date"
+                        className="h-9 w-full min-w-0 justify-between bg-card px-2 text-xs font-normal sm:h-10 sm:text-sm"
+                      >
+                        <span
+                          className={
+                            dateFrom
+                              ? "text-foreground"
+                              : "text-muted-foreground"
+                          }
+                        >
+                          {formatDateDisplay(dateFrom)}
+                        </span>
+
+                        <CalendarDays className="h-4 w-4 shrink-0 text-muted-foreground" />
+                      </Button>
+                    </PopoverTrigger>
+
+                    <PopoverContent
+                      className="w-auto p-0"
+                      align="start"
+                    >
+                      <Calendar
+                        mode="single"
+                        selected={parseDateValue(dateFrom)}
+                        onSelect={(date) => {
+                          if (date) {
+                            setDateFrom(formatDateValue(date));
+                          }
+                        }}
+                        disabled={
+                          dateTo
+                            ? { after: parseDateValue(dateTo)! }
+                            : undefined
+                        }
+                        initialFocus
+                      />
+                    </PopoverContent>
+                  </Popover>
+                </div>
+
+                {/* Date to */}
+                <div className="min-w-0">
+                  <Popover>
+                    <PopoverTrigger asChild>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        aria-label="Filter academic resources up to this date"
+                        className="h-9 w-full min-w-0 justify-between bg-card px-2 text-xs font-normal sm:h-10 sm:text-sm"
+                      >
+                        <span
+                          className={
+                            dateTo
+                              ? "text-foreground"
+                              : "text-muted-foreground"
+                          }
+                        >
+                          {formatDateDisplay(dateTo)}
+                        </span>
+
+                        <CalendarDays className="h-4 w-4 shrink-0 text-muted-foreground" />
+                      </Button>
+                    </PopoverTrigger>
+
+                    <PopoverContent
+                      className="w-auto p-0"
+                      align="end"
+                    >
+                      <Calendar
+                        mode="single"
+                        selected={parseDateValue(dateTo)}
+                        onSelect={(date) => {
+                          if (date) {
+                            setDateTo(formatDateValue(date));
+                          }
+                        }}
+                        disabled={
+                          dateFrom
+                            ? { before: parseDateValue(dateFrom)! }
+                            : undefined
+                        }
+                        initialFocus
+                      />
+                    </PopoverContent>
+                  </Popover>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Result count and clear filters */}
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
+            <p className="pl-2 text-xs text-gold sm:text-sm">
+              {isLoading ? (
+                "Loading resource count…"
+              ) : totalCount === 0 ? (
+                <>
+                  Showing{" "}
+                  <span className="font-semibold text-gold">
+                    0
+                  </span>{" "}
+                  resources
+                </>
+              ) : (
+                <>
+                  Showing{" "}
+                  <span className="font-semibold text-gold">
+                    {firstResult}–{lastResult}
+                  </span>{" "}
+                  of{" "}
+                  <span className="font-semibold text-gold">
+                    {totalCount}
+                  </span>{" "}
+                  {totalCount === 1 ? "resource" : "resources"}
+                </>
+              )}
+            </p>
+
+            {hasActiveFilters && (
               <Button
                 type="button"
-                variant="outline"
-                className="mt-4"
-                onClick={() => {
-                  void qc.invalidateQueries({
-                    queryKey: ["academic-pending-resources"],
-                  });
-                }}
+                variant="ghost"
+                size="sm"
+                onClick={clearFilters}
+                className="inline-flex h-7 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap px-2 pr-3 text-xs text-gold sm:h-8"
               >
-                Try again
+                <X className="h-3.5 w-3.5 shrink-0" />
+                <span>Clear filters</span>
               </Button>
-            </div>
-          ) : resources.length > 0 ? (
-            <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 xl:grid-cols-3">
-              {resources.map((resource) => {
-                const isProcessing =
-                  decisionLoading &&
-                  decide.variables?.id === resource.id;
-            
-                const canPreview =
-                  resource.file_size > 0 &&
-                  resource.status === "pending";
-            
-                const categoryName =
-                  resource.category?.deleted_at == null &&
-                  resource.category?.name?.trim()
-                    ? resource.category.name.trim()
-                    : "Uncategorized";
-            
-                const collegeLabel = resource.college
-                  ? getResourceScopeLabel(resource.college, "college")
-                  : "";
-            
-                const collegeShort =
-                  collegeLabel.match(/\((.*?)\)/)?.[1] ??
-                  collegeLabel;
-            
-                const departmentLabel = resource.department
-                  ? getResourceScopeLabel(resource.department, "department")
-                  : "";
-            
-                const levelLabel = resource.level
-                  ? getResourceScopeLabel(resource.level, "level")
-                  : "";
-            
-                const semesterLabel = resource.semester
-                  ? getResourceScopeLabel(resource.semester, "semester")
-                  : "";
-            
-                return (
-                  <li
-                    key={resource.id}
-                    className="group flex min-w-0 flex-col rounded-sm border border-border bg-card p-3 shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-elegant sm:p-5"
-                  >
-                    {/* Category and file type */}
-                    <div className="mb-2.5 flex items-center justify-between gap-2 sm:mb-3">
-                      <span className="min-w-0 flex-1 truncate text-[10px] font-medium uppercase text-gold sm:text-xs">
-                        {categoryName}
-                      </span>
-            
-                      <div className="shrink-0">
-                        <ResourceTypeBadge
-                          filePath={resource.file_name || ""}
-                        />
-                      </div>
-                    </div>
-            
-                    {/* Resource title */}
-                    <h3 className="line-clamp-2 font-display text-[13px] font-semibold leading-snug sm:text-[13px]">
-                     {resource.title}
-                    </h3>
-            
-                    {/* Filename */}
-                    <p className="mt-2 break-all text-xs text-muted-foreground">
-              {resource.file_name || "Unnamed file"}
-              <span className="mx-1">·</span>
-              <span>{formatFileSize(resource.file_size)}</span>
-            </p>
-                    {/* Description */}
-                    {resource.description && (
-                      <p className="mt-1.5 line-clamp-2 text-xs text-muted-foreground sm:mt-2 sm:text-xs">
-                        {resource.description}
-                      </p>
-                    )}
-            
-                    {/* Academic details */}
-                    <div className="mt-2.5 space-y-1.5 text-xs sm:mt-3 sm:space-y-2 sm:text-sm">
-                      {resource.course_code?.trim() && (
-                        <div className="flex min-w-0 items-center gap-2.5 text-muted-foreground sm:gap-3">
-                          <BookOpen className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
-                          <span className="min-w-0 break-words">
-                            {resource.course_code.trim()}
-                          </span>
-                        </div>
-                      )}
-            
-                      {resource.college?.trim() && (
-                        <div className="flex min-w-0 items-center gap-2.5 text-muted-foreground sm:gap-3">
-                          <School className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
-                          <span className="min-w-0 break-words">
-                            {collegeShort}
-                          </span>
-                        </div>
-                      )}
-            
-                      {resource.department?.trim() && (
-                        <div className="flex min-w-0 items-center gap-2.5 text-muted-foreground sm:gap-3">
-                          <Building2 className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
-                          <span className="min-w-0 break-words">
-                            {departmentLabel}
-                          </span>
-                        </div>
-                      )}
-            
-                      {resource.level?.trim() && (
-                        <div className="flex min-w-0 items-center gap-2.5 text-muted-foreground sm:gap-3">
-                          <GraduationCap className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
-                          <span className="min-w-0 break-words">
-                            {levelLabel}
-                          </span>
-                        </div>
-                      )}
-            
-                      {resource.semester?.trim() && (
-                        <div className="flex min-w-0 items-center gap-2.5 text-muted-foreground sm:gap-3">
-                          <CalendarDays className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
-                          <span className="min-w-0 break-words">
-                            {semesterLabel}
-                          </span>
-                        </div>
-                      )}
-                    </div>
-            
-                    {/* Uploader and submission information */}
-                    <div className="pt-2 space-y-3 border-border">
-                      <div className="space-y-1.5">
-                        {/* Uploader */}
-                        <div className="flex min-w-0 items-center gap-2.5 text-muted-foreground sm:gap-3">
-                          <UserRound className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
-                          <span className="min-w-0 break-words text-[10px] sm:text-xs">
-                            {resource.uploader?.full_name?.trim() ||
-                              resource.uploader?.email?.trim() ||
-                              "Unknown"}
-                          </span>
-                        </div>
-                    
-                        {/* Date and time */}
-                        <div className="flex min-w-0 pt-0.5 items-center gap-2.5 text-muted-foreground sm:gap-3">
-                          <Clock2 className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
-                          <span className="min-w-0 break-words text-[10px] sm:text-xs">
-                            {formatDateTime(resource.created_at)}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-            
-                    {/* Resource actions */}
-                    <div className="mt-3 flex flex-row gap-1.5 border-t border-border pt-3 sm:mt-4 sm:gap-2">
-                      {canPreview && (
-                        <Button
-                          type="button"
-                          variant="outline"
-                          disabled={decisionLoading}
-                          onClick={() =>
-                            setPreviewResource({
-                              id: resource.id,
-                              title: resource.title,
-                              file_path: resource.file_path,
-                            })
-                          }
-                          className="h-8 min-w-0 flex-1 gap-0 bg-muted px-1 text-xs sm:h-9 sm:text-sm"
-                        >
-                          <Eye className="mr-1 h-3.5 w-3.5" />
-                          Preview
-                        </Button>
-                      )}
-            
-                      <Button
-                        type="button"
-                        variant="outline"
-                        disabled={decisionLoading}
-                        onClick={() =>
-                          requestReject(
-                            resource.id,
-                            resource.file_path,
-                            resource.title,
-                          )
-                        }
-                        className="h-8 min-w-0 flex-1 gap-0 bg-muted px-1 text-xs text-destructive transition-colors hover:border-destructive/30 hover:bg-destructive/5 hover:text-destructive sm:h-9 sm:text-sm"
-                      >
-                        {isProcessing &&
-                        !decide.variables?.approve ? (
-                          <Loader2 className="mr-1 h-3.5 w-3.5 animate-spin" />
-                        ) : (
-                          <X className="mr-1 h-3.5 w-3.5" />
-                        )}
-                        Reject
-                      </Button>
-            
-                      <Button
-                        type="button"
-                        variant="outline"
-                        disabled={decisionLoading}
-                        onClick={() =>
-                          requestApprove(
-                            resource.id,
-                            resource.file_path,
-                            resource.title,
-                          )
-                        }
-                        className="h-8 min-w-0 flex-1 gap-0 bg-muted px-1 text-xs text-primary transition-colors hover:border-primary/30 hover:bg-primary/5 sm:h-9 sm:text-sm"
-                      >
-                        {isProcessing &&
-                        decide.variables?.approve ? (
-                          <Loader2 className="mr-1 h-3.5 w-3.5 animate-spin" />
-                        ) : (
-                          <Check className="mr-1 h-3.5 w-3.5" />
-                        )}
-                        Approve
-                      </Button>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          ) : hasActiveFilters ? (
-            <EmptyState
-              title="No matching resources"
-              desc="No pending resources match the selected filters."
-            />
-          ) : (
-            <EmptyState
-              title="No pending resources"
-              desc="No resources are waiting for academic review right now."
-            />
-          )}
+            )}
           </div>
         </div>
 
-{/* Bottom pagination */}
-{!isLoading &&
-  !isError &&
-  totalCount > 0 &&
-  totalPages > 1 && (
-    <AcademicPagination
-      page={page}
-      totalPages={totalPages}
-      isLoading={isLoading}
-      onPrevious={() =>
-        setPage((current) => Math.max(1, current - 1))
-      }
-      onNext={() =>
-        setPage((current) =>
-          Math.min(totalPages, current + 1),
-        )
-      }
-    />
-  )}
-</section>
+        {/* Top pagination */}
+        {!isLoading &&
+          !isError &&
+          totalCount > 0 &&
+          totalPages > 1 && (
+            <AcademicPagination
+              page={page}
+              totalPages={totalPages}
+              isLoading={isLoading}
+              onPrevious={() =>
+                setPage((current) => Math.max(1, current - 1))
+              }
+              onNext={() =>
+                setPage((current) =>
+                  Math.min(totalPages, current + 1),
+                )
+              }
+            />
+          )}
+
+        {/* Resource queue */}
+        <div>
+          <div>
+            {isLoading ? (
+              <div className="p-8 text-center text-xs text-muted-foreground sm:p-10 sm:text-sm">
+                <div className="flex items-center justify-center gap-1.5 sm:gap-2">
+                  <Loader2 className="h-3.5 w-3.5 animate-spin sm:h-4 sm:w-4" />
+                  Loading review queue…
+                </div>
+              </div>
+            ) : isError ? (
+              <div className="p-6 text-center sm:p-8">
+                <p className="text-sm font-medium text-destructive">
+                  Could not load the review queue.
+                </p>
+                <p className="mt-2 text-xs text-muted-foreground">
+                  {queueError instanceof Error
+                    ? queueError.message
+                    : "An unexpected error occurred."}
+                </p>
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="mt-4"
+                  onClick={() => {
+                    void qc.invalidateQueries({
+                      queryKey: ["academic-pending-resources"],
+                    });
+                  }}
+                >
+                  Try again
+                </Button>
+              </div>
+            ) : resources.length > 0 ? (
+              <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 xl:grid-cols-3">
+                {resources.map((resource) => {
+                  const isProcessing =
+                    decisionLoading &&
+                    decide.variables?.id === resource.id;
+
+                  const isDownloading =
+                    downloadingResourceId === resource.id;
+
+                  const canPreview =
+                    resource.file_size > 0 &&
+                    resource.status === "pending";
+
+                  const categoryName =
+                    resource.category?.deleted_at == null &&
+                    resource.category?.name?.trim()
+                      ? resource.category.name.trim()
+                      : "Uncategorized";
+
+                  const collegeLabel = resource.college
+                    ? getResourceScopeLabel(resource.college, "college")
+                    : "";
+
+                  const collegeShort =
+                    collegeLabel.match(/\((.*?)\)/)?.[1] ??
+                    collegeLabel;
+
+                  const departmentLabel = resource.department
+                    ? getResourceScopeLabel(resource.department, "department")
+                    : "";
+
+                  const levelLabel = resource.level
+                    ? getResourceScopeLabel(resource.level, "level")
+                    : "";
+
+                  const semesterLabel = resource.semester
+                    ? getResourceScopeLabel(resource.semester, "semester")
+                    : "";
+
+                  return (
+                    <li
+                      key={resource.id}
+                      className="group flex min-w-0 flex-col rounded-sm border border-border bg-card p-3 shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-elegant sm:p-5"
+                    >
+                      {/* Category and file type */}
+                      <div className="mb-2.5 flex items-center justify-between gap-2 sm:mb-3">
+                        <span className="min-w-0 flex-1 truncate text-[10px] font-medium uppercase text-gold sm:text-xs">
+                          {categoryName}
+                        </span>
+
+                        <div className="shrink-0">
+                          <ResourceTypeBadge
+                            filePath={resource.file_name || ""}
+                          />
+                        </div>
+                      </div>
+
+                      {/* Resource title */}
+                      <h3 className="line-clamp-2 font-display text-[13px] font-semibold leading-snug sm:text-[13px]">
+                        {resource.title}
+                      </h3>
+
+                      {/* Filename */}
+                      <p className="mt-2 break-all text-xs text-muted-foreground">
+                        {resource.file_name || "Unnamed file"}
+                        <span className="mx-1">·</span>
+                        <span>{formatFileSize(resource.file_size)}</span>
+                      </p>
+
+                      {/* Description */}
+                      {resource.description && (
+                        <p className="mt-1.5 line-clamp-2 text-xs text-muted-foreground sm:mt-2 sm:text-xs">
+                          {resource.description}
+                        </p>
+                      )}
+
+                      {/* Academic details */}
+                      <div className="mt-2.5 space-y-1.5 text-xs sm:mt-3 sm:space-y-2 sm:text-sm">
+                        {resource.course_code?.trim() && (
+                          <div className="flex min-w-0 items-center gap-2.5 text-muted-foreground sm:gap-3">
+                            <BookOpen className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+                            <span className="min-w-0 break-words">
+                              {resource.course_code.trim()}
+                            </span>
+                          </div>
+                        )}
+
+                        {resource.college?.trim() && (
+                          <div className="flex min-w-0 items-center gap-2.5 text-muted-foreground sm:gap-3">
+                            <School className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+                            <span className="min-w-0 break-words">
+                              {collegeShort}
+                            </span>
+                          </div>
+                        )}
+
+                        {resource.department?.trim() && (
+                          <div className="flex min-w-0 items-center gap-2.5 text-muted-foreground sm:gap-3">
+                            <Building2 className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+                            <span className="min-w-0 break-words">
+                              {departmentLabel}
+                            </span>
+                          </div>
+                        )}
+
+                        {resource.level?.trim() && (
+                          <div className="flex min-w-0 items-center gap-2.5 text-muted-foreground sm:gap-3">
+                            <GraduationCap className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+                            <span className="min-w-0 break-words">
+                              {levelLabel}
+                            </span>
+                          </div>
+                        )}
+
+                        {resource.semester?.trim() && (
+                          <div className="flex min-w-0 items-center gap-2.5 text-muted-foreground sm:gap-3">
+                            <CalendarDays className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+                            <span className="min-w-0 break-words">
+                              {semesterLabel}
+                            </span>
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Uploader and submission information */}
+                      <div className="pt-2 space-y-3 border-border">
+                        <div className="space-y-1.5">
+                          {/* Uploader */}
+                          <div className="flex min-w-0 items-center gap-2.5 text-muted-foreground sm:gap-3">
+                            <UserRound className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+                            <span className="min-w-0 break-words text-[10px] sm:text-xs">
+                              {resource.uploader?.full_name?.trim() ||
+                                resource.uploader?.email?.trim() ||
+                                "Unknown"}
+                            </span>
+                          </div>
+
+                          {/* Date and time */}
+                          <div className="flex min-w-0 pt-0.5 items-center gap-2.5 text-muted-foreground sm:gap-3">
+                            <Clock2 className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+                            <span className="min-w-0 break-words text-[10px] sm:text-xs">
+                              {formatDateTime(resource.created_at)}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Resource actions */}
+                      <div className="mt-3 grid grid-cols-2 gap-1.5 border-t border-border pt-3 sm:mt-4 sm:gap-2">
+                        {canPreview && (
+                          <Button
+                            type="button"
+                            variant="outline"
+                            disabled={
+                              decisionLoading ||
+                              Boolean(downloadingResourceId)
+                            }
+                            onClick={() =>
+                              setPreviewResource({
+                                id: resource.id,
+                                title: resource.title,
+                                file_path: resource.file_path,
+                              })
+                            }
+                            className="h-8 min-w-0 gap-0 bg-muted px-1 text-xs sm:h-9 sm:text-sm"
+                          >
+                            <Eye className="mr-1 h-3.5 w-3.5" />
+                            Preview
+                          </Button>
+                        )}
+
+                        <Button
+                          type="button"
+                          variant="outline"
+                          disabled={
+                            decisionLoading ||
+                            Boolean(downloadingResourceId)
+                          }
+                          onClick={() => handleDownload(resource)}
+                          className="h-8 min-w-0 gap-0 bg-muted px-1 text-xs sm:h-9 sm:text-sm"
+                        >
+                          {isDownloading ? (
+                            <Loader2 className="mr-1 h-3.5 w-3.5 animate-spin" />
+                          ) : (
+                            <Download className="mr-1 h-3.5 w-3.5" />
+                          )}
+                          Download
+                        </Button>
+
+                        <Button
+                          type="button"
+                          variant="outline"
+                          disabled={
+                            decisionLoading ||
+                            Boolean(downloadingResourceId)
+                          }
+                          onClick={() =>
+                            requestReject(
+                              resource.id,
+                              resource.file_path,
+                              resource.title,
+                            )
+                          }
+                          className="h-8 min-w-0 gap-0 bg-muted px-1 text-xs text-destructive transition-colors hover:border-destructive/30 hover:bg-destructive/5 hover:text-destructive sm:h-9 sm:text-sm"
+                        >
+                          {isProcessing &&
+                          !decide.variables?.approve ? (
+                            <Loader2 className="mr-1 h-3.5 w-3.5 animate-spin" />
+                          ) : (
+                            <X className="mr-1 h-3.5 w-3.5" />
+                          )}
+                          Reject
+                        </Button>
+
+                        <Button
+                          type="button"
+                          variant="outline"
+                          disabled={
+                            decisionLoading ||
+                            Boolean(downloadingResourceId)
+                          }
+                          onClick={() =>
+                            requestApprove(
+                              resource.id,
+                              resource.file_path,
+                              resource.title,
+                            )
+                          }
+                          className="h-8 min-w-0 gap-0 bg-muted px-1 text-xs text-primary transition-colors hover:border-primary/30 hover:bg-primary/5 sm:h-9 sm:text-sm"
+                        >
+                          {isProcessing &&
+                          decide.variables?.approve ? (
+                            <Loader2 className="mr-1 h-3.5 w-3.5 animate-spin" />
+                          ) : (
+                            <Check className="mr-1 h-3.5 w-3.5" />
+                          )}
+                          Approve
+                        </Button>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : hasActiveFilters ? (
+              <EmptyState
+                title="No matching resources"
+                desc="No pending resources match the selected filters."
+              />
+            ) : (
+              <EmptyState
+                title="No pending resources"
+                desc="No resources are waiting for academic review right now."
+              />
+            )}
+          </div>
+        </div>
+
+        {/* Bottom pagination */}
+        {!isLoading &&
+          !isError &&
+          totalCount > 0 &&
+          totalPages > 1 && (
+            <AcademicPagination
+              page={page}
+              totalPages={totalPages}
+              isLoading={isLoading}
+              onPrevious={() =>
+                setPage((current) => Math.max(1, current - 1))
+              }
+              onNext={() =>
+                setPage((current) =>
+                  Math.min(totalPages, current + 1),
+                )
+              }
+            />
+          )}
+      </section>
 
       {/* Resource decision dialog */}
       <AlertDialog
@@ -1584,25 +1641,25 @@ function PreviewModal({
   const { data: previewUrl, isLoading } = useQuery({
     queryKey: ["academic-preview-url", resource.id],
 
-queryFn: async () => {
-  const {
-    data: { session },
-  } = await supabase.auth.getSession();
+    queryFn: async () => {
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
 
-  if (!session?.access_token) {
-    throw new Error(
-      "Your session has expired. Please sign in again.",
-    );
-  }
+      if (!session?.access_token) {
+        throw new Error(
+          "Your session has expired. Please sign in again.",
+        );
+      }
 
-  return {
-    url:
-      `${import.meta.env.VITE_SUPABASE_URL}` +
-      `/functions/v1/preview-resource`,
-    accessToken: session.access_token,
-  };
-  },
-});
+      return {
+        url:
+          `${import.meta.env.VITE_SUPABASE_URL}` +
+          `/functions/v1/preview-resource`,
+        accessToken: session.access_token,
+      };
+    },
+  });
 
   return (
     <div
