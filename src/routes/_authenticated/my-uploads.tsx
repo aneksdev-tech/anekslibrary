@@ -806,8 +806,8 @@ function MyUploads() {
 
           <span>
             {new Date(
-              resource.created_at,
-            ).toLocaleDateString()}
+  resource.created_at,
+).toLocaleDateString("en-GB")}
           </span>
         </div>
 
