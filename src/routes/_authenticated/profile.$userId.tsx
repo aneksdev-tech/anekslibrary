@@ -294,7 +294,7 @@ function PublicProfilePage() {
                   </div>
 
                   <div className="mt-0.5 text-[10px] text-muted-foreground sm:mt-1 sm:text-sm">
-                    Resources Uploaded
+                    Approved Uploads{"   "}
                   </div>
                 </div>
 
