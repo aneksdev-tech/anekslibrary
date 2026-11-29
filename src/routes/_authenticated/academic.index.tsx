@@ -22,7 +22,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 
-const PAGE_SIZE = 24;
+const PAGE_SIZE = 54;
 
 function AcademicPagination({
   page,

@@ -100,7 +100,7 @@ export const Route = createFileRoute(
   component: UsersPage,
 });
 
-const PAGE_SIZE = 5;
+const PAGE_SIZE = 50;
 
 function UsersPagination({
   page,

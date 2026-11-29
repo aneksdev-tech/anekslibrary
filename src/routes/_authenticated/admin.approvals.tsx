@@ -89,7 +89,7 @@ export const Route = createFileRoute(
   component: Approvals,
 });
 
-const PAGE_SIZE = 24;
+const PAGE_SIZE = 54;
 
 function ResourcePagination({
   page,

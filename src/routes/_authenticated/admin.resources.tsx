@@ -101,6 +101,61 @@ type AdminResourcesPage = {
 
 const PAGE_SIZE = 10;
 
+function AdminResourcesPagination({
+  page,
+  totalPages,
+  isLoading,
+  onPrevious,
+  onNext,
+}: {
+  page: number;
+  totalPages: number;
+  isLoading: boolean;
+  onPrevious: () => void;
+  onNext: () => void;
+}) {
+  return (
+    <div className="border-border">
+      <div className="grid grid-cols-3 items-center gap-2">
+        {/* Previous: far left */}
+        <div className="flex justify-start">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={page <= 1 || isLoading}
+            onClick={onPrevious}
+            className="h-9 text-xs sm:text-sm bg-muted"
+          >
+            <ChevronLeft className="mr-1 h-4 w-4" />
+            Previous
+          </Button>
+        </div>
+
+        {/* Page indicator: exact center */}
+        <span className="whitespace-nowrap text-center text-xs text-muted-foreground">
+          Page {page} of {totalPages}
+        </span>
+
+        {/* Next: far right */}
+        <div className="flex justify-end">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={page >= totalPages || isLoading}
+            onClick={onNext}
+            className="h-9 text-xs sm:text-sm bg-muted"
+          >
+            Next
+            <ChevronRight className="ml-1 h-4 w-4" />
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 type ResourceEditAudit = {
   id: string;
   resource_id: string;
@@ -1653,6 +1708,28 @@ const availableDepartments =
     </div>
 </div>
 
+{/* Top pagination */}
+{!resourcesLoading &&
+  !resourcesError &&
+  totalCount > 0 &&
+  totalPages > 1 && (
+    <AdminResourcesPagination
+      page={page}
+      totalPages={totalPages}
+      isLoading={resourcesLoading}
+      onPrevious={() =>
+        setPage((current) =>
+          Math.max(1, current - 1),
+        )
+      }
+      onNext={() =>
+        setPage((current) =>
+          Math.min(totalPages, current + 1),
+        )
+      }
+    />
+  )}
+
       {/* Resource list */}
       <div>
         <div className="overflow-hidden rounded-sm border border-border bg-card shadow-soft sm:rounded-sm">
@@ -2222,61 +2299,27 @@ const availableDepartments =
       </div>
       </div>
 
-      {/* Pagination */}
-      {!resourcesLoading &&
-        !resourcesError &&
-        totalCount > 0 && (
-          <div className="border-t border-border pt-4">
-            {totalPages > 1 && (
-              <div className="grid grid-cols-3 items-center gap-2">
-                {/* Previous: far left */}
-                <div className="flex justify-start">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    disabled={page <= 1 || resourcesLoading}
-                    onClick={() =>
-                      setPage((current) =>
-                        Math.max(1, current - 1),
-                      )
-                    }
-                    className="h-9 text-xs sm:text-sm"
-                  >
-                    <ChevronLeft className="mr-1 h-4 w-4" />
-                    Previous
-                  </Button>
-                </div>
-
-                {/* Page indicator: exact center */}
-                <span className="whitespace-nowrap text-center text-xs text-muted-foreground">
-                  Page {page} of {totalPages}
-                </span>
-
-                {/* Next: far right */}
-                <div className="flex justify-end">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    disabled={
-                      page >= totalPages || resourcesLoading
-                    }
-                    onClick={() =>
-                      setPage((current) =>
-                        Math.min(totalPages, current + 1),
-                      )
-                    }
-                    className="h-9 text-xs sm:text-sm"
-                  >
-                    Next
-                    <ChevronRight className="ml-1 h-4 w-4" />
-                  </Button>
-                </div>
-              </div>
-            )}
-          </div>
-        )}
+      {/* Bottom pagination */}
+{!resourcesLoading &&
+  !resourcesError &&
+  totalCount > 0 &&
+  totalPages > 1 && (
+    <AdminResourcesPagination
+      page={page}
+      totalPages={totalPages}
+      isLoading={resourcesLoading}
+      onPrevious={() =>
+        setPage((current) =>
+          Math.max(1, current - 1),
+        )
+      }
+      onNext={() =>
+        setPage((current) =>
+          Math.min(totalPages, current + 1),
+        )
+      }
+    />
+  )}
 
       {/* Edit resource dialog */}
       <AlertDialog
