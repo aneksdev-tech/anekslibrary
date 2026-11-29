@@ -294,7 +294,7 @@ function PublicProfilePage() {
                   </div>
 
                   <div className="mt-0.5 text-[10px] text-muted-foreground sm:mt-1 sm:text-sm">
-                    Uploads
+                    Resources Uploaded
                   </div>
                 </div>
 
@@ -306,7 +306,7 @@ function PublicProfilePage() {
                   </div>
 
                   <div className="mt-0.5 text-[10px] text-muted-foreground sm:mt-1 sm:text-sm">
-                    Downloads
+                    Downloads Received
                   </div>
                 </div>
 
@@ -316,7 +316,7 @@ function PublicProfilePage() {
                   </div>
 
                   <div className="mt-0.5 text-[10px] text-muted-foreground sm:mt-1 sm:text-sm">
-                    Reputation
+                    Reputation Points
                   </div>
                 </div>
               </div>
