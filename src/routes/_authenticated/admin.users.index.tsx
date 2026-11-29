@@ -100,7 +100,62 @@ export const Route = createFileRoute(
   component: UsersPage,
 });
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 5;
+
+function UsersPagination({
+  page,
+  totalPages,
+  isLoading,
+  onPrevious,
+  onNext,
+}: {
+  page: number;
+  totalPages: number;
+  isLoading: boolean;
+  onPrevious: () => void;
+  onNext: () => void;
+}) {
+  return (
+    <div className="border-border">
+      <div className="grid grid-cols-3 items-center gap-2">
+        {/* Previous: far left */}
+        <div className="flex justify-start">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={page <= 1 || isLoading}
+            onClick={onPrevious}
+            className="h-9 text-xs sm:text-sm bg-muted"
+          >
+            <ChevronLeft className="mr-1 h-4 w-4" />
+            Previous
+          </Button>
+        </div>
+
+        {/* Page indicator: exact center */}
+        <span className="whitespace-nowrap text-center text-xs text-muted-foreground">
+          Page {page} of {totalPages}
+        </span>
+
+        {/* Next: far right */}
+        <div className="flex justify-end">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={page >= totalPages || isLoading}
+            onClick={onNext}
+            className="h-9 text-xs sm:text-sm bg-muted"
+          >
+            Next
+            <ChevronRight className="ml-1 h-4 w-4" />
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function parseDateValue(value: string): Date | undefined {
   if (!value) return undefined;
@@ -1350,11 +1405,33 @@ const hasActiveFilters =
           </div>
         </div>
 
+        {/* Top pagination */}
+{!isLoading &&
+  !isError &&
+  totalCount > 0 &&
+  totalPages > 1 && (
+    <UsersPagination
+      page={page}
+      totalPages={totalPages}
+      isLoading={isLoading}
+      onPrevious={() =>
+        setPage((current) =>
+          Math.max(1, current - 1),
+        )
+      }
+      onNext={() =>
+        setPage((current) =>
+          Math.min(totalPages, current + 1),
+        )
+      }
+    />
+  )}
+
         {canViewUserPresence &&
           !isLoading &&
           !isError && (
             <p
-              className="mb-3 ml-5 flex items-center gap-1.5 text-xs text-muted-foreground sm:text-sm"
+              className="mb-3 ml-2 flex items-center gap-1.5 text-xs text-muted-foreground sm:text-sm"
               aria-live="polite"
             >
               <span>
@@ -1799,63 +1876,27 @@ const hasActiveFilters =
           </div>
         </div>
 
-        {/* Pagination */}
-        {!isLoading &&
-          !isError &&
-          totalCount > 0 &&
-          totalPages > 1 && (
-            <div className="border-t border-border pt-4">
-              <div className="grid grid-cols-3 items-center gap-2">
-                {/* Previous: far left */}
-                <div className="flex justify-start">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    disabled={page <= 1 || isLoading}
-                    onClick={() =>
-                      setPage((current) =>
-                        Math.max(1, current - 1),
-                      )
-                    }
-                    className="h-9 text-xs sm:text-sm"
-                  >
-                    <ChevronLeft className="mr-1 h-4 w-4" />
-                    Previous
-                  </Button>
-                </div>
-
-                {/* Page indicator: exact center */}
-                <span className="whitespace-nowrap text-center text-xs text-muted-foreground">
-                  Page {page} of {totalPages}
-                </span>
-
-                {/* Next: far right */}
-                <div className="flex justify-end">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    disabled={
-                      page >= totalPages || isLoading
-                    }
-                    onClick={() =>
-                      setPage((current) =>
-                        Math.min(
-                          totalPages,
-                          current + 1,
-                        ),
-                      )
-                    }
-                    className="h-9 text-xs sm:text-sm"
-                  >
-                    Next
-                    <ChevronRight className="ml-1 h-4 w-4" />
-                  </Button>
-                </div>
-              </div>
-            </div>
-          )}
+        {/* Bottom pagination */}
+{!isLoading &&
+  !isError &&
+  totalCount > 0 &&
+  totalPages > 1 && (
+    <UsersPagination
+      page={page}
+      totalPages={totalPages}
+      isLoading={isLoading}
+      onPrevious={() =>
+        setPage((current) =>
+          Math.max(1, current - 1),
+        )
+      }
+      onNext={() =>
+        setPage((current) =>
+          Math.min(totalPages, current + 1),
+        )
+      }
+    />
+  )}
       </div>
     </>
   );

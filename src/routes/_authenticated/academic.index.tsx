@@ -24,6 +24,58 @@ import {
 
 const PAGE_SIZE = 24;
 
+function AcademicPagination({
+  page,
+  totalPages,
+  isLoading,
+  onPrevious,
+  onNext,
+}: {
+  page: number;
+  totalPages: number;
+  isLoading: boolean;
+  onPrevious: () => void;
+  onNext: () => void;
+}) {
+  return (
+    <div className="border-border">
+      <div className="grid grid-cols-3 items-center gap-2">
+        <div className="flex justify-start">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={page <= 1 || isLoading}
+            onClick={onPrevious}
+            className="h-9 text-xs sm:text-sm bg-muted"
+          >
+            <ChevronLeft className="mr-1 h-4 w-4" />
+            Previous
+          </Button>
+        </div>
+
+        <span className="whitespace-nowrap text-center text-xs text-muted-foreground">
+          Page {page} of {totalPages}
+        </span>
+
+        <div className="flex justify-end">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={page >= totalPages || isLoading}
+            onClick={onNext}
+            className="h-9 text-xs sm:text-sm bg-muted"
+          >
+            Next
+            <ChevronRight className="ml-1 h-4 w-4" />
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function parseDateValue(value: string): Date | undefined {
   if (!value) return undefined;
 
@@ -981,6 +1033,27 @@ useEffect(() => {
     )}
   </div>
 </div>
+
+{/* Top pagination */}
+{!isLoading &&
+  !isError &&
+  totalCount > 0 &&
+  totalPages > 1 && (
+    <AcademicPagination
+      page={page}
+      totalPages={totalPages}
+      isLoading={isLoading}
+      onPrevious={() =>
+        setPage((current) => Math.max(1, current - 1))
+      }
+      onNext={() =>
+        setPage((current) =>
+          Math.min(totalPages, current + 1),
+        )
+      }
+    />
+  )}
+
 {/* Resource queue */}
         <div>
         <div>
@@ -1241,55 +1314,24 @@ useEffect(() => {
           </div>
         </div>
 
-{/* Pagination */}
+{/* Bottom pagination */}
 {!isLoading &&
   !isError &&
   totalCount > 0 &&
   totalPages > 1 && (
-    <div className="border-t border-border pt-4">
-      <div className="grid grid-cols-3 items-center gap-2">
-          {/* Previous: far left */}
-          <div className="flex justify-start">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              disabled={page <= 1 || isLoading}
-              onClick={() =>
-                setPage((current) => Math.max(1, current - 1))
-              }
-              className="h-9 text-xs sm:text-sm"
-            >
-              <ChevronLeft className="mr-1 h-4 w-4" />
-              Previous
-            </Button>
-          </div>
-
-          {/* Page indicator: exact center */}
-          <span className="whitespace-nowrap text-center text-xs text-muted-foreground">
-            Page {page} of {totalPages}
-          </span>
-
-          {/* Next: far right */}
-          <div className="flex justify-end">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              disabled={page >= totalPages || isLoading}
-              onClick={() =>
-                setPage((current) =>
-                  Math.min(totalPages, current + 1),
-                )
-              }
-              className="h-9 text-xs sm:text-sm"
-            >
-              Next
-              <ChevronRight className="ml-1 h-4 w-4" />
-            </Button>
-          </div>
-        </div>
-    </div>
+    <AcademicPagination
+      page={page}
+      totalPages={totalPages}
+      isLoading={isLoading}
+      onPrevious={() =>
+        setPage((current) => Math.max(1, current - 1))
+      }
+      onNext={() =>
+        setPage((current) =>
+          Math.min(totalPages, current + 1),
+        )
+      }
+    />
   )}
 </section>
 
