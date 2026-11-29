@@ -1717,7 +1717,7 @@ useEffect(() => {
 </div>
 
         {/* Resource actions */}
-        <div className="mt-3 flex flex-row gap-1.5 border-t border-border pt-3 sm:mt-4 sm:gap-2">
+        <div className="mt-3 grid grid-cols-2 gap-2 border-t border-border pt-3 sm:mt-4 sm:gap-3">
           {canPreview && (
             <Button
               type="button"
