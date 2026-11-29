@@ -638,6 +638,29 @@ function UserDetailsPage() {
   });
 
   const {
+  data: downloadsMade = 0,
+  isLoading: downloadsMadeLoading,
+} = useQuery<number>({
+  queryKey: ["admin-user-downloads", userId],
+
+  queryFn: async () => {
+    const { count, error } = await supabase
+      .from("downloads")
+      .select("id", {
+        count: "exact",
+        head: true,
+      })
+      .eq("user_id", userId);
+
+    if (error) throw error;
+
+    return count ?? 0;
+  },
+
+  enabled: hasAdminAccess && !!userId,
+});
+
+  const {
     data: auditHistory,
     isLoading: auditHistoryLoading,
   } = useQuery<UserAuditLog[]>({
@@ -1219,7 +1242,7 @@ function UserDetailsPage() {
         </div>
 
         <div className="mt-0.5 text-[10px] text-muted-foreground sm:mt-1 sm:text-sm">
-          Uploads
+          Resources Uploaded
         </div>
       </div>
 
@@ -1229,7 +1252,7 @@ function UserDetailsPage() {
         </div>
 
         <div className="mt-0.5 text-[10px] text-muted-foreground sm:mt-1 sm:text-sm">
-          Downloads
+          Downloads Received
         </div>
       </div>
 
@@ -1239,7 +1262,7 @@ function UserDetailsPage() {
         </div>
 
         <div className="mt-0.5 text-[10px] text-muted-foreground sm:mt-1 sm:text-sm">
-          Reputation
+          Reputation Points
         </div>
       </div>
     </div>
@@ -1874,21 +1897,25 @@ function UserDetailsPage() {
               <div className="mt-4 space-y-4 sm:mt-5">
                 <SummaryRow
                   icon={Upload}
-                  label="Uploads"
+                  label="Resources Uploaded"
                   value={(resources?.length ?? 0).toLocaleString()}
                 />
 
                 <SummaryRow
                   icon={FileText}
-                  label="Approved"
+                  label="Resources Approved"
                   value={approvedResources.length.toLocaleString()}
                 />
 
                 <SummaryRow
-                  icon={Download}
-                  label="Downloads"
-                  value={totalDownloads.toLocaleString()}
-                />
+  icon={Download}
+  label="Downloads Made"
+  value={
+    downloadsMadeLoading
+      ? "..."
+      : downloadsMade.toLocaleString()
+  }
+/>
               </div>
             </section>
 
