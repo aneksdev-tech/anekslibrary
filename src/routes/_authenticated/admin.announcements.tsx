@@ -64,6 +64,19 @@ type PendingToggle = {
   nextIsActive: boolean;
 };
 
+function formatDateTime(value: string) {
+  return new Date(value)
+    .toLocaleString("en-GB", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true,
+    })
+    .replace(/\b(am|pm)\b/gi, (match) => match.toUpperCase());
+}
+
 function AnnouncementsPage() {
   const { user, roles } = useAuth();
 
@@ -1366,7 +1379,7 @@ const clearAnnouncementFilters = () => {
                       <div className="mt-2.5 space-y-1 text-[10px] leading-4 text-muted-foreground sm:mt-3 sm:text-xs sm:leading-normal">
   <p>
     <span className="font-medium text-foreground">Created:</span>{" "}
-    {new Date(announcement.created_at).toLocaleString()}
+    {formatDateTime(announcement.created_at)}
   </p>
 
   <p>
@@ -1385,7 +1398,7 @@ const clearAnnouncementFilters = () => {
         <span className="font-medium text-foreground">
           {getAuditActionLabel(latestAudit.action)}:
         </span>{" "}
-        {new Date(latestAudit.created_at).toLocaleString()}
+        {formatDateTime(latestAudit.created_at)}
       </p>
 
       <p>
@@ -1419,8 +1432,8 @@ const clearAnnouncementFilters = () => {
       <p>
         <span className="font-medium text-foreground">Deleted:</span>{" "}
         {announcement.deleted_at
-          ? new Date(announcement.deleted_at).toLocaleString()
-          : "Unknown"}
+  ? formatDateTime(announcement.deleted_at)
+  : "Unknown"}
       </p>
 
       {announcement.deletion_reason && (
@@ -1571,7 +1584,7 @@ const clearAnnouncementFilters = () => {
               </span>
 
               <span className="text-muted-foreground">
-                {new Date(audit.created_at).toLocaleString()}
+                {formatDateTime(audit.created_at)}
               </span>
             </div>
 
@@ -1674,7 +1687,7 @@ const clearAnnouncementFilters = () => {
                     <div className="mt-3 space-y-1 text-[10px] leading-4 text-muted-foreground sm:mt-3 sm:text-xs sm:leading-normal">
   <p>
     <span className="font-medium text-foreground">Created:</span>{" "}
-    {new Date(announcement.created_at).toLocaleString()}
+    {formatDateTime(announcement.created_at)}
   </p>
 
   <p>
@@ -1693,7 +1706,7 @@ const clearAnnouncementFilters = () => {
         <span className="font-medium text-foreground">
           {getAuditActionLabel(history[0].action)}:
         </span>{" "}
-        {new Date(history[0].created_at).toLocaleString()}
+        {formatDateTime(history[0].created_at)}
       </p>
 
       <p>
@@ -1761,7 +1774,7 @@ const clearAnnouncementFilters = () => {
               </span>
 
               <span className="text-muted-foreground">
-                {new Date(audit.created_at).toLocaleString()}
+                {formatDateTime(audit.created_at)}
               </span>
             </div>
 

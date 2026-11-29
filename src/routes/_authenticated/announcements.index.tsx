@@ -506,7 +506,7 @@ function Announcements() {
       new Date(announcement.published_at).getTime() && (
       <p className="min-w-0 text-[10px] leading-4 text-muted-foreground sm:text-xs">
         Updated{" "}
-        {new Date(announcement.updated).toLocaleString("en-GB", {
+        {new Date(announcement.updated_at).toLocaleString("en-GB", {
   day: "2-digit",
   month: "2-digit",
   year: "numeric",

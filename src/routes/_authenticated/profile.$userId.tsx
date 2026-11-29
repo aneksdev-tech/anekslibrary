@@ -84,6 +84,19 @@ function PublicProfilePage() {
     },
   });
 
+  function formatDateTime(value: string) {
+  return new Date(value)
+    .toLocaleString("en-GB", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true,
+    })
+    .replace(/\b(am|pm)\b/gi, (match) => match.toUpperCase());
+}
+
   const {
     data: resources,
     isLoading: resourcesLoading,
@@ -335,76 +348,77 @@ function PublicProfilePage() {
             ) : resources && resources.length > 0 ? (
               <ul className="divide-y divide-border border-y border-border">
                 {resources.map((resource) => {
-                  const categoryName =
-                    resource.category?.deleted_at == null &&
-                    resource.category?.name?.trim()
-                      ? resource.category.name.trim()
-                      : "Uncategorized";
+  const categoryName =
+    resource.category?.deleted_at == null &&
+    resource.category?.name?.trim()
+      ? resource.category.name.trim()
+      : "Uncategorized";
 
-                  const downloadCount =
-                    resource.download_count ?? 0;
+  const downloadCount = resource.download_count ?? 0;
 
-                  return (
-                    <li key={resource.id}>
-  <Link
-    to="/preview/$resourceId"
-    params={{
-      resourceId: resource.id,
-    }}
-    className="block py-3 transition-colors outline-none hover:bg-muted/30 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset sm:py-4"
-  >
-    <div className="flex flex-col gap-2">
-      <div className="min-w-0">
-        {/* Resource status */}
-        <StatusPill status="approved" />
+  return (
+    <li key={resource.id}>
+      <Link
+        to="/preview/$resourceId"
+        params={{
+          resourceId: resource.id,
+        }}
+        className="block py-3 transition-colors hover:bg-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset sm:py-4"
+      >
+        <div className="min-w-0">
+          {/* Resource status */}
+          <div className="mb-1.5">
+          <StatusPill status="approved" />
+          </div>
 
-        {/* Resource title */}
-        <p className="mt-1.5 break-words text-xs font-medium sm:text-sm">
-          {resource.title ||
-            resource.file_name ||
-            "Untitled resource"}
-        </p>
+          {/* Resource category */}
+          <p
+            className="mb-1 text-[10px] uppercase tracking-wider text-muted-foreground sm:text-xs"
+            title={categoryName}
+          >
+            {categoryName}
+          </p>
 
-        {/* Resource filename */}
-        <p className="mt-1 break-all text-[10px] text-muted-foreground sm:text-xs">
-          {resource.file_name || "No file name"}
-        </p>
+          {/* Resource title */}
+          <p
+            className="truncate text-xs font-medium sm:text-sm"
+            title={resource.title || "Untitled resource"}
+          >
+            {resource.title || "Untitled resource"}
+          </p>
 
-        {/* Resource metadata */}
-        <div className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px] text-muted-foreground sm:text-xs">
-          <span>{categoryName}</span>
+          {/* Resource filename */}
+          <p
+            className="mt-1 truncate text-[10px] text-muted-foreground sm:text-xs"
+            title={resource.file_name || "No file name"}
+          >
+            {resource.file_name || "No file name"}
+          </p>
 
-          <span aria-hidden="true">·</span>
+          {/* Resource metadata */}
+          <div className="mt-1 flex min-w-0 items-center gap-x-1.5 overflow-hidden whitespace-nowrap text-[10px] text-muted-foreground sm:text-xs">
+            <span>
+              {formatFileSize(resource.file_size)}
+            </span>
 
-          <span>{formatFileSize(resource.file_size)}</span>
+            <span aria-hidden="true">·</span>
 
-          <span aria-hidden="true">·</span>
+            <span className="inline-flex items-center gap-1">
+              <Download className="h-3 w-3" />
+              {downloadCount.toLocaleString()}
+            </span>
 
-          <span className="inline-flex items-center gap-1">
-            <Download className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-            {downloadCount.toLocaleString()}{" "}
-            {downloadCount === 1 ? "download" : ""}
-          </span>
+            <span aria-hidden="true">·</span>
 
-          <span aria-hidden="true">·</span>
-
-          <span>
-           {new Date(resource.created_at).toLocaleString("en-GB", {
-  day: "2-digit",
-  month: "2-digit",
-  year: "numeric",
-  hour: "numeric",
-  minute: "2-digit",
-  hour12: true,
-})}
-          </span>
+            <span>
+              {formatDateTime(resource.created_at)}
+            </span>
+          </div>
         </div>
-      </div>
-    </div>
-  </Link>
-</li>
-                  );
-                })}
+      </Link>
+    </li>
+  );
+})}
               </ul>
             ) : (
               <div className="border-y border-dashed py-7 text-center sm:py-8">

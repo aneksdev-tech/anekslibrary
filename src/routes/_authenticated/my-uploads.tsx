@@ -175,6 +175,19 @@ function formatDateValue(date: Date): string {
   return `${year}-${month}-${day}`;
 }
 
+function formatDateTime(value: string) {
+  return new Date(value)
+    .toLocaleString("en-GB", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true,
+    })
+    .replace(/\b(am|pm)\b/gi, (match) => match.toUpperCase());
+}
+
 function MyUploads() {
   const { user } = useAuth();
   const queryClient = useQueryClient();
@@ -564,124 +577,130 @@ function MyUploads() {
         </div>
 
         {/* Sorting and date range */}
-        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
-          {/* Sort */}
-          <div className="col-span-2 min-w-0 sm:col-span-1">
-            <Select
-              value={sortBy}
-              onValueChange={(value) =>
-                setSortBy(value as SortOption)
+        <div className="mt-3 grid grid-cols-1 items-end gap-2.5 sm:gap-3 lg:grid-cols-2">
+
+  {/* Sort */}
+  <div className="min-w-0">
+    <Select
+      value={sortBy}
+      onValueChange={(value) =>
+        setSortBy(value as SortOption)
+      }
+    >
+      <SelectTrigger
+        id="upload-sort"
+        className="h-10 w-full min-w-0 px-3 text-xs sm:text-sm"
+      >
+        <SelectValue placeholder="Newest first" />
+      </SelectTrigger>
+
+      <SelectContent>
+        <SelectItem value="newest">Newest</SelectItem>
+        <SelectItem value="oldest">Oldest</SelectItem>
+        <SelectItem value="status">Status</SelectItem>
+      </SelectContent>
+    </Select>
+  </div>
+
+  {/* Date range */}
+  <div className="grid min-w-0 grid-cols-2 gap-2.5 sm:gap-3">
+
+    {/* Date from */}
+    <div className="min-w-0">
+      <Popover>
+        <PopoverTrigger asChild>
+          <Button
+            type="button"
+            variant="outline"
+            className="h-10 w-full min-w-0 justify-between bg-card px-2 text-xs font-normal sm:text-sm"
+            aria-label="Filter uploads from this date"
+          >
+            <span
+              className={
+                dateFrom
+                  ? "text-foreground"
+                  : "text-muted-foreground"
               }
             >
-              <SelectTrigger
-                id="upload-sort"
-                className="h-10 w-full min-w-0 px-3 text-xs sm:text-sm"
-              >
-                <SelectValue placeholder="Newest first" />
-              </SelectTrigger>
+              {formatDateDisplay(dateFrom)}
+            </span>
 
-              <SelectContent>
-                <SelectItem value="newest">Newest</SelectItem>
-                <SelectItem value="oldest">Oldest</SelectItem>
-                <SelectItem value="status">Status</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
+            <CalendarDays className="h-4 w-4 shrink-0 text-muted-foreground" />
+          </Button>
+        </PopoverTrigger>
 
-          {/* Date from */}
-          <div className="min-w-0">
-            <Popover>
-              <PopoverTrigger asChild>
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="h-10 w-full min-w-0 bg-card justify-between px-2 text-xs font-normal sm:text-sm"
-                  aria-label="Filter uploads from this date"
-                >
-                  <span
-                    className={
-                      dateFrom
-                        ? "text-foreground"
-                        : "text-muted-foreground"
-                    }
-                  >
-                    {formatDateDisplay(dateFrom)}
-                  </span>
+        <PopoverContent
+          className="w-auto p-0"
+          align="start"
+        >
+          <Calendar
+            mode="single"
+            selected={parseDateValue(dateFrom)}
+            onSelect={(date) => {
+              if (date) {
+                handleDateFromChange(formatDateValue(date));
+              }
+            }}
+            disabled={
+              dateTo
+                ? { after: parseDateValue(dateTo)! }
+                : undefined
+            }
+            initialFocus
+          />
+        </PopoverContent>
+      </Popover>
+    </div>
 
-                  <CalendarDays className="h-4 w-4 shrink-0 text-muted-foreground" />
-                </Button>
-              </PopoverTrigger>
+    {/* Date to */}
+    <div className="min-w-0">
+      <Popover>
+        <PopoverTrigger asChild>
+          <Button
+            type="button"
+            variant="outline"
+            className="h-10 w-full min-w-0 justify-between bg-card px-2 text-xs font-normal sm:text-sm"
+            aria-label="Filter uploads up to this date"
+          >
+            <span
+              className={
+                dateTo
+                  ? "text-foreground"
+                  : "text-muted-foreground"
+              }
+            >
+              {formatDateDisplay(dateTo)}
+            </span>
 
-              <PopoverContent
-                className="w-auto p-0"
-                align="start"
-              >
-                <Calendar
-                  mode="single"
-                  selected={parseDateValue(dateFrom)}
-                  onSelect={(date) => {
-                    if (date) {
-                      handleDateFromChange(formatDateValue(date));
-                    }
-                  }}
-                  disabled={
-                    dateTo
-                      ? { after: parseDateValue(dateTo)! }
-                      : undefined
-                  }
-                  initialFocus
-                />
-              </PopoverContent>
-            </Popover>
-          </div>
+            <CalendarDays className="h-4 w-4 shrink-0 text-muted-foreground" />
+          </Button>
+        </PopoverTrigger>
 
-          {/* Date to */}
-          <div className="min-w-0">
-            <Popover>
-              <PopoverTrigger asChild>
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="h-10 w-full min-w-0 bg-card justify-between px-2 text-xs font-normal sm:text-sm"
-                  aria-label="Filter uploads up to this date"
-                >
-                  <span
-                    className={
-                      dateTo
-                        ? "text-foreground"
-                        : "text-muted-foreground"
-                    }
-                  >
-                    {formatDateDisplay(dateTo)}
-                  </span>
+        <PopoverContent
+          className="w-auto p-0"
+          align="end"
+        >
+          <Calendar
+            mode="single"
+            selected={parseDateValue(dateTo)}
+            onSelect={(date) => {
+              if (date) {
+                handleDateToChange(formatDateValue(date));
+              }
+            }}
+            disabled={
+              dateFrom
+                ? { before: parseDateValue(dateFrom)! }
+                : undefined
+            }
+            initialFocus
+          />
+        </PopoverContent>
+      </Popover>
+    </div>
 
-                  <CalendarDays className="h-4 w-4 shrink-0 text-muted-foreground" />
-                </Button>
-              </PopoverTrigger>
-
-              <PopoverContent
-                className="w-auto p-0"
-                align="end"
-              >
-                <Calendar
-                  mode="single"
-                  selected={parseDateValue(dateTo)}
-                  onSelect={(date) => {
-                    if (date) {
-                      handleDateToChange(formatDateValue(date));
-                    }
-                  }}
-                  disabled={
-                    dateFrom
-                      ? { before: parseDateValue(dateFrom)! }
-                      : undefined
-                  }
-                  initialFocus
-                />
-              </PopoverContent>
-            </Popover>
-          </div>
-        </div>
+  </div>
+</div>
 
         {/* Filter footer */}
         <div className="flex items-center justify-between gap-3 pt-1">
@@ -805,14 +824,7 @@ function MyUploads() {
           <span aria-hidden="true">·</span>
 
           <span>
-           {new Date(resource.created_at).toLocaleString("en-GB", {
-  day: "2-digit",
-  month: "2-digit",
-  year: "numeric",
-  hour: "numeric",
-  minute: "2-digit",
-  hour12: true,
-})}
+            {formatDateTime(resource.created_at)}
           </span>
         </div>
 

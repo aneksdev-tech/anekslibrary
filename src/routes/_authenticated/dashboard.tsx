@@ -94,6 +94,19 @@ function formatFileSize(
   return `${Number(size.toFixed(1))} ${units[unitIndex]}`;
 }
 
+function formatDateTime(value: string) {
+  return new Date(value)
+    .toLocaleString("en-GB", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true,
+    })
+    .replace(/\b(am|pm)\b/gi, (match) => match.toUpperCase());
+}
+
 function DashboardPage() {
   const { profile, user, roles } =
     useAuth();
@@ -583,15 +596,8 @@ function DashboardPage() {
   <span aria-hidden="true">·</span>
 
   <span>
-  {new Date(r.created_at).toLocaleString("en-GB", {
-  day: "2-digit",
-  month: "2-digit",
-  year: "numeric",
-  hour: "numeric",
-  minute: "2-digit",
-  hour12: true,
-})}
-  </span>
+  {formatDateTime(r.created_at)}
+</span>
 </div>
 
 {(r.status === "rejected" ||

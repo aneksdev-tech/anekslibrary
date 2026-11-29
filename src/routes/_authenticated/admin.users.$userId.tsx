@@ -15,6 +15,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { getContributorLevel, getLevelProgress, getNextContributorLevel } from "@/lib/reputation";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { Input } from "@/components/ui/input";
+import { StatusPill } from "./dashboard";
 
 export const Route = createFileRoute(
   "/_authenticated/admin/users/$userId",
@@ -241,11 +242,11 @@ function formatDate(
     return "—";
   }
 
-  return date.toLocaleDateString(undefined, {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
+  return date.toLocaleDateString("en-GB", {
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+});
 }
 
 function formatDateTime(
@@ -259,13 +260,16 @@ function formatDateTime(
     return "—";
   }
 
-  return date.toLocaleString(undefined, {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
-  });
+  return date
+    .toLocaleString("en-GB", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true,
+    })
+    .replace(/\b(am|pm)\b/gi, (match) => match.toUpperCase());
 }
 
 function formatLastActivity(
@@ -1489,113 +1493,114 @@ function UserDetailsPage() {
 
   return (
   <li key={resource.id}>
-    {isApproved ? (
-      <Link
-        to="/preview/$resourceId"
-        params={{
-          resourceId: resource.id,
-        }}
-        className="block cursor-pointer py-3 transition-colors hover:bg-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset sm:py-4"
-      >
-        <div className="flex flex-col gap-2">
-          <div className="flex min-w-0 items-start gap-3">
-            <div className="min-w-0 flex-1">
-              {/* Resource status */}
-              <p
-                className={`mb-1.5 text-[10px] font-semibold sm:text-xs ${getResourceStatusStyles(status || "unknown")}`}
-              >
-                {formatLabel(status || "unknown")}
-              </p>
-
-              {/* Resource title */}
-              <p className="break-words text-xs font-medium sm:text-sm">
-                {resource.title ||
-                  resource.file_name ||
-                  "Untitled resource"}
-              </p>
-
-              {/* Resource filename */}
-              <p className="mt-1 break-all text-[10px] text-muted-foreground sm:text-xs">
-                {resource.file_name || "No file name"}
-              </p>
-
-              {/* Resource metadata */}
-              <div className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px] text-muted-foreground sm:text-xs">
-                <span>{categoryName}</span>
-
-                <span aria-hidden="true">·</span>
-
-                <span>{formatFileSize(resource.file_size)}</span>
-
-                <span aria-hidden="true">·</span>
-
-                <span className="inline-flex items-center gap-1">
-                  <Download className="h-3 w-3" />
-                  {(resource.download_count ?? 0).toLocaleString()} 
-                </span>
-
-                <span aria-hidden="true">·</span>
-
-                <span>{formatDate(resource.created_at)}</span>
-              </div>
-            </div>
-          </div>
+  {isApproved ? (
+    <Link
+      to="/preview/$resourceId"
+      params={{
+        resourceId: resource.id,
+      }}
+      className="block cursor-pointer py-3 transition-colors hover:bg-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset sm:py-4"
+    >
+      <div className="min-w-0">
+        {/* Resource status */}
+        <div className="mb-1.5">
+        <StatusPill status={status || "unknown"} />
         </div>
-      </Link>
-    ) : (
-      <div className="cursor-default py-3 sm:py-4">
-        <div className="flex flex-col gap-2">
-          <div className="flex min-w-0 items-start gap-3">
-            <div className="min-w-0 flex-1">
-              {/* Resource status */}
-              <p
-                className={`mb-1.5 text-[10px] font-semibold sm:text-xs ${getResourceStatusStyles(status || "unknown")}`}
-              >
-                {formatLabel(status || "unknown")}
-              </p>
+        {/* Resource category */}
+        <p
+          className="mb-1 text-[10px] uppercase tracking-wider text-muted-foreground sm:text-xs"
+          title={categoryName}
+        >
+          {categoryName}
+        </p>
 
-              {/* Resource title */}
-              <p className="break-words text-xs font-medium sm:text-sm">
-                {resource.title ||
-                  resource.file_name ||
-                  "Untitled resource"}
-              </p>
+        {/* Resource title */}
+        <p
+          className="truncate text-xs font-medium sm:text-sm"
+          title={resource.title || "Untitled resource"}
+        >
+          {resource.title || "Untitled resource"}
+        </p>
 
-              {/* Resource filename */}
-              <p className="mt-1 break-all text-[10px] text-muted-foreground sm:text-xs">
-                {resource.file_name || "No file name"}
-              </p>
+        {/* Resource filename */}
+        <p
+          className="mt-1 truncate text-[10px] text-muted-foreground sm:text-xs"
+          title={resource.file_name || "No file name"}
+        >
+          {resource.file_name || "No file name"}
+        </p>
 
-              {/* Resource metadata */}
-              <div className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px] text-muted-foreground sm:text-xs">
-                <span>{categoryName}</span>
+        {/* Resource metadata */}
+        <div className="mt-1 flex min-w-0 items-center gap-x-1.5 overflow-hidden whitespace-nowrap text-[10px] text-muted-foreground sm:text-xs">
+          <span>{formatFileSize(resource.file_size)}</span>
 
-                <span aria-hidden="true">·</span>
+          <span aria-hidden="true">·</span>
 
-                <span>{formatFileSize(resource.file_size)}</span>
+          <span className="inline-flex items-center gap-1">
+            <Download className="h-3 w-3" />
+            {(resource.download_count ?? 0).toLocaleString()}
+          </span>
 
-                <span aria-hidden="true">·</span>
+          <span aria-hidden="true">·</span>
 
-                <span className="inline-flex items-center gap-1">
-                  <Download className="h-3 w-3" />
-                  {(resource.download_count ?? 0).toLocaleString()} 
-                </span>
-
-                <span aria-hidden="true">·</span>
-
-                <span>{formatDate(resource.created_at)}</span>
-              </div>
-
-              {/* Resource availability message */}
-              <p className="mt-1.5 text-[10px] text-muted-foreground sm:text-xs">
-                {availabilityMessage}
-              </p>
-            </div>
-          </div>
+          <span>{formatDateTime(resource.created_at)}</span>
         </div>
       </div>
-    )}
-  </li>
+    </Link>
+  ) : (
+    <div className="cursor-default py-3 sm:py-4">
+      <div className="min-w-0">
+        {/* Resource status */}
+        <StatusPill status={status || "unknown"} />
+      
+        {/* Resource category */}
+        <p
+          className="mb-1 text-[10px] uppercase tracking-wider text-muted-foreground sm:text-xs"
+          title={categoryName}
+        >
+          {categoryName}
+        </p>
+
+        {/* Resource title */}
+        <p
+          className="truncate text-xs font-medium sm:text-sm"
+          title={resource.title || "Untitled resource"}
+        >
+          {resource.title || "Untitled resource"}
+        </p>
+
+        {/* Resource filename */}
+        <p
+          className="mt-1 truncate text-[10px] text-muted-foreground sm:text-xs"
+          title={resource.file_name || "No file name"}
+        >
+          {resource.file_name || "No file name"}
+        </p>
+
+        {/* Resource metadata */}
+        <div className="mt-1 flex min-w-0 items-center gap-x-1.5 overflow-hidden whitespace-nowrap text-[10px] text-muted-foreground sm:text-xs">
+          <span>{formatFileSize(resource.file_size)}</span>
+
+          <span aria-hidden="true">·</span>
+
+          <span className="inline-flex items-center gap-1">
+            <Download className="h-3 w-3" />
+            {(resource.download_count ?? 0).toLocaleString()}
+          </span>
+
+          <span aria-hidden="true">·</span>
+
+          <span>{formatDateTime(resource.created_at)}</span>
+        </div>
+
+        {/* Resource availability message */}
+        <p className="mt-1.5 text-[10px] text-muted-foreground sm:text-xs">
+          {availabilityMessage}
+        </p>
+      </div>
+    </div>
+  )}
+</li>
 );
 })}
 </ul>

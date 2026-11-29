@@ -1264,10 +1264,10 @@ useEffect(() => {
 
     
 {/* Sort and date range */}
-<div className="grid grid-cols-2 items-end gap-2.5 sm:grid-cols-3 sm:gap-3">
+<div className="grid grid-cols-1 items-end gap-2.5 lg:grid-cols-2 lg:gap-3">
 
   {/* Sort */}
-  <div className="col-span-2 min-w-0 sm:col-span-1">
+  <div className="min-w-0">
     <Select
       value={sortOrder}
       onValueChange={(value) =>
@@ -1288,101 +1288,105 @@ useEffect(() => {
     </Select>
   </div>
 
-  {/* Date from */}
-  <div className="min-w-0">
-    <Popover>
-      <PopoverTrigger asChild>
-        <Button
-          type="button"
-          variant="outline"
-          aria-label="Filter academic resources from this date"
-          className="h-9 w-full min-w-0 justify-between bg-card px-2 text-xs font-normal sm:h-10 sm:text-sm"
-        >
-          <span
-            className={
-              dateFrom
-                ? "text-foreground"
-                : "text-muted-foreground"
-            }
+  {/* Date range */}
+  <div className="grid min-w-0 grid-cols-2 gap-2.5 sm:gap-3">
+
+    {/* Date from */}
+    <div className="min-w-0">
+      <Popover>
+        <PopoverTrigger asChild>
+          <Button
+            type="button"
+            variant="outline"
+            aria-label="Filter academic resources from this date"
+            className="h-9 w-full min-w-0 justify-between bg-card px-2 text-xs font-normal sm:h-10 sm:text-sm"
           >
-            {formatDateDisplay(dateFrom)}
-          </span>
+            <span
+              className={
+                dateFrom
+                  ? "text-foreground"
+                  : "text-muted-foreground"
+              }
+            >
+              {formatDateDisplay(dateFrom)}
+            </span>
 
-          <CalendarDays className="h-4 w-4 shrink-0 text-muted-foreground" />
-        </Button>
-      </PopoverTrigger>
+            <CalendarDays className="h-4 w-4 shrink-0 text-muted-foreground" />
+          </Button>
+        </PopoverTrigger>
 
-      <PopoverContent
-        className="w-auto p-0"
-        align="start"
-      >
-        <Calendar
-          mode="single"
-          selected={parseDateValue(dateFrom)}
-          onSelect={(date) => {
-            if (date) {
-              setDateFrom(formatDateValue(date));
-            }
-          }}
-          disabled={
-            dateTo
-              ? { after: parseDateValue(dateTo)! }
-              : undefined
-          }
-          initialFocus
-        />
-      </PopoverContent>
-    </Popover>
-  </div>
-
-  {/* Date to */}
-  <div className="min-w-0">
-    <Popover>
-      <PopoverTrigger asChild>
-        <Button
-          type="button"
-          variant="outline"
-          aria-label="Filter academic resources up to this date"
-          className="h-9 w-full min-w-0 justify-between bg-card px-2 text-xs font-normal sm:h-10 sm:text-sm"
+        <PopoverContent
+          className="w-auto p-0"
+          align="start"
         >
-          <span
-            className={
+          <Calendar
+            mode="single"
+            selected={parseDateValue(dateFrom)}
+            onSelect={(date) => {
+              if (date) {
+                setDateFrom(formatDateValue(date));
+              }
+            }}
+            disabled={
               dateTo
-                ? "text-foreground"
-                : "text-muted-foreground"
+                ? { after: parseDateValue(dateTo)! }
+                : undefined
             }
+            initialFocus
+          />
+        </PopoverContent>
+      </Popover>
+    </div>
+
+    {/* Date to */}
+    <div className="min-w-0">
+      <Popover>
+        <PopoverTrigger asChild>
+          <Button
+            type="button"
+            variant="outline"
+            aria-label="Filter academic resources up to this date"
+            className="h-9 w-full min-w-0 justify-between bg-card px-2 text-xs font-normal sm:h-10 sm:text-sm"
           >
-            {formatDateDisplay(dateTo)}
-          </span>
+            <span
+              className={
+                dateTo
+                  ? "text-foreground"
+                  : "text-muted-foreground"
+              }
+            >
+              {formatDateDisplay(dateTo)}
+            </span>
 
-          <CalendarDays className="h-4 w-4 shrink-0 text-muted-foreground" />
-        </Button>
-      </PopoverTrigger>
+            <CalendarDays className="h-4 w-4 shrink-0 text-muted-foreground" />
+          </Button>
+        </PopoverTrigger>
 
-      <PopoverContent
-        className="w-auto p-0"
-        align="end"
-      >
-        <Calendar
-          mode="single"
-          selected={parseDateValue(dateTo)}
-          onSelect={(date) => {
-            if (date) {
-              setDateTo(formatDateValue(date));
+        <PopoverContent
+          className="w-auto p-0"
+          align="end"
+        >
+          <Calendar
+            mode="single"
+            selected={parseDateValue(dateTo)}
+            onSelect={(date) => {
+              if (date) {
+                setDateTo(formatDateValue(date));
+              }
+            }}
+            disabled={
+              dateFrom
+                ? { before: parseDateValue(dateFrom)! }
+                : undefined
             }
-          }}
-          disabled={
-            dateFrom
-              ? { before: parseDateValue(dateFrom)! }
-              : undefined
-          }
-          initialFocus
-        />
-      </PopoverContent>
-    </Popover>
+            initialFocus
+          />
+        </PopoverContent>
+      </Popover>
+    </div>
   </div>
 </div>
-  </div>
+</div>
 
               {/* Matching count and clear filters */}
               <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
@@ -2140,14 +2144,16 @@ function formatRoleLabel(value: string) {
 }
 
 function formatDateTime(value: string) {
-  return new Date(value).toLocaleString("en-GB", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
-    hour12: true,
-  });
+  return new Date(value)
+    .toLocaleString("en-GB", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true,
+    })
+    .replace(/\b(am|pm)\b/gi, (match) => match.toUpperCase());
 }
 
 function formatFileSize(bytes: number) {
