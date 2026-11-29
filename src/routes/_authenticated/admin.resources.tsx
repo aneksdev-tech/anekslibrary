@@ -1244,8 +1244,8 @@ useEffect(() => {
     resource: Resource,
   ) => {
     if (
-      resource.status !==
-      "approved"
+      resource.status !== "pending" &&
+      resource.status !== "approved"
     ) {
       return;
     }
@@ -1793,8 +1793,8 @@ const availableDepartments =
                       "approved");
 
                 const canDownload =
-                  resource.status ===
-                  "approved";
+                  resource.status === "pending" ||
+                  resource.status === "approved";
 
                 const canEdit =
                   isAdmin &&

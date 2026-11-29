@@ -721,7 +721,7 @@ export function ResourceCard({
   return (
     <article className="flex h-full flex-col rounded-sm border border-border bg-card p-3 shadow-soft sm:p-4">
       <div className="mb-2 flex items-start justify-between gap-2">
-        <span className="text-xs font-medium text-gold">
+        <span className="text-xs uppercase font-medium text-gold">
           {categoryName}
         </span>
 

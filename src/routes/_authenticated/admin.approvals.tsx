@@ -11,8 +11,9 @@ import { Popover, PopoverContent, PopoverTrigger, } from "@/components/ui/popove
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ALL_OPTION, colleges, getDepartments, levels, semesters } from "@/lib/academicData";
 import { getResourceScopeLabel } from "@/lib/resource-scope-labels";
-import { UserRound, Search, Check, Clock2, CheckCircle2, Clock3, ChevronLeft, ChevronRight, Eye, FileText, Loader2, Shield, ShieldCheck, NotebookPen, UserRoundSearch, Presentation, ClipboardList, Microscope, X, XCircle, CalendarDays } from "lucide-react";
+import { UserRound, Download, Search, Check, Clock2, CheckCircle2, Clock3, ChevronLeft, ChevronRight, Eye, FileText, Loader2, Shield, ShieldCheck, NotebookPen, UserRoundSearch, Presentation, ClipboardList, Microscope, X, XCircle, CalendarDays } from "lucide-react";
 import { toast } from "sonner";
+import { downloadResource } from "@/lib/download";
 import { EmptyState } from "./dashboard";
 import { DocumentPreview } from "@/components/document-preview/DocumentPreview";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
@@ -261,6 +262,36 @@ function Approvals() {
 
   const navigate = useNavigate();
   const qc = useQueryClient();
+
+  const [downloadingResourceId, setDownloadingResourceId] =
+  useState<string | null>(null);
+
+  const handleDownload = async (resource: Resource) => {
+  if (
+    resource.status !== "pending" &&
+    resource.status !== "approved"
+  ) {
+    return;
+  }
+
+  if (downloadingResourceId) {
+    return;
+  }
+
+  try {
+    setDownloadingResourceId(resource.id);
+
+    await downloadResource(resource.id);
+  } catch (error) {
+    toast.error(
+      error instanceof Error
+        ? error.message
+        : "Could not download the resource.",
+    );
+  } finally {
+    setDownloadingResourceId(null);
+  }
+};
 
   const canApproveUsers =
     roles?.includes("admin") ||
@@ -1545,6 +1576,9 @@ useEffect(() => {
       decisionLoading &&
       decide.variables?.id === resource.id;
 
+    const isDownloading =
+  downloadingResourceId === resource.id;
+
     const canPreview =
       resource.file_size > 0 &&
       resource.status === "pending";
@@ -1702,6 +1736,24 @@ useEffect(() => {
               Preview
             </Button>
           )}
+
+          <Button
+  type="button"
+  variant="outline"
+  disabled={
+    decisionLoading ||
+    Boolean(downloadingResourceId)
+  }
+  onClick={() => handleDownload(resource)}
+  className="h-8 min-w-0 flex-1 gap-0 bg-muted px-1 text-xs sm:h-9 sm:text-sm"
+>
+  {isDownloading ? (
+    <Loader2 className="mr-1 h-3.5 w-3.5 animate-spin" />
+  ) : (
+    <Download className="mr-1 h-3.5 w-3.5" />
+  )}
+  Download
+</Button>
 
           <Button
             type="button"

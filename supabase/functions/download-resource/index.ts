@@ -390,28 +390,24 @@ Deno.serve(async (req) => {
       profile.primary_role === "admin" ||
       profile.primary_role === "co-admin";
 
-    const isPremium =
+      const isStaffOrLecturer =
+      profile.primary_role === "staff" ||
+      profile.primary_role === "lecturer";
+
+      const isPremium =
       profile.subscription_plan === "premium";
 
-    // Preserve the existing rule: admin, co-admin, or premium.
-    if (!isAdmin && !isPremium) {
-      return jsonResponse(
-        { error: "Premium subscription required." },
-        403,
-      );
-    }
-
-    // Retrieve only active, approved resources.
-    const {
-      data: resource,
-      error: resourceError,
-    } = await adminSupabase
-      .from("resources")
-      .select("id, file_path, file_name, mime_type")
-      .eq("id", resourceId)
-      .eq("status", "approved")
-      .is("deleted_at", null)
-      .single();
+    // Retrieve active resources that are pending or approved.
+const {
+  data: resource,
+  error: resourceError,
+} = await adminSupabase
+  .from("resources")
+  .select("id, file_path, file_name, mime_type, status")
+  .eq("id", resourceId)
+  .in("status", ["pending", "approved"])
+  .is("deleted_at", null)
+  .single();
 
     if (resourceError || !resource) {
       console.error(
@@ -427,6 +423,27 @@ Deno.serve(async (req) => {
         404,
       );
     }
+
+    // Pending resources are downloadable only by authorized
+// administrative and academic personnel.
+if (resource.status === "pending") {
+  if (!isAdmin && !isStaffOrLecturer) {
+    return jsonResponse(
+      { error: "You are not authorized to download pending resources." },
+      403,
+    );
+  }
+}
+
+// Preserve the existing approved-resource download rule.
+if (resource.status === "approved") {
+  if (!isAdmin && !isPremium) {
+    return jsonResponse(
+      { error: "Premium subscription required." },
+      403,
+    );
+  }
+}
 
     // Detect the resource type from its stored path.
     const extension =
