@@ -493,17 +493,21 @@ function Announcements() {
     <div className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3 sm:gap-y-1">
       <p className="min-w-0 text-[10px] leading-4 text-muted-foreground sm:text-xs">
         Published{" "}
-        {new Date(
-          announcement.published_at,
-        ).toLocaleString()}
+        {new Date(n.created_at).toLocaleString("en-GB", {
+  hour: "numeric",
+  minute: "2-digit",
+  hour12: true,
+})
       </p>  {announcement.updated_at &&
     new Date(announcement.updated_at).getTime() >
       new Date(announcement.published_at).getTime() && (
       <p className="min-w-0 text-[10px] leading-4 text-muted-foreground sm:text-xs">
         Updated{" "}
-        {new Date(
-          announcement.updated_at,
-        ).toLocaleString()}
+        {new Date(n.created_at).toLocaleString("en-GB", {
+  hour: "numeric",
+  minute: "2-digit",
+  hour12: true,
+})
       </p>
     )}
 </div>
