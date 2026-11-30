@@ -154,7 +154,7 @@ function DashboardPage() {
 
           supabase
   .from("downloads")
-  .select("id, resources!inner(id)", {
+  .select("id", {
     count: "exact",
     head: true,
   })
@@ -163,7 +163,7 @@ function DashboardPage() {
     user!.id,
   )
   .eq(
-    "resources.status",
+    "resource_status_at_download",
     "approved",
   ),
           supabase
@@ -194,15 +194,15 @@ function DashboardPage() {
         ]);
 
         return {
-          uploads:
-            uploads.count ?? 0,
-          downloads:
-            downloads.count ?? 0,
-          bookmarks:
-            bookmarks.count ?? 0,
-          approved:
-            approved.count ?? 0,
-        };
+  uploads:
+    uploads.count ?? 0,
+  downloads:
+  downloads.count ?? 0,
+  bookmarks:
+    bookmarks.count ?? 0,
+  approved:
+    approved.count ?? 0,
+};
       },
     });
 

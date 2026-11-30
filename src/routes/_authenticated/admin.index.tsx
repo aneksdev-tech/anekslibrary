@@ -62,14 +62,15 @@ function AdminOverview() {
     enabled: !authLoading && isAdminRole,
     queryFn: async () => {
       const [
-        users,
-        resources,
-        pending,
-        pendingUsers,
-        downloads,
-        bookmarks,
-        storage,
-      ] = await Promise.all([
+  users,
+  resources,
+  pending,
+  pendingUsers,
+  downloads,
+  approvedDownloads,
+  bookmarks,
+  storage,
+] = await Promise.all([
         supabase
           .from("private_profiles")
           .select("id", { count: "exact", head: true }),
@@ -89,9 +90,22 @@ function AdminOverview() {
           .select("id", { count: "exact", head: true })
           .eq("status", "pending"),
 
-        supabase.rpc(
-          "get_total_active_resource_downloads",
-        ),
+        // All recorded downloads, regardless of resource status.
+supabase
+  .from("downloads")
+  .select("id", {
+    count: "exact",
+    head: true,
+  }),
+
+// Downloads made while the resource was approved.
+supabase
+  .from("downloads")
+  .select("id", {
+    count: "exact",
+    head: true,
+  })
+  .eq("resource_status_at_download", "approved"),
 
         supabase.rpc("get_total_bookmarks"),
 
@@ -118,6 +132,10 @@ function AdminOverview() {
         throw downloads.error;
       }
 
+      if (approvedDownloads.error) {
+        throw approvedDownloads.error;
+      }
+
       if (bookmarks.error) {
         throw bookmarks.error;
       }
@@ -132,7 +150,8 @@ function AdminOverview() {
         pending:
           (pending.count ?? 0) +
           (pendingUsers.count ?? 0),
-        downloads: Number(downloads.data ?? 0),
+        downloads: downloads.count ?? 0,
+        approvedDownloads: approvedDownloads.count ?? 0,
         bookmarks: Number(bookmarks.data ?? 0),
         storage: Number(storage.data ?? 0),
       };
@@ -238,6 +257,11 @@ function AdminOverview() {
       icon: Download,
     },
     {
+      label: "Approved Downloads",
+      value: data?.approvedDownloads ?? 0,
+      icon: Download,
+    },
+    {
       label: "Bookmarks",
       value: data?.bookmarks ?? 0,
       icon: BookMarked,
@@ -295,7 +319,7 @@ function AdminOverview() {
       </div>
       
       {/* Primary statistics */}
-      <div className="grid grid-cols-1 gap-px overflow-hidden rounded-sm border border-border bg-border min-[820px]:grid-cols-5">
+      <div className="grid grid-cols-1 gap-px overflow-hidden rounded-sm border border-border bg-border min-[820px]:grid-cols-6">
         {stats.map((stat, index) => {
           const Icon = stat.icon;
 

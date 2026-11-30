@@ -481,12 +481,6 @@ function UserDetailsPage() {
 
   const { userId } = Route.useParams();
 
-  console.log("DOWNLOAD COUNT ID CHECK:", {
-    authenticatedUserId: currentUser?.id,
-    adminRouteUserId: userId,
-    sameUser: currentUser?.id === userId,
-  });
-
   const [pendingAction, setPendingAction] =
     useState<PendingAction>(null);
 
@@ -673,24 +667,18 @@ function UserDetailsPage() {
   const {
   data: approvedDownloadsMade = 0,
   isLoading: approvedDownloadsMadeLoading,
-} = useQuery({
+} = useQuery<number>({
   queryKey: ["admin-user-approved-downloads", userId],
-
   queryFn: async () => {
     const { count, error } = await supabase
       .from("downloads")
-      .select("id, resources!inner(id)", {
-        count: "exact",
-        head: true,
-      })
+      .select("id", { count: "exact", head: true })
       .eq("user_id", userId)
-      .eq("resources.status", "approved");
+      .eq("resource_status_at_download", "approved");
 
     if (error) throw error;
-
     return count ?? 0;
   },
-
   enabled: hasAdminAccess && !!userId,
 });
 
