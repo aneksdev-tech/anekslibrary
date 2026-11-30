@@ -281,7 +281,7 @@ function LibraryPage() {
           Browse approved resources
         </h2>
 
-        <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
+        <p className="mt-1 whitespace-pre-wrap text-xs leading-5 text-muted-foreground sm:text-base sm:leading-7">
           Search, filter and download the collective
           knowledge of the community.
         </p>

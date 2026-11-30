@@ -688,7 +688,7 @@ function AcademicApprovals() {
             Resource Approvals
           </h1>
 
-          <p className="mt-1.5 max-w-3xl text-xs leading-5 text-muted-foreground sm:mt-2 sm:text-base sm:leading-normal">
+          <p className="mt-1 whitespace-pre-wrap text-xs leading-5 text-muted-foreground sm:text-base sm:leading-7">
             Review academic resources submitted to Aneks Library and
             approve or reject them based on their content and quality.
           </p>

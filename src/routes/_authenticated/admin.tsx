@@ -212,7 +212,7 @@ function AdminLayout() {
           Control Room
         </h1>
 
-        <p className="mt-1.5 max-w-2xl text-xs leading-5 text-muted-foreground sm:mt-2 sm:text-sm sm:leading-6">
+        <p className="mt-1 whitespace-pre-wrap text-xs leading-5 text-muted-foreground sm:text-base sm:leading-7">
           Manage library operations, review submissions, and maintain
           the platform from one central workspace.
         </p>

@@ -301,8 +301,8 @@ supabase
               Pending Approval
             </p>
 
-            <p className="mt-0.5 text-[10px] leading-relaxed text-muted-foreground sm:text-xs">
-              User accounts and resources awaiting administrative review.
+            <p className="mt-1 whitespace-pre-wrap text-xs leading-5 text-muted-foreground sm:text-[14px] sm:leading-7">
+              Resources and user accounts awaiting administrative review.
             </p>
           </div>
         </div>

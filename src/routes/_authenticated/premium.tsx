@@ -54,7 +54,7 @@ function PremiumPage() {
           Choose Your Plan
         </h1>
 
-        <p className="mt-2 text-xs text-muted-foreground sm:text-sm">
+        <p className="mt-1 whitespace-pre-wrap text-xs leading-5 text-muted-foreground sm:text-base sm:leading-7">
           Explore the Free and Premium plans and find the right fit for your academic needs.
         </p>
       </div>
@@ -75,7 +75,7 @@ function PremiumPage() {
               </span>
             </p>
 
-            <p className="mt-2 text-sm text-muted-foreground">
+            <p className="mt-2 whitespace-pre-wrap text-xs leading-5 text-muted-foreground sm:text-base sm:leading-7">
               Essential academic resources for everyone.
             </p>
           </div>
@@ -133,7 +133,7 @@ function PremiumPage() {
               </span>
             </p>
 
-            <p className="mt-2 text-sm text-muted-foreground">
+            <p className="mt-2 whitespace-pre-wrap text-xs leading-5 text-muted-foreground sm:text-base sm:leading-7">
               A more complete academic experience.
             </p>
           </div>
@@ -182,7 +182,7 @@ function PremiumPage() {
             MARKETPLACE
           </p>
 
-            <p className="text-sm leading-7 text-muted-foreground sm:text-md">
+            <p className="whitespace-pre-wrap text-xs leading-5 text-muted-foreground sm:text-base sm:leading-7">
             Upload and explore academic resources available on the Marketplace. All users can browse
             available Marketplace resources, while uploading, previewing, and purchasing
             individual Marketplace materials are exclusive to Premium members. Purchases are made
@@ -190,7 +190,7 @@ function PremiumPage() {
             Download Credits.
           </p>
 
-          <p className="text-sm mt-2 leading-7 text-muted-foreground sm:text-md">
+          <p className="mt-2 whitespace-pre-wrap text-xs leading-5 text-muted-foreground sm:text-base sm:leading-7">
             The Marketplace is accessible to all users for browsing available academic
             resources. However, only Premium members can upload Marketplace resources, preview
             Marketplace materials, and purchase Marketplace resources. Each resource has
@@ -210,7 +210,7 @@ function PremiumPage() {
             DOWNLOAD CREDITS
           </p>
 
-          <p className="text-sm leading-7 text-muted-foreground sm:text-md">
+          <p className="whitespace-pre-wrap text-xs leading-5 text-muted-foreground sm:text-base sm:leading-7">
             Download Credits provide a flexible way to access eligible academic
             resources on Aneks Library. Premium members receive monthly credits
             and can purchase additional credits whenever they need them.
@@ -220,7 +220,7 @@ function PremiumPage() {
             credits.
           </p>
 
-          <p className="text-sm mt-2 leading-7 text-muted-foreground sm:text-md">
+          <p className="mt-2 whitespace-pre-wrap text-xs leading-5 text-muted-foreground sm:text-base sm:leading-7">
              Your 10 monthly credits reset with each billing period.
              Any unused monthly credits expire when the billing period
              resets and do not carry over.
@@ -238,7 +238,7 @@ function PremiumPage() {
       AI STUDY ASSISTANT
     </p>
 
-    <p className="text-sm border-b pb-5 leading-7 text-muted-foreground sm:text-md">
+    <p className="whitespace-pre-wrap border-b pb-5 text-xs leading-5 text-muted-foreground sm:text-base sm:leading-7">
       Enhance your learning experience with AI-powered academic assistance.
       Get explanations, explore academic topics, and clarify difficult
       concepts through text-based interactions, with advanced AI capabilities
@@ -251,11 +251,11 @@ function PremiumPage() {
 
       <div className="border-b pb-6 mt-5 grid gap-5 sm:grid-cols-2 sm:gap-6">
         <div className="border-b pb-5 sm:border-b-0 sm:border-r sm:pb-0 sm:pr-6">
-          <h4 className="text-xs mb-2 font-semibold">
+          <p className="text-xs mb-2 uppercase tracking-[0.2em] text-gold">
             Text-Based Study Assistance
-          </h4>
+          </p>
 
-          <p className="text-sm leading-7 text-muted-foreground sm:text-md">
+          <p className="whitespace-pre-wrap text-xs leading-5 text-muted-foreground sm:text-base sm:leading-7">
             Ask questions, get explanations, clarify difficult concepts,
             explore academic topics, and receive step-by-step assistance
             with your studies through text-based interactions.
@@ -263,11 +263,11 @@ function PremiumPage() {
         </div>
 
         <div className="sm:pl-0">
-          <h4 className="text-xs mb-2 font-semibold">
+          <p className="text-xs mb-2 uppercase tracking-[0.2em] text-gold">
             Enhanced AI Study Assistant
-          </h4>
+          </p>
 
-          <p className="text-sm leading-7 text-muted-foreground sm:text-md">
+          <p className="whitespace-pre-wrap text-xs leading-5 text-muted-foreground sm:text-base sm:leading-7">
             Upload academic documents and images for analysis, ask
             questions about their contents, and interact with the AI
             through voice. Premium also provides a higher AI usage
@@ -289,7 +289,7 @@ function PremiumPage() {
             Frequently Asked Questions
           </h2>
 
-          <p className="text-sm mt-2 leading-6 text-muted-foreground sm:text-md">
+          <p className="whitespace-pre-wrap mt-2 text-xs leading-5 text-muted-foreground sm:text-base sm:leading-7">
             Find answers to common questions about subscription plans,
             Premium benefits, Download Credits, Marketplace purchases,
             and the AI Study Assistant.
@@ -305,7 +305,7 @@ function PremiumPage() {
             <AccordionTrigger className="text-left text-muted-foreground text-sm">
               How many Download Credits do Premium members receive?
             </AccordionTrigger>
-            <AccordionContent className="text-sm text-primary">
+            <AccordionContent className="whitespace-pre-wrap text-xs leading-5 text-primary sm:text-base sm:leading-7">
               Premium members receive 10 Download Credits every billing month.
               Additional credits can also be purchased.
             </AccordionContent>
@@ -315,7 +315,7 @@ function PremiumPage() {
             <AccordionTrigger className="text-left text-muted-foreground text-sm">
               Do unused monthly credits carry over?
             </AccordionTrigger>
-            <AccordionContent className="text-sm text-primary">
+            <AccordionContent className="whitespace-pre-wrap text-xs leading-5 text-primary sm:text-base sm:leading-7">
               No. Monthly credits expire when the billing period resets.
               Purchased credits are maintained separately.
             </AccordionContent>
@@ -325,7 +325,7 @@ function PremiumPage() {
             <AccordionTrigger className="text-left text-muted-foreground text-sm">
               Which credits are used first?
             </AccordionTrigger>
-            <AccordionContent className="text-sm text-primary">
+            <AccordionContent className="whitespace-pre-wrap text-xs leading-5 text-primary sm:text-base sm:leading-7">
               Monthly Download Credits are consumed before purchased Download
               Credits.
             </AccordionContent>
@@ -335,7 +335,7 @@ function PremiumPage() {
             <AccordionTrigger className="text-left text-muted-foreground text-sm">
               Can I use Download Credits to buy Marketplace resources?
             </AccordionTrigger>
-            <AccordionContent className="text-sm text-primary">
+            <AccordionContent className="whitespace-pre-wrap text-xs leading-5 text-primary sm:text-base sm:leading-7">
               No. Marketplace resources require separate money purchases and
               cannot be purchased with Download Credits.
             </AccordionContent>
@@ -345,7 +345,7 @@ function PremiumPage() {
             <AccordionTrigger className="text-left text-muted-foreground text-sm">
               What happens when my Premium subscription expires?
             </AccordionTrigger>
-            <AccordionContent className="text-sm text-primary">
+            <AccordionContent className="whitespace-pre-wrap text-xs leading-5 text-primary sm:text-base sm:leading-7">
               Your account returns to the Free Plan. Premium-only benefits and
               access to exclusive Premium materials are no longer available.
             </AccordionContent>
@@ -355,7 +355,7 @@ function PremiumPage() {
             <AccordionTrigger className="text-left text-muted-foreground text-sm">
               Does Premium include unlimited downloads?
             </AccordionTrigger>
-            <AccordionContent className="text-sm text-primary">
+            <AccordionContent className="whitespace-pre-wrap text-xs leading-5 text-primary sm:text-base sm:leading-7">
               No. Premium includes 10 monthly Download Credits. Additional
               Download Credits can be purchased separately.
             </AccordionContent>
@@ -365,7 +365,7 @@ function PremiumPage() {
             <AccordionTrigger className="text-left text-muted-foreground text-sm">
               What can I access with the Free Plan?
             </AccordionTrigger>
-            <AccordionContent className="text-sm text-primary">
+            <AccordionContent className="whitespace-pre-wrap text-xs leading-5 text-primary sm:text-base sm:leading-7">
               Free users can upload resources, browse, bookmark, preview, and read standard resources. Free users can also use the basic text-based AI
               Study Assistant.
             </AccordionContent>
@@ -375,7 +375,7 @@ function PremiumPage() {
             <AccordionTrigger className="text-left text-muted-foreground text-sm">
               What is the AI Study Assistant?
             </AccordionTrigger>
-            <AccordionContent className="text-sm text-primary">
+            <AccordionContent className="whitespace-pre-wrap text-xs leading-5 text-primary sm:text-base sm:leading-7">
               The AI Study Assistant provides academic assistance through
               text-based questions, explanations, and concept clarification.
               Free members have access to basic text-based interactions.

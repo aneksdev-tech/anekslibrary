@@ -1462,7 +1462,7 @@ function CategoriesPage() {
             <AlertDialogCancel
               disabled={updateLoading}
               onClick={closeEditDialog}
-              className="h-9 bg-destructive text-xs text-white shadow-soft !transition-none hover:bg-none hover:bg-accent hover:text-foreground sm:h-10 sm:text-sm"
+              className="h-9 bg-accent text-base hover hover:bg-muted text-xs shadow-soft !transition-none hover:bg-none sm:h-10 sm:text-sm"
             >
               Cancel
             </AlertDialogCancel>
@@ -1538,7 +1538,7 @@ function CategoriesPage() {
             <AlertDialogCancel
               disabled={updateLoading}
               onClick={closeEditConfirmation}
-              className="h-9 bg-destructive text-xs text-white shadow-soft !transition-none hover:bg-none hover:bg-accent hover:text-foreground sm:h-10 sm:text-sm"
+              className="h-9 bg-accent text-base hover hover:bg-muted text-xs shadow-soft !transition-none hover:bg-none sm:h-10 sm:text-sm"
             >
               Cancel
             </AlertDialogCancel>
@@ -1621,7 +1621,7 @@ function CategoriesPage() {
             <AlertDialogCancel
               disabled={deleteLoading}
               onClick={closeDeleteDialog}
-              className="h-9 bg-gradient-emerald text-xs text-white shadow-soft !transition-none hover:bg-none hover:bg-accent hover:text-foreground sm:h-10 sm:text-sm"
+              className="h-9 bg-accent text-base hover hover:bg-muted text-xs shadow-soft !transition-none hover:bg-none sm:h-10 sm:text-sm"
             >
               Cancel
             </AlertDialogCancel>
@@ -1679,7 +1679,7 @@ function CategoriesPage() {
               onClick={() =>
                 setPendingRestore(null)
               }
-              className="h-9 bg-destructive text-xs text-white shadow-soft !transition-none hover:bg-none hover:bg-accent hover:text-foreground sm:h-10 sm:text-sm"
+              className="h-9 bg-accent text-base hover hover:bg-muted text-xs shadow-soft !transition-none hover:bg-none sm:h-10 sm:text-sm"
             >
               Cancel
             </AlertDialogCancel>

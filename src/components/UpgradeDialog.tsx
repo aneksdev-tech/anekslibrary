@@ -46,7 +46,7 @@ export function UpgradeDialog({
             Unlock Aneks Library Premium
           </DialogTitle>
 
-          <DialogDescription className="text-left text-[11px] leading-[1.45rem] sm:text-sm sm:leading-6">
+          <DialogDescription className="text-left whitespace-pre-wrap text-xs leading-5 text-muted-foreground sm:text-base sm:leading-7">
             Upgrade to Premium for exclusive academic materials,
             monthly Download Credits, Marketplace access, an
             ad-free experience, and enhanced AI-powered academic
@@ -64,7 +64,7 @@ export function UpgradeDialog({
         </div>
 
         <p className="text-4xl font-bold sm:text-4xl">
-            ₦3,000
+            ₦2,000
             <span className="text-sm font-normal sm:text-lg">
               /month
             </span>
@@ -73,7 +73,7 @@ export function UpgradeDialog({
         <DialogFooter className="flex-col gap-2 pt-1 sm:flex-row sm:gap-3">
           <Button
             variant="outline"
-            className="h-9 w-full bg-destructive text-white text-xs sm:h-10 sm:text-sm"
+            className="h-9 w-full bg-accent text-base hover hover:bg-muted text-xs sm:h-10 sm:text-sm"
             onClick={() => onOpenChange(false)}
           >
             Cancel
@@ -103,7 +103,7 @@ function Feature({
     <div className="flex items-center gap-2">
       <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-gold sm:h-5 sm:w-5" />
 
-      <span className="text-[11px] leading-4 sm:text-sm sm:leading-normal">
+      <span className="text-xs leading-5 text-muted-foreground sm:text-base sm:leading-7">
         {text}
       </span>
     </div>

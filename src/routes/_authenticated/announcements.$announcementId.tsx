@@ -10,7 +10,6 @@ import {
   ArrowLeft,
 } from "lucide-react";
 import { useEffect } from "react";
-
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 
@@ -166,13 +165,13 @@ function AnnouncementDetailsPage() {
             {data.title}
           </h1>
 
-          <p className="mt-2 text-xs leading-5 text-muted-foreground sm:mt-3 sm:text-sm sm:leading-6">
+          <p className="mt-2 text-xs leading-5 text-muted-foreground sm:mt-3 sm:text-sm sm:leading-6 lg:text-lg">
             {data.body}
           </p>
         </div>
 
-        <div className="pt-1">
-  <div className="whitespace-pre-wrap text-xs leading-5 text-foreground sm:text-base sm:leading-7">
+  <div className="pt-1">
+  <div className="whitespace-pre-wrap text-xs leading-5 text-muted-foreground sm:text-base sm:leading-7">
     {data.content?.trim()
       ? data.content
       : data.body}

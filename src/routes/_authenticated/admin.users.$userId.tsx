@@ -1162,7 +1162,7 @@ function UserDetailsPage() {
               Member Details
             </h1>
 
-            <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
+            <p className="mt-1 whitespace-pre-wrap text-xs leading-5 text-muted-foreground sm:text-base sm:leading-7">
               Account details, activity, and contribution history.
             </p>
           </div>
@@ -1211,7 +1211,7 @@ function UserDetailsPage() {
         </h1>
 
         {user.bio && (
-          <p className="mt-2 max-w-2xl text-xs leading-5 text-muted-foreground sm:mt-2 sm:text-sm sm:leading-relaxed">
+          <p className="mt-2 whitespace-pre-wrap text-xs leading-5 text-muted-foreground sm:text-base sm:leading-5">
             {user.bio}
           </p>
         )}
@@ -1796,7 +1796,7 @@ function UserDetailsPage() {
                     Account Management
                   </h2>
 
-                  <p className="text-xs text-muted-foreground sm:text-xs">
+                  <p className="mt-1 whitespace-pre-wrap text-xs leading-5 text-muted-foreground sm:text-[14px] sm:leading-4.5">
                     Manage access and account permissions.
                   </p>
                 </div>
@@ -2088,7 +2088,7 @@ function UserDetailsPage() {
           <AlertDialogFooter className="gap-2">
             <AlertDialogCancel
               disabled={actionLoading}
-              className="h-9 w-full text-xs sm:h-10 sm:w-auto sm:text-sm"
+              className="h-9 w-full text-xs sm:h-10 sm:w-auto sm:text-sm bg-accent hover hover:bg-muted"
             >
               Cancel
             </AlertDialogCancel>
@@ -2102,7 +2102,7 @@ function UserDetailsPage() {
                 actionLoading ||
                 !actionReason.trim()
               }
-              className="h-9 w-full text-xs sm:h-10 sm:w-auto sm:text-sm"
+              className="h-9 bg-gradient-emerald text-xs text-white shadow-soft !transition-none hover:bg-none hover:bg-accent hover:text-foreground sm:h-10 sm:text-sm"
             >
               {actionLoading && (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -2153,7 +2153,7 @@ function SectionHeading({
       </h2>
 
       {description && (
-        <p className="mt-1 text-xs text-muted-foreground sm:text-xs">
+        <p className="mt-1 whitespace-pre-wrap text-xs leading-5 text-muted-foreground sm:text-[14px] sm:leading-4.5">
           {description}
         </p>
       )}

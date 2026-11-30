@@ -389,7 +389,7 @@ function Announcements() {
   )}
 </div>
 
-          <p className="mt-1.5 max-w-2xl text-xs leading-5 text-muted-foreground sm:mt-2 sm:text-sm sm:leading-6">
+          <p className="mt-1 whitespace-pre-wrap text-xs leading-5 text-muted-foreground sm:text-base sm:leading-7">
             Important updates and news from Aneks Library.
           </p>
         </div>

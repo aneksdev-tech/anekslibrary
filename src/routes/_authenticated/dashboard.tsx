@@ -438,9 +438,8 @@ function DashboardPage() {
           )[0] || "there"}
         </h1>
 
-        <p className="mt-1 text-sm text-muted-foreground">
-          Here's what's happening in
-          your library.
+        <p className="mt-1 whitespace-pre-wrap text-xs leading-5 text-muted-foreground sm:text-base sm:leading-7">
+          Here's what's happening in your library
         </p>
       </div>
 
@@ -455,7 +454,7 @@ function DashboardPage() {
             Explore Aneks Library
           </h2>
 
-          <p className="max-w-sm text-sm text-muted-foreground">
+          <p className="mt-2 whitespace-pre-wrap text-xs leading-5 text-muted-foreground sm:text-base sm:leading-7">
             Browse academic resources, discover learning materials, and access resources available to you.
           </p>
 
@@ -531,7 +530,7 @@ function DashboardPage() {
                   Recent uploads
                 </h2>
 
-                <p className="mt-0.5 text-xs text-muted-foreground sm:text-sm">
+                <p className="mt-1 whitespace-pre-wrap text-xs leading-5 text-muted-foreground sm:text-base sm:leading-7">
                   Your latest uploads and their current status.
                 </p>
               </div>

@@ -322,7 +322,7 @@ function PreviewPage() {
         </div>
 
         <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-          <h1 className="font-display text-xl font-semibold leading-tight sm:text-3xl">
+          <h1 className="font-display text-xl font-semibold leading-tight sm:text-2xl">
             {resource.title}
           </h1>
 
@@ -335,7 +335,7 @@ function PreviewPage() {
         </div>
 
         {resource.description && (
-          <p className="mt-2 max-w-3xl text-xs leading-relaxed text-muted-foreground sm:mt-4 sm:text-sm">
+          <p className="mt-2 max-w-3xl whitespace-pre-wrap text-xs leading-5 text-muted-foreground sm:text-base sm:leading-7">
             {resource.description}
           </p>
         )}
@@ -546,7 +546,7 @@ function PreviewPage() {
           <AlertDialogFooter className="gap-2 sm:gap-2">
             <AlertDialogCancel
               disabled={downloading}
-              className="h-9 bg-destructive text-white text-xs sm:h-10 sm:text-sm"
+              className="h-9 bg-accent text-base hover hover:bg-muted text-xs sm:h-10 sm:text-sm"
             >
               Cancel
             </AlertDialogCancel>

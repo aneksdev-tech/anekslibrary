@@ -666,7 +666,7 @@ const RoleIcon = roleIcons[roleKey] ?? UserRound;
           Your account
         </h1>
 
-        <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
+        <p className="mt-1 whitespace-pre-wrap text-xs leading-5 text-muted-foreground sm:text-base sm:leading-7">
           Manage your personal information,
           academic details, and account profile.
         </p>

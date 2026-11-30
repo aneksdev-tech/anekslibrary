@@ -32,8 +32,8 @@ const externalDestination = announcement.link?.trim();
 
 const bannerContent = (
 <div
-className="announcement-marquee flex whitespace-nowrap text-sm"
-style={{ animationDuration: "10s" }}
+className="announcement-marquee flex whitespace-nowrap text-xs leading-5 text-muted-foreground sm:text-base sm:leading-7"
+style={{ animationDuration: "15s" }}
 >
 <div className="flex items-center gap-8 px-4">
 <span className="flex items-center gap-1.5">

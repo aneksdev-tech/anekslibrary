@@ -695,7 +695,7 @@ export function UploadPage({ draftId }: UploadPageProps) {
             {title}
           </h1>
 
-          <p className="mt-1 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+          <p className="mt-1 whitespace-pre-wrap text-xs leading-5 text-muted-foreground sm:text-base sm:leading-7">
             {draftId
               ? "Continue editing your saved resource before submitting it for review."
               : "Your upload will be reviewed by an admin before appearing in the library."}
