@@ -1717,88 +1717,88 @@ useEffect(() => {
 </div>
 
         {/* Resource actions */}
-        <div className="mt-3 grid grid-cols-2 gap-2 border-t border-border pt-3 sm:mt-4 sm:gap-3">
-          {canPreview && (
-            <Button
-              type="button"
-              variant="outline"
-              disabled={decisionLoading}
-              onClick={() =>
-                setPreviewResource({
-                  id: resource.id,
-                  title: resource.title,
-                  file_path: resource.file_path,
-                })
-              }
-              className="h-8 min-w-0 flex-1 gap-0 bg-muted px-1 text-xs sm:h-9 sm:text-sm"
-            >
-              <Eye className="mr-1 h-3.5 w-3.5" />
-              Preview
-            </Button>
-          )}
-
-          <Button
-  type="button"
-  variant="outline"
-  disabled={
-    decisionLoading ||
-    Boolean(downloadingResourceId)
-  }
-  onClick={() => handleDownload(resource)}
-  className="h-8 min-w-0 flex-1 gap-0 bg-muted px-1 text-xs sm:h-9 sm:text-sm"
->
-  {isDownloading ? (
-    <Loader2 className="mr-1 h-3.5 w-3.5 animate-spin" />
-  ) : (
-    <Download className="mr-1 h-3.5 w-3.5" />
+<div className="mt-3 grid min-w-0 grid-cols-2 gap-2 border-t border-border pt-3 sm:mt-4 sm:gap-3">
+  {canPreview && (
+    <Button
+      type="button"
+      variant="outline"
+      disabled={decisionLoading}
+      onClick={() =>
+        setPreviewResource({
+          id: resource.id,
+          title: resource.title,
+          file_path: resource.file_path,
+        })
+      }
+      className="h-8 w-full min-w-0 justify-center gap-1 overflow-hidden bg-muted px-1 text-xs sm:h-9 sm:text-sm"
+    >
+      <div className="h-3.5 w-3.5 shrink-0" />
+      <span className="truncate pr-3">Preview</span>
+    </Button>
   )}
-  Download
-</Button>
 
-          <Button
-            type="button"
-            variant="outline"
-            disabled={decisionLoading}
-            onClick={() =>
-              requestReject(
-                resource.id,
-                resource.file_path,
-                resource.title,
-              )
-            }
-            className="h-8 min-w-0 flex-1 gap-0 bg-muted px-1 text-xs text-destructive transition-colors hover:border-destructive/30 hover:bg-destructive/5 hover:text-destructive sm:h-9 sm:text-sm"
-          >
-            {isProcessing &&
-            !decide.variables?.approve ? (
-              <Loader2 className="mr-1 h-3.5 w-3.5 animate-spin" />
-            ) : (
-              <X className="mr-1 h-3.5 w-3.5" />
-            )}
-            Reject
-          </Button>
+  <Button
+    type="button"
+    variant="outline"
+    disabled={
+      decisionLoading ||
+      Boolean(downloadingResourceId)
+    }
+    onClick={() => handleDownload(resource)}
+    className="h-8 w-full min-w-0 justify-center gap-1 overflow-hidden bg-muted px-1 text-xs sm:h-9 sm:text-sm"
+  >
+    {isDownloading ? (
+      <Loader2 className="ml-3 h-3.5 w-3.5 shrink-0 animate-spin" />
+    ) : (
+      <div className="h-3.5 w-3.5 shrink-0" />
+    )}
+    <span className="truncate pr-3">Download</span>
+  </Button>
 
-          <Button
-            type="button"
-            variant="outline"
-            disabled={decisionLoading}
-            onClick={() =>
-              requestApprove(
-                resource.id,
-                resource.file_path,
-                resource.title,
-              )
-            }
-            className="h-8 min-w-0 flex-1 gap-0 bg-muted px-1 text-xs text-primary transition-colors hover:border-primary/30 hover:bg-primary/5 sm:h-9 sm:text-sm"
-          >
-            {isProcessing &&
-            decide.variables?.approve ? (
-              <Loader2 className="mr-1 h-3.5 w-3.5 animate-spin" />
-            ) : (
-              <Check className="mr-1 h-3.5 w-3.5" />
-            )}
-            Approve
-          </Button>
-        </div>
+  <Button
+    type="button"
+    variant="outline"
+    disabled={decisionLoading}
+    onClick={() =>
+      requestReject(
+        resource.id,
+        resource.file_path,
+        resource.title,
+      )
+    }
+    className="h-8 w-full min-w-0 justify-center gap-1 overflow-hidden bg-muted px-1 text-xs text-destructive transition-colors hover:border-destructive/30 hover:bg-destructive/5 hover:text-destructive sm:h-9 sm:text-sm"
+  >
+    {isProcessing &&
+    !decide.variables?.approve ? (
+      <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin" />
+    ) : (
+      <X className="h-3.5 w-3.5 shrink-0" />
+    )}
+    <span className="truncate">Reject</span>
+  </Button>
+
+  <Button
+    type="button"
+    variant="outline"
+    disabled={decisionLoading}
+    onClick={() =>
+      requestApprove(
+        resource.id,
+        resource.file_path,
+        resource.title,
+      )
+    }
+    className="h-8 w-full min-w-0 justify-center gap-1 overflow-hidden bg-muted px-1 text-xs text-primary transition-colors hover:border-primary/30 hover:bg-primary/5 sm:h-9 sm:text-sm"
+  >
+    {isProcessing &&
+    decide.variables?.approve ? (
+      <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin" />
+    ) : (
+      <Check className="h-3.5 w-3.5 shrink-0" />
+    )}
+    <span className="truncate">Approve</span>
+  </Button>
+</div>
       </li>
     );
   })}

@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link, } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Pencil, Trash2, Power, PowerOff, Loader2, History, ChevronDown, ChevronUp, Filter, X, RotateCcw } from "lucide-react";
@@ -1342,9 +1342,14 @@ const clearAnnouncementFilters = () => {
                         : "hover:bg-muted/30"
                   }`}
                 >
-                  <div className="flex flex-col gap-4 border-t pt-5 lg:flex-row lg:items-start lg:justify-between">
+                  <div className="flex flex-col gap-4 pt-5 lg:flex-row lg:items-start lg:justify-between">
                     <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+  <Link
+    to="/announcements/$announcementId"
+    params={{ announcementId: announcement.id }}
+    className="block cursor-pointer"
+  >
+    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                         <span
                           className={`text-[9px] font-semibold uppercase tracking-wide sm:text-[10px] ${
                             isDeleted
@@ -1447,9 +1452,11 @@ const clearAnnouncementFilters = () => {
     </>
   )}
 </div>
+</Link>
 
-
-<div className="mt-3 grid w-full grid-cols-2 gap-2 border-t border-border pt-3 sm:mt-4 sm:grid-cols-4 sm:gap-3 sm:pt-4">
+{(canPublishAnnouncements ||
+  canManageAnnouncement(announcement)) && (
+  <div className="mt-3 grid w-full grid-cols-2 gap-2 border-t border-border pt-3 sm:mt-4 sm:grid-cols-4 sm:gap-3 sm:pt-4">
   {!isDeleted && (
     <>
       {canPublishAnnouncements && (
@@ -1540,8 +1547,9 @@ const clearAnnouncementFilters = () => {
     </>
   )}
 </div>
+)}
 
-                      {/* Audit history */}
+{/* Audit history */}
 <div className="mt-3 border-t border-border pt-2.5 sm:mt-4 sm:pt-3 text-gold">
   <Button
     type="button"
@@ -1731,7 +1739,7 @@ const clearAnnouncementFilters = () => {
   )}
 </div>
 
-                    {/* Audit history */}
+{/* Audit history */}
 <div className="mt-3 border-t border-border pt-2.5 sm:mt-4 sm:pt-3 text-gold">
   <Button
     type="button"

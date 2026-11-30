@@ -171,39 +171,39 @@ function AnnouncementDetailsPage() {
           </p>
         </div>
 
-        <div className="rounded-sm border border-border bg-card p-3 shadow-soft sm:p-4">
-          <div className="whitespace-pre-wrap text-xs leading-5 text-foreground sm:text-base sm:leading-7">
-            {data.content?.trim()
-              ? data.content
-              : data.body}
-          </div>
+        <div className="pt-1">
+  <div className="whitespace-pre-wrap text-xs leading-5 text-foreground sm:text-base sm:leading-7">
+    {data.content?.trim()
+      ? data.content
+      : data.body}
+  </div>
 
-          {data.link && (
-            <div className="mt-5 border-t border-border pt-3.5 sm:mt-8 sm:pt-6">
-              <Button
-                asChild
-                className="h-9 text-xs sm:h-10 sm:text-sm"
-              >
-                <a
-                  href={data.link}
-                  target={
-                    data.link.startsWith("/")
-                      ? undefined
-                      : "_blank"
-                  }
-                  rel={
-                    data.link.startsWith("/")
-                      ? undefined
-                      : "noopener noreferrer"
-                  }
-                >
-                  View related resource
-                  <ExternalLink className="ml-1.5 h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                </a>
-              </Button>
-            </div>
-          )}
-        </div>
+  {data.link && (
+    <div className="mt-5 pt-3.5 sm:mt-8 sm:pt-6">
+      <Button
+        asChild
+        className="h-9 text-xs sm:h-10 sm:text-sm"
+      >
+        <a
+          href={data.link}
+          target={
+            data.link.startsWith("/")
+              ? undefined
+              : "_blank"
+          }
+          rel={
+            data.link.startsWith("/")
+              ? undefined
+              : "noopener noreferrer"
+          }
+        >
+          View related resource
+          <ExternalLink className="ml-1.5 h-3.5 w-3.5 sm:h-4 sm:w-4" />
+        </a>
+      </Button>
+    </div>
+  )}
+</div>
       </article>
     </section>
   );
