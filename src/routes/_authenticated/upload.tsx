@@ -540,8 +540,27 @@ setProgress(65);
           );
 
         if (finalizeError) {
-          throw finalizeError;
-        }
+  let errorDetails = "";
+
+  try {
+    const response = (finalizeError as any).context;
+
+    if (response) {
+      errorDetails = await response.clone().text();
+    }
+  } catch (error) {
+    console.error("Could not read finalization response:", error);
+  }
+
+  console.error("Finalize resource upload failed:", {
+    message: finalizeError.message,
+    details: errorDetails,
+  });
+
+  throw new Error(
+    errorDetails || finalizeError.message
+  );
+}
 
         if (
           !finalizedResource?.success ||
