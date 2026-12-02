@@ -506,7 +506,7 @@ Deno.serve(async (req) => {
     if (
       !fileName ||
       fileName.length > MAX_FILENAME_LENGTH ||
-      !title ||
+      title === null ||
       title.length > MAX_TITLE_LENGTH ||
       description === null ||
       description.length > MAX_DESCRIPTION_LENGTH ||
