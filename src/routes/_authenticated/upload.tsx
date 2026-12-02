@@ -408,16 +408,22 @@ export function UploadPage({ draftId }: UploadPageProps) {
         setProgress(30);
 
         const { error: uploadError } =
-          await supabase.storage
-            .from("resources")
-            .upload(newlyUploadedPath, file, {
-              contentType: file.type,
-              upsert: !draftId,
-            });
+  await supabase.storage
+    .from("resources")
+    .upload(newlyUploadedPath, file, {
+      contentType: file.type,
+      upsert: false,
+    });
 
-        if (uploadError) {
-          throw uploadError;
-        }
+// Existing draft replacements must upload successfully
+// before the draft record can be updated.
+if (uploadError && draftId) {
+  throw uploadError;
+}
+
+// For new resources, let the finalization function verify
+// whether the object already exists before reporting failure.
+setProgress(65);
 
         setProgress(65);
       } else if (draft) {
