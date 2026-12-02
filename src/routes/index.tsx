@@ -28,7 +28,8 @@ import {
   X,
 } from "lucide-react";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
 import heroImg from "@/assets/hero6.jpg";
 import logo from "@/assets/Aneks_Library_Logo.png";
 import { Button } from "@/components/ui/button";
@@ -67,13 +68,11 @@ export const Route = createFileRoute("/")({
   component: LandingPage,
 });
 
-const stats = [
-  { label: "Resources", value: "20+" },
-  { label: "Departments", value: "60+" },
-  { label: "Downloads", value: "300+" },
-  { label: "Active Users", value: "10+" },
-];
+const DEPARTMENT_COUNT = 62;
 
+function formatMilestone(value: number, step: number) {
+  return `${Math.floor(value / step) * step || value}+`;
+}
 
 const features = [
   {
@@ -458,6 +457,71 @@ function Header() {
 }
 
 function LandingPage() {
+  const [stats, setStats] = useState([
+    { label: "Resources", value: "—" },
+    {
+      label: "Departments",
+      value: formatMilestone(DEPARTMENT_COUNT, 10),
+    },
+    { label: "Downloads", value: "—" },
+    { label: "Active Users", value: "—" },
+  ]);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    const fetchHomepageStats = async () => {
+      const { data, error } = await supabase
+        .rpc("get_public_homepage_stats")
+        .maybeSingle();
+
+      if (error || !data || !isMounted) {
+        console.error(
+          "Failed to fetch homepage statistics:",
+          error,
+        );
+        return;
+      }
+
+      setStats([
+        {
+          label: "Resources",
+          value: formatMilestone(
+            Number(data.resources_count),
+            10,
+          ),
+        },
+        {
+          label: "Departments",
+          value: formatMilestone(
+            DEPARTMENT_COUNT,
+            10,
+          ),
+        },
+        {
+          label: "Downloads",
+          value: formatMilestone(
+            Number(data.downloads_count),
+            100,
+          ),
+        },
+        {
+          label: "Active Users",
+          value: formatMilestone(
+            Number(data.active_users_count),
+            10,
+          ),
+        },
+      ]);
+    };
+
+    fetchHomepageStats();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   return (
     <div className="min-h-dvh bg-background text-foreground">
       <Header />
