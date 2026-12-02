@@ -425,7 +425,6 @@ if (uploadError && draftId) {
 // whether the object already exists before reporting failure.
 setProgress(65);
 
-        setProgress(65);
       } else if (draft) {
         fileSize = draft.file_size;
         mimeType = draft.mime_type;
@@ -540,27 +539,8 @@ setProgress(65);
           );
 
         if (finalizeError) {
-  let errorDetails = "";
-
-  try {
-    const response = (finalizeError as any).context;
-
-    if (response) {
-      errorDetails = await response.clone().text();
-    }
-  } catch (error) {
-    console.error("Could not read finalization response:", error);
-  }
-
-  console.error("Finalize resource upload failed:", {
-    message: finalizeError.message,
-    details: errorDetails,
-  });
-
-  throw new Error(
-    errorDetails || finalizeError.message
-  );
-}
+          throw finalizeError;
+        }
 
         if (
           !finalizedResource?.success ||
@@ -776,6 +756,10 @@ setProgress(65);
                     onClick={(event) => {
                       event.stopPropagation();
                       setFile(null);
+
+                      if (inputRef.current) {
+                      inputRef.current.value = "";
+                    }
                     }}
                     className="ml-1 shrink-0 rounded p-1 text-muted-foreground hover:text-destructive sm:ml-3"
                   >

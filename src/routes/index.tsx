@@ -839,19 +839,7 @@ function LandingPage() {
     </p>
 
     <div className="mt-8 flex flex-nowrap items-center gap-3 md:mt-6 md:gap-2.5 lg:mt-8 lg:gap-3">
-      <Button
-        asChild
-        size="lg"
-        variant="outline"
-        className="w-fit shrink-0 bg-muted shadow-elegant transition-all hover:bg-none hover:bg-accent hover:shadow-md md:h-10 md:px-3.5 md:text-sm lg:h-11 lg:px-4 lg:text-sm"
-      >
-        <a href="mailto:aneksdev@gmail.com">
-          <Mail className="h-4 w-4 transition-colors md:mr-1.5 md:h-3.5 md:w-3.5 lg:mr-2 lg:h-4 lg:w-4" />
-          <span className="transition-colors">Email us</span>
-        </a>
-      </Button>
-
-      <Button
+            <Button
         asChild
         size="lg"
         className="w-fit shrink-0 group bg-gradient-emerald px-3 text-white !transition-none hover:bg-none hover:bg-accent hover:text-foreground hover:shadow-md md:h-10 md:px-3.5 md:text-sm lg:h-11 lg:px-4 lg:text-sm"
@@ -863,6 +851,17 @@ function LandingPage() {
         >
           <MessageCircle className="h-4 w-4 md:mr-1.5 md:h-3.5 md:w-3.5 lg:mr-2 lg:h-4 lg:w-4" />
           WhatsApp
+        </a>
+      </Button>
+      <Button
+        asChild
+        size="lg"
+        variant="outline"
+        className="w-fit shrink-0 bg-muted shadow-elegant transition-all hover:bg-none hover:bg-accent hover:shadow-md md:h-10 md:px-3.5 md:text-sm lg:h-11 lg:px-4 lg:text-sm"
+      >
+        <a href="mailto:aneksdev@gmail.com">
+          <Mail className="h-4 w-4 transition-colors md:mr-1.5 md:h-3.5 md:w-3.5 lg:mr-2 lg:h-4 lg:w-4" />
+          <span className="transition-colors">Email us</span>
         </a>
       </Button>
     </div>

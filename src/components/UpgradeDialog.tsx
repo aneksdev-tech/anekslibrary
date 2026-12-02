@@ -72,14 +72,6 @@ export function UpgradeDialog({
 
         <DialogFooter className="flex-col gap-2 pt-1 sm:flex-row sm:gap-3">
           <Button
-            variant="outline"
-            className="h-9 w-full bg-accent text-base hover hover:bg-muted text-xs sm:h-10 sm:text-sm"
-            onClick={() => onOpenChange(false)}
-          >
-            Cancel
-          </Button>
-
-          <Button
             variant="ghost"
             className="h-9 w-full bg-gradient-emerald text-white text-xs !transition-none hover:bg-none hover:bg-accent hover:text-foreground sm:h-10 sm:text-sm"
             onClick={() => {
@@ -87,6 +79,14 @@ export function UpgradeDialog({
             }}
           >
             Upgrade
+          </Button>
+          
+          <Button
+            variant="outline"
+            className="h-9 w-full bg-accent text-base hover hover:bg-muted text-xs sm:h-10 sm:text-sm"
+            onClick={() => onOpenChange(false)}
+          >
+            Cancel
           </Button>
         </DialogFooter>
       </DialogContent>
