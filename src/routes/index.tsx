@@ -725,31 +725,31 @@ function LandingPage() {
             </Button>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-4 md:gap-3 lg:gap-4">
-            {categories.map((c) => (
-              <Link
-                key={c.slug}
-                to="/library"
-                className="group rounded-sm border border-border/60 bg-card p-6 shadow-soft transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-elegant md:rounded-sm md:p-5 lg:rounded-sm lg:p-6"
-              >
-                <span className="inline-grid h-11 w-11 place-items-center rounded-sm bg-gradient-emerald text-primary-foreground md:h-10 md:w-10 md:rounded-sm lg:h-11 lg:w-11 lg:rounded-sm">
-                  <c.icon className="h-5 w-5 md:h-4.5 md:w-4.5 lg:h-5 lg:w-5" />
-                </span>
+          <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-4 md:gap-2.5 lg:gap-2.5">
+  {categories.map((c) => (
+    <Link
+      key={c.slug}
+      to="/library"
+      className="group rounded-sm border border-border/60 bg-card p-6 shadow-soft transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-elegant md:p-3 lg:p-3"
+    >
+      <span className="inline-grid h-11 w-11 place-items-center rounded-sm bg-gradient-emerald text-primary-foreground md:h-8 md:w-8 lg:h-8 lg:w-8">
+        <c.icon className="h-5 w-5 md:h-4 md:w-4" />
+      </span>
 
-                <h3 className="mt-4 font-display text-lg font-semibold md:mt-3 md:text-base lg:mt-4 lg:text-lg">
-                  {c.name}
-                </h3>
+      <h3 className="mt-4 font-display text-lg font-semibold md:mt-2.5 md:text-sm lg:mt-2.5 lg:text-sm">
+        {c.name}
+      </h3>
 
-                <p className="mt-1 text-sm text-muted-foreground md:text-sm lg:text-sm">
-                  {c.desc}
-                </p>
+      <p className="mt-1 text-sm leading-5 text-muted-foreground md:text-xs md:leading-[1.15rem] lg:text-xs lg:leading-[1.15rem]">
+        {c.desc}
+      </p>
 
-                <span className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-primary opacity-0 transition-opacity group-hover:opacity-100 md:mt-3 md:text-[11px] lg:mt-4 lg:text-xs">
-                  Browse <ArrowRight className="h-3 w-3" />
-                </span>
-              </Link>
-            ))}
-          </div>
+      <span className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-primary opacity-0 transition-opacity group-hover:opacity-100 md:mt-2.5 md:text-[10px] lg:mt-2.5 lg:text-[10px]">
+        Browse <ArrowRight className="h-3 w-3" />
+      </span>
+    </Link>
+  ))}
+</div>
         </div>
       </section>
 
