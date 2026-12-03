@@ -1308,7 +1308,7 @@ void navigate({
           );
 
           toast.success(
-            "Welcome back.",
+            "Welcome!",
           );
 
           const destination = await getPostAuthDestination();
@@ -1757,7 +1757,7 @@ const handleSubmit =
       }
 
 toast.success(
-  "Welcome back.",
+  "Welcome!",
 );
 
 const destination =

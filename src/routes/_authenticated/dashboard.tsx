@@ -430,10 +430,10 @@ function DashboardPage() {
         </p>
 
         <h1 className="mt-1 font-display text-lg font-semibold sm:text-3xl">
-          Welcome back,{" "}
+          Welcome,{" "}
           {profile?.full_name?.split(
             " ",
-          )[0] || "there"}
+          )[0] || "dear"}
         </h1>
 
         <p className="mt-1 whitespace-pre-wrap text-xs leading-5 text-muted-foreground sm:text-base sm:leading-7">
