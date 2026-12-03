@@ -1744,12 +1744,14 @@ sessionStorage.removeItem(
       setBusy(false);
 
       if (error) {
-        toast.error(
-          error.message,
-        );
+  const message =
+    error.message === "Invalid login credentials"
+      ? "Incorrect email or password. Please try again."
+      : error.message;
 
-        return;
-      }
+  toast.error(message);
+  return;
+}
 
       if (!remember) {
         sessionStorage.setItem(
