@@ -538,7 +538,7 @@ function LandingPage() {
         Designed for MOUAU's Academic Community
       </div>
 
-      <h1 className="mt-4 font-display text-3xl font-semibold leading-[1.2] tracking-tight sm:text-5xl md:mt-3 md:text-3xl lg:mt-3 lg:text-3xl">
+      <h1 className="mt-4 font-display text-3xl font-semibold leading-[1.2] tracking-tight sm:text-5xl md:mt-4 md:text-[2.75rem] lg:mt-4 lg:text-5xl">
           Your Academic World,{" "}
         <span className="text-gold">
           Built for Academic Excellence
@@ -633,11 +633,11 @@ function LandingPage() {
         ABOUT
       </p>
 
-      <h2 className="mt-6 mw-xs font-display text-3xl font-semibold sm:text-4xl md:mt-6 md:text-[1.7rem] lg:mt-6 lg:text-4xl">
+      <h2 className="mt-6 mw-xs font-display text-2xl font-semibold sm:text-2xl md:mt-4 md:text-2xl lg:mt-4 lg:text-2xl">
         Your Digital Home for Academic Resources
       </h2>
 
-      <p className="mt-6 text-lg leading-8 text-muted-foreground md:mt-4 md:text-sm md:leading-6 lg:mt-4 lg:text-sm lg:leading-6">
+      <p className="mt-6 text-sm leading-7 text-muted-foreground sm:text-base md:mt-2 md:text-sm md:leading-6.5 lg:mt-2 lg:text-base lg:leading-7">
         Aneks Library is a digital academic resource management, access and
         distribution platform designed to bring academic knowledge closer
         to the people who need it. Built with the academic community of
@@ -646,7 +646,7 @@ function LandingPage() {
         can be discovered, accessed, contributed and preserved.
       </p>
 
-      <p className="mt-6 text-lg leading-8 text-muted-foreground md:mt-4 md:text-sm md:leading-6 lg:mt-4 lg:text-sm lg:leading-6">
+      <p className="mt-6 text-sm leading-7 text-muted-foreground sm:text-base md:mt-2 md:text-sm md:leading-6.5 lg:mt-2 lg:text-base lg:leading-7">
         More than a place to find lecture notes and past questions, Aneks
         Library is designed to support the wider academic journey — from
         everyday learning and examination preparation to research,
@@ -671,7 +671,7 @@ function LandingPage() {
               Features
             </p>
 
-            <h2 className="mt-6 mw-xs font-display text-3xl font-semibold sm:text-4xl md:mt-6 md:text-[1.7rem] lg:mt-6 lg:text-4xl">
+            <h2 className="mt-6 mw-xs font-display text-2xl font-semibold sm:text-2xl md:mt-4 md:text-2xl lg:mt-4 lg:text-2xl">
               Powerful Tools for a Smarter Academic Experience
           </h2>
           </div>
@@ -708,7 +708,7 @@ function LandingPage() {
                 Categories
               </p>
 
-              <h2 className="mt-6 font-display text-3xl font-semibold sm:text-4xl md:mt-6 md:text-[1.7rem] lg:mt-6 lg:text-4xl">
+              <h2 className="mt-6 mw-xs font-display text-2xl font-semibold sm:text-2xl md:mt-4 md:text-2xl lg:mt-4 lg:text-2xl">
                 Everything You Need to Excel Academically
               </h2>
             </div>
@@ -762,7 +762,7 @@ function LandingPage() {
             </p>
 
             
-        <h2 className="mt-6 font-display text-3xl font-semibold sm:text-4xl md:mt-6 md:text-[1.7rem] lg:mt-6 lg:text-4xl">
+        <h2 className="mt-6 mw-xs font-display text-2xl font-semibold sm:text-2xl md:mt-4 md:text-2xl lg:mt-4 lg:text-2xl">
           Getting Started with Aneks Library Is Simple
         </h2>
 
@@ -809,7 +809,7 @@ function LandingPage() {
   Sample Experiences
 </p>
 
-<h2 className="mt-6 font-display text-3xl font-semibold sm:text-4xl md:mt-6 md:text-[1.7rem] lg:mt-6 lg:text-4xl">
+<h2 className="mt-6 mw-xs font-display text-2xl font-semibold sm:text-2xl md:mt-4 md:text-2xl lg:mt-4 lg:text-2xl">
   An Academic Experience Designed for Everyone
 </h2>
           </div>
@@ -854,7 +854,7 @@ function LandingPage() {
             </p>
 
             
-<h2 className="mt-6 font-display text-3xl font-semibold sm:text-4xl md:mt-6 md:text-[1.7rem] lg:mt-6 lg:text-4xl">
+<h2 className="mt-6 mw-xs font-display text-2xl font-semibold sm:text-2xl md:mt-4 md:text-2xl lg:mt-4 lg:text-2xl">
   Quick Answers to Common Questions
 </h2>
 
@@ -871,7 +871,7 @@ function LandingPage() {
                 value={`item-${i}`}
                 className="border-border/60 last:border-b-0"
               >
-                <AccordionTrigger className="text-left font-display text-base md:text-sm lg:text-base">
+                <AccordionTrigger className="text-left font-display text-base md:text-sm lg:text-sm">
                   {f.q}
                 </AccordionTrigger>
 
@@ -892,11 +892,11 @@ function LandingPage() {
       Contact
     </p>
 
-    <h2 className="mt-6 font-display text-3xl font-semibold sm:text-4xl md:mt-6 md:text-[1.7rem] lg:mt-6 lg:text-4xl">
+    <h2 className="mt-6 mw-xs font-display text-2xl font-semibold sm:text-2xl md:mt-4 md:text-2xl lg:mt-4 lg:text-2xl">
       Need Help or Have a Question? Get in Touch
     </h2>
 
-    <p className="mt-3 whitespace-pre-wrap text-xs leading-5 text-muted-foreground sm:text-base sm:leading-7 md:text-xs md:leading-5 lg:text-xs lg:leading-5">
+    <p className="mt-3 text-sm leading-7 text-muted-foreground sm:text-base md:mt-2 md:text-sm md:leading-6.5 lg:mt-2 lg:text-base lg:leading-7">
       Whether you have a question, feedback, or need technical support,
       we're happy to hear from you. Reach out through email or WhatsApp
       and we'll get back to you as soon as possible.
