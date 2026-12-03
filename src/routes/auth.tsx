@@ -1217,14 +1217,11 @@ void navigate({
      * Ordinary Google login needs an
      * additional registration check.
      */
-   const appMetadata =
-  session.user.app_metadata;
+    const appMetadata = session.user.app_metadata;
 
-const isGoogleAccount =
-  appMetadata?.provider === "google" ||
-  appMetadata?.providers?.includes("google") === true;
+    const isGoogleAccount = appMetadata?.provider === "google";
 
-if (isGoogleAccount) {
+    if (isGoogleAccount) {
 
       /*
        * If this Google login has already been
@@ -1310,6 +1307,10 @@ if (isGoogleAccount) {
             GOOGLE_LOGIN_BLOCKED_MESSAGE_KEY,
           );
 
+          console.log("[Google Login Guard] Welcome toast triggered", {
+  provider: session.user.app_metadata?.provider,
+  providers: session.user.app_metadata?.providers,
+});
           toast.success(
             "Welcome back.",
           );
@@ -1720,14 +1721,16 @@ sessionStorage.removeItem(
       }
     };
 
-  const handleSubmit =
-    async (
-      e: React.FormEvent,
-    ) => {
-      e.preventDefault();
+const handleSubmit =
+  async (
+    e: React.FormEvent,
+  ) => {
+    e.preventDefault();
 
-      const normalizedEmail =
-        email.trim().toLowerCase();
+    console.count("[Login] handleSubmit called");
+
+    const normalizedEmail =
+      email.trim().toLowerCase();
 
       setBusy(true);
 
@@ -1752,7 +1755,6 @@ sessionStorage.removeItem(
   toast.error(message);
   return;
 }
-
       if (!remember) {
         sessionStorage.setItem(
           "aneks-remember",
@@ -1760,7 +1762,9 @@ sessionStorage.removeItem(
         );
       }
 
-      toast.success(
+console.count("[Login] Welcome back toast triggered");
+
+toast.success(
   "Welcome back.",
 );
 
