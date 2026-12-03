@@ -1307,10 +1307,6 @@ void navigate({
             GOOGLE_LOGIN_BLOCKED_MESSAGE_KEY,
           );
 
-          console.log("[Google Login Guard] Welcome toast triggered", {
-  provider: session.user.app_metadata?.provider,
-  providers: session.user.app_metadata?.providers,
-});
           toast.success(
             "Welcome back.",
           );
@@ -1727,8 +1723,6 @@ const handleSubmit =
   ) => {
     e.preventDefault();
 
-    console.count("[Login] handleSubmit called");
-
     const normalizedEmail =
       email.trim().toLowerCase();
 
@@ -1761,8 +1755,6 @@ const handleSubmit =
           "0",
         );
       }
-
-console.count("[Login] Welcome back toast triggered");
 
 toast.success(
   "Welcome back.",
