@@ -676,26 +676,26 @@ function LandingPage() {
           </h2>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-4 md:gap-3 lg:gap-4">
-            {features.map((f) => (
-              <div
-                key={f.title}
-                className="group rounded-sm border border-border/60 bg-card p-6 shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-elegant md:rounded-sm md:p-5 lg:rounded-sm lg:p-6"
-              >
-                <span className="inline-grid h-10 w-10 place-items-center rounded-sm bg-primary/10 text-primary md:h-9 md:w-9 md:rounded-sm lg:h-10 lg:w-10 lg:rounded-sm">
-                  <f.icon className="h-5 w-5 md:h-4.5 md:w-4.5 lg:h-5 lg:w-5" />
-                </span>
+          <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-4 md:gap-2.5 lg:gap-2.5">
+  {features.map((f) => (
+    <div
+      key={f.title}
+      className="group rounded-sm border border-border/60 bg-card p-6 shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-elegant md:p-3 lg:p-3"
+    >
+      <span className="inline-grid h-10 w-10 place-items-center rounded-sm bg-primary/10 text-primary md:h-8 md:w-8 lg:h-8 lg:w-8">
+        <f.icon className="h-5 w-5 md:h-4 md:w-4" />
+      </span>
 
-                <h3 className="mt-4 font-display text-lg font-semibold md:mt-3 md:text-base lg:mt-4 lg:text-lg">
-                  {f.title}
-                </h3>
+      <h3 className="mt-4 font-display text-lg font-semibold md:mt-2.5 md:text-sm lg:mt-2.5 lg:text-sm">
+        {f.title}
+      </h3>
 
-                <p className="mt-1 text-sm text-muted-foreground md:text-sm lg:text-sm">
-                  {f.desc}
-                </p>
-              </div>
-            ))}
-          </div>
+      <p className="mt-1 text-sm leading-5 text-muted-foreground md:text-xs md:leading-[1.15rem] lg:text-xs lg:leading-[1.15rem]">
+        {f.desc}
+      </p>
+    </div>
+  ))}
+</div>
         </div>
       </section>
 
