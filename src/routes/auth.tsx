@@ -97,7 +97,7 @@ function getGoogleRegistrationErrorMessage(
       "this account is not awaiting google registration completion",
     )
   ) {
-    return "This Google account is already registered. Please log in instead.";
+    return "This Google account is already registered. Please login instead.";
   }
 
   return message || fallback;
@@ -621,7 +621,7 @@ if (successfulPopupNonce !== nonce) {
     setGoogleRegistrationBusy(false);
 
     toast.error(
-      "This Google account already exists. Please log in instead.",
+      "This Google account already exists. Please login instead.",
       {
         id: "google-registration-error",
       },
@@ -1110,7 +1110,7 @@ useEffect(() => {
             setGoogleRegistrationBusy(false);
 
             toast.error(
-              "This Google account already exists. Please log in instead.",
+              "This Google account already exists. Please login instead.",
               {
                 id: "google-registration-error",
               },
