@@ -147,10 +147,8 @@ function DashboardPage() {
               count: "exact",
               head: true,
             })
-            .eq(
-              "uploader_id",
-              user!.id,
-            ),
+            .eq("uploader_id", user!.id)
+            .neq("status", "draft"),
 
           supabase
   .from("downloads")
@@ -521,7 +519,6 @@ function DashboardPage() {
               </div>
             ))}
           </div>
-
           <div>
             {/* Section heading outside the card */}
             <div className="mb-3 flex items-center justify-between gap-3">

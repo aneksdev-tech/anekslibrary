@@ -567,6 +567,9 @@ function MyUploads() {
                   <SelectItem value="all">
                     All statuses
                   </SelectItem>
+                  <SelectItem value="draft">
+                    Draft
+                  </SelectItem>
                   <SelectItem value="pending">
                     Pending
                   </SelectItem>
@@ -578,9 +581,6 @@ function MyUploads() {
                   </SelectItem>
                   <SelectItem value="deleted">
                     Deleted
-                  </SelectItem>
-                  <SelectItem value="draft">
-                    Draft
                   </SelectItem>
                 </SelectContent>
               </Select>

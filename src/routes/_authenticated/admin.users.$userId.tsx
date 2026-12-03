@@ -606,40 +606,41 @@ function UserDetailsPage() {
     refetchIntervalInBackground: false,
   });
 
-  const {
-    data: resources,
-    isLoading: resourcesLoading,
-  } = useQuery<ResourceRow[]>({
-    queryKey: ["admin-user-resources", userId],
+const {
+  data: resources,
+  isLoading: resourcesLoading,
+} = useQuery<ResourceRow[]>({
+  queryKey: ["admin-user-resources", userId],
 
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("resources")
-        .select(
-  [
-    "id",
-    "title",
-    "description",
-    "file_name",
-    "file_size",
-    "download_count",
-    "created_at",
-    "status",
-    "category:categories(name, deleted_at)",
-  ].join(", "),
-)
-        .eq("uploader_id", userId)
-        .order("created_at", {
-          ascending: false,
-        });
+  queryFn: async () => {
+    const { data, error } = await supabase
+      .from("resources")
+      .select(
+        [
+          "id",
+          "title",
+          "description",
+          "file_name",
+          "file_size",
+          "download_count",
+          "created_at",
+          "status",
+          "category:categories(name, deleted_at)",
+        ].join(", "),
+      )
+      .eq("uploader_id", userId)
+      .neq("status", "draft")
+      .order("created_at", {
+        ascending: false,
+      });
 
-      if (error) throw error;
+    if (error) throw error;
 
-      return (data ?? []) as unknown as ResourceRow[];
-    },
+    return (data ?? []) as unknown as ResourceRow[];
+  },
 
-    enabled: hasAdminAccess && !!userId,
-  });
+  enabled: hasAdminAccess && !!userId,
+});
 
   const {
   data: downloadsMade = 0,
