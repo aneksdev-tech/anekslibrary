@@ -538,7 +538,7 @@ function LandingPage() {
         Designed for MOUAU's Academic Community
       </div>
 
-    <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.2] tracking-tight sm:text-4xl md:mt-4 md:text-[2.75rem] lg:mt-4 lg:text-4xl">
+    <h1 className="mt-4 font-display text-3xl font-semibold leading-[1.2] tracking-tight sm:text-3xl md:mt-4 md:text-3xl lg:mt-4 lg:text-4xl">
       Your Academic World,
       <span className="block text-gold">
         Built for Academic Excellence
