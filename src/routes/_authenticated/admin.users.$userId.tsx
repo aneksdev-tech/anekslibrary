@@ -1968,12 +1968,12 @@ const {
                     >
                       <div className="flex flex-col items-center">
                         <span
-                          className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${
-                            index === 0
-                              ? "bg-gold"
-                              : "bg-muted-foreground/50"
-                          }`}
-                        />
+  className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${
+    index === 0
+      ? "bg-gradient-emerald shadow-[0_0_6px_rgba(212,175,55,0.35)]"
+      : "bg-muted-foreground/50"
+  }`}
+/>
 
                         {index !== recentActivity.length - 1 && (
                           <span className="mt-1 h-full w-px bg-border" />
