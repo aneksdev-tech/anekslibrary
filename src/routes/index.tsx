@@ -538,7 +538,7 @@ function LandingPage() {
         Designed for MOUAU's Academic Community
       </div>
 
-      <h1 className="mt-4 font-display text-3xl font-semibold leading-[1.2] tracking-tight sm:text-5xl md:mt-4 md:text-[2.75rem] lg:mt-4 lg:text-5xl">
+      <h1 className="mt-4 font-display text-3xl font-semibold leading-[1.2] tracking-tight sm:text-5xl md:mt-3 md:text-3xl lg:mt-3 lg:text-3xl">
           Your Academic World,{" "}
         <span className="text-gold">
           Built for Academic Excellence
@@ -637,7 +637,7 @@ function LandingPage() {
         Your Digital Home for Academic Resources
       </h2>
 
-      <p className="mt-6 text-lg leading-8 text-muted-foreground md:mt-6 md:text-sm md:leading-6.5 lg:mt-6 lg:text-lg lg:leading-8">
+      <p className="mt-6 text-lg leading-8 text-muted-foreground md:mt-4 md:text-sm md:leading-6 lg:mt-4 lg:text-sm lg:leading-6">
         Aneks Library is a digital academic resource management, access and
         distribution platform designed to bring academic knowledge closer
         to the people who need it. Built with the academic community of
@@ -646,7 +646,7 @@ function LandingPage() {
         can be discovered, accessed, contributed and preserved.
       </p>
 
-      <p className="mt-6 text-lg leading-8 text-muted-foreground md:mt-5 md:text-sm md:leading-6.5 lg:mt-6 lg:text-lg lg:leading-8">
+      <p className="mt-6 text-lg leading-8 text-muted-foreground md:mt-4 md:text-sm md:leading-6 lg:mt-4 lg:text-sm lg:leading-6">
         More than a place to find lecture notes and past questions, Aneks
         Library is designed to support the wider academic journey — from
         everyday learning and examination preparation to research,
@@ -772,10 +772,10 @@ function LandingPage() {
             {steps.map((s, i) => (
               <li
                 key={s.n}
-                className="relative rounded-sm border border-border/60 bg-card p-6 shadow-soft md:rounded-sm md:p-5 lg:rounded-sm lg:p-6"
+                className="relative rounded-sm border border-border/60 bg-card p-6 shadow-soft md:p-3 lg:p-3"
               >
                 <div className="flex items-center gap-3 md:gap-2.5 lg:gap-3">
-                  <span className="font-display text-3xl font-semibold text-gold md:text-[1.65rem] lg:text-3xl">
+                  <span className="font-display text-3xl font-semibold text-gold md:text-2xl lg:text-2xl">
                     {s.n}
                   </span>
 
@@ -787,11 +787,11 @@ function LandingPage() {
                   )}
                 </div>
 
-                <h3 className="mt-4 font-display text-lg font-semibold md:mt-3 md:text-base lg:mt-4 lg:text-lg">
+                <h3 className="mt-4 font-display text-lg font-semibold md:mt-2.5 md:text-sm lg:mt-2.5 lg:text-sm">
                   {s.title}
                 </h3>
 
-                <p className="mt-1 text-sm text-muted-foreground md:text-sm lg:text-sm">
+                <p className="mt-1 text-sm leading-5 text-muted-foreground md:text-xs md:leading-[1.15rem] lg:text-xs lg:leading-[1.15rem]">
                   {s.desc}
                 </p>
               </li>
@@ -818,14 +818,14 @@ function LandingPage() {
             {testimonials.map((t) => (
               <figure
                 key={t.name}
-                className="rounded-sm border border-border/60 bg-card p-6 shadow-soft md:rounded-sm md:p-5 lg:rounded-sm lg:p-6"
+                className="rounded-sm border border-border/60 bg-card p-6 shadow-soft md:p-3 lg:p-3"
               >
-                <blockquote className = "whitespace-pre-wrap text-xs leading-5 text-muted-foreground sm:text-base sm:leading-7">
+                <blockquote className="whitespace-pre-wrap text-xs leading-5 text-muted-foreground sm:text-base sm:leading-5 md:text-xs md:leading-5 lg:text-xs lg:leading-5">
                   "{t.quote}"
                 </blockquote>
 
-                <figcaption className="mt-6 flex items-center gap-3 md:mt-5 md:gap-2.5 lg:mt-6 lg:gap-3">
-                  <span className="grid h-10 w-10 place-items-center rounded-full bg-gradient-emerald text-sm font-medium text-primary-foreground md:h-9 md:w-9 md:text-xs lg:h-10 lg:w-10 lg:text-sm">
+                <figcaption className="mt-6 flex items-center gap-3 md:mt-3 md:gap-2 lg:mt-3 lg:gap-2">
+                  <span className="grid h-10 w-10 place-items-center rounded-full bg-gradient-emerald text-sm font-medium text-primary-foreground md:h-8 md:w-8 md:text-xs lg:h-8 lg:w-8 lg:text-xs">
                     {t.name[0]}
                   </span>
 
@@ -896,7 +896,7 @@ function LandingPage() {
       Need Help or Have a Question? Get in Touch
     </h2>
 
-    <p className="mt-3 whitespace-pre-wrap text-xs leading-5 text-muted-foreground sm:text-base sm:leading-7">
+    <p className="mt-3 whitespace-pre-wrap text-xs leading-5 text-muted-foreground sm:text-base sm:leading-7 md:text-xs md:leading-5 lg:text-xs lg:leading-5">
       Whether you have a question, feedback, or need technical support,
       we're happy to hear from you. Reach out through email or WhatsApp
       and we'll get back to you as soon as possible.
