@@ -538,12 +538,12 @@ function LandingPage() {
         Designed for MOUAU's Academic Community
       </div>
 
-      <h1 className="mt-4 font-display text-3xl font-semibold leading-[1.2] tracking-tight sm:text-5xl md:mt-4 md:text-[2.75rem] lg:mt-4 lg:text-5xl">
-          Your Academic World,{" "}
-        <span className="text-gold">
-          Built for Academic Excellence
-        </span>
-      </h1>
+    <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.2] tracking-tight sm:text-4xl md:mt-4 md:text-[2.75rem] lg:mt-4 lg:text-4xl">
+      Your Academic World,
+      <span className="block text-gold">
+        Built for Academic Excellence
+      </span>
+    </h1>
 
       <p className="mt-2 max-w-xl text-sm leading-7 text-muted-foreground sm:text-base md:mt-2 md:text-sm md:leading-6.5 lg:mt-2 lg:text-base lg:leading-7">
         Discover, access and manage academic resources in one intelligent
@@ -648,7 +648,7 @@ function LandingPage() {
 
       <p className="mt-6 text-sm leading-7 text-muted-foreground sm:text-base md:mt-2 md:text-sm md:leading-6.5 lg:mt-2 lg:text-base lg:leading-7">
         More than a place to find lecture notes and past questions, Aneks
-        Library is designed to support the wider academic journey — from
+        Library is designed to support the wider academic journey; from
         everyday learning and examination preparation to research,
         knowledge sharing and academic collaboration. Its vision is to
         create a more connected academic community where knowledge is
@@ -871,7 +871,7 @@ function LandingPage() {
                 value={`item-${i}`}
                 className="border-border/60 last:border-b-0"
               >
-                <AccordionTrigger className="text-left font-display text-base md:text-sm lg:text-sm">
+                <AccordionTrigger className="text-left font-display text-sm md:text-sm lg:text-sm">
                   {f.q}
                 </AccordionTrigger>
 
