@@ -578,22 +578,22 @@ function LandingPage() {
 
       </div>
 
-      <dl className="mt-8 grid grid-cols-2 gap-3 md:mt-6 md:grid-cols-4 md:gap-2.5 lg:mt-8 lg:gap-3">
-        {stats.map((s) => (
-          <div
-            key={s.label}
-            className="rounded-sm border border-border/60 bg-card/60 p-3 shadow-soft sm:p-4 md:p-3 lg:p-4"
-          >
-            <dt className="break-words text-xs uppercase tracking-wider text-muted-foreground md:text-[10px] lg:text-xs">
-              {s.label}
-            </dt>
+      <dl className="mt-8 grid grid-cols-2 gap-3 md:mt-5 md:grid-cols-4 md:gap-2 lg:mt-6 lg:gap-2">
+  {stats.map((s) => (
+    <div
+      key={s.label}
+      className="min-w-0 rounded-sm border border-border/60 bg-card/60 p-3 shadow-soft sm:p-4 md:p-2.5 lg:p-2.5"
+    >
+      <dt className="whitespace-nowrap text-xs uppercase tracking-wide text-muted-foreground md:text-[9px] lg:text-[9px]">
+        {s.label}
+      </dt>
 
-            <dd className="mt-1 break-words font-display text-xl font-semibold">
-              {s.value}
-            </dd>
-          </div>
-        ))}
-      </dl>
+      <dd className="mt-1 whitespace-nowrap font-display text-xl font-semibold md:text-lg lg:text-lg">
+        {s.value}
+      </dd>
+    </div>
+  ))}
+</dl>
     </div>
 
     <div className="relative flex h-full">
