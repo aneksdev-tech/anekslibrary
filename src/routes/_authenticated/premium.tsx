@@ -127,7 +127,7 @@ function PremiumPage() {
             </div>
 
             <p className="mt-2 text-3xl font-bold sm:text-4xl">
-              ₦3,000
+              ₦2,000
               <span className="ml-1 text-sm font-normal text-muted-foreground">
                 /month
               </span>

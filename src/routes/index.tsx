@@ -820,7 +820,7 @@ function LandingPage() {
                 key={t.name}
                 className="rounded-sm border border-border/60 bg-card p-6 shadow-soft md:rounded-sm md:p-5 lg:rounded-sm lg:p-6"
               >
-                <blockquote className="text-sm leading-relaxed text-foreground md:text-sm lg:text-sm">
+                <blockquote className = "whitespace-pre-wrap text-xs leading-5 text-muted-foreground sm:text-base sm:leading-7">
                   "{t.quote}"
                 </blockquote>
 
@@ -896,7 +896,7 @@ function LandingPage() {
       Need Help or Have a Question? Get in Touch
     </h2>
 
-    <p className="mt-3 text-muted-foreground md:text-sm lg:text-sm">
+    <p className="mt-3 whitespace-pre-wrap text-xs leading-5 text-muted-foreground sm:text-base sm:leading-7">
       Whether you have a question, feedback, or need technical support,
       we're happy to hear from you. Reach out through email or WhatsApp
       and we'll get back to you as soon as possible.
