@@ -116,6 +116,7 @@ type UploadResource = {
 
 type MyUploadsResponse = {
   totalCount: number;
+  resourceCount: number;
   resources: UploadResource[];
 };
 
@@ -355,30 +356,36 @@ function MyUploads() {
         | null;
 
       return {
-        totalCount: Number(
-          response?.totalCount ?? 0,
-        ),
-        resources: Array.isArray(
-          response?.resources,
-        )
-          ? response.resources
-          : [],
-      };
+  totalCount: Number(
+    response?.totalCount ?? 0,
+  ),
+  resourceCount: Number(
+    response?.resourceCount ?? 0,
+  ),
+  resources: Array.isArray(
+    response?.resources,
+  )
+    ? response.resources
+    : [],
+};
     },
     placeholderData: (previousData) =>
       previousData,
   });
 
   const resources =
-    uploadsResponse?.resources ?? [];
+  uploadsResponse?.resources ?? [];
 
-  const totalCount =
-    uploadsResponse?.totalCount ?? 0;
+const totalCount =
+  uploadsResponse?.totalCount ?? 0;
 
-  const totalPages = Math.max(
-    1,
-    Math.ceil(totalCount / PAGE_SIZE),
-  );
+const resourceCount =
+  uploadsResponse?.resourceCount ?? 0;
+
+const totalPages = Math.max(
+  1,
+  Math.ceil(resourceCount / PAGE_SIZE),
+);
 
   const handleDeleteDraft = async () => {
     if (!user || !pendingDelete) {
@@ -752,12 +759,12 @@ function MyUploads() {
         {/* Filter footer */}
         <div className="flex items-center justify-between gap-3 pt-1">
           <p className="ml-2 mt-3 text-[10px] font-medium text-gold sm:text-xs">
-            {totalCount > 0
-              ? `Showing ${(page - 1) * PAGE_SIZE + 1}–${Math.min(
-                  page * PAGE_SIZE,
-                  totalCount,
-                )} of ${totalCount} uploads`
-              : "0 uploads"}
+            {resourceCount > 0
+  ? `Showing ${(page - 1) * PAGE_SIZE + 1}–${Math.min(
+      page * PAGE_SIZE,
+      resourceCount,
+    )} of ${resourceCount} resources · ${totalCount} uploads`
+  : "0 resources · 0 uploads"}
           </p>
 
           {hasActiveFilters && (
@@ -782,7 +789,7 @@ function MyUploads() {
       {/* Top pagination */}
 {!isLoading &&
   !uploadsError &&
-  totalCount >= PAGE_SIZE && (
+  resourceCount >= PAGE_SIZE && (
     <MyUploadsPagination
       page={page}
       totalPages={totalPages}
@@ -995,7 +1002,7 @@ function MyUploads() {
       {/* Bottom pagination */}
 {!isLoading &&
   !uploadsError &&
-  totalCount >= PAGE_SIZE && (
+  resourceCount >= PAGE_SIZE && (
     <MyUploadsPagination
       page={page}
       totalPages={totalPages}
