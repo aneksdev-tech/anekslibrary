@@ -546,10 +546,7 @@ function LandingPage() {
     </h1>
 
       <p className="mt-2 max-w-xl text-sm leading-7 text-muted-foreground sm:text-base md:mt-2 md:text-sm md:leading-6.5 lg:mt-2 lg:text-base lg:leading-7">
-        Discover, access and manage academic resources in one intelligent
-        digital platform. From lecture notes and past questions to research
-        publications and projects, Aneks Library makes academic knowledge
-        easier to find, share and preserve.
+        Everything you need to excel academically, all in one place. Explore a wide range of essential learning materials, including course outlines, lecture notes, past questions, handouts, textbooks and more. Discover, access, share and preserve academic knowledge with ease.
       </p>
 
       <div className="mt-6 flex flex-wrap gap-3 md:mt-5 md:gap-2.5 lg:mt-6 lg:gap-3">
